@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Workbench · VBE 代码工作台 — 产品介绍</title>
+<style>
+  /* ============================================================
+     设计令牌 · 石墨 + 薄荷（呼应表格工具的绿，但不老气）
+     ============================================================ */
+  :root{
+    --bg:#0A0C0F; --bg-2:#0D1014; --bg-3:#101419;
+    --surface:#11161C; --surface-2:#151B22; --surface-3:#1A212A; --surface-4:#212A34;
+    --line:#222B34; --line-2:#2C3742; --line-3:#3A4653;
+    --fg:#E9EEF3; --muted:#9BA7B4; --dim:#66727F; --faint:#485360;
+    --accent:#4FE3AC; --accent-2:#2FD4C4; --accent-ink:#06251A;
+    --warn:#F5B34B; --pink:#F0619A; --sky:#7DD3FC; --violet:#A78BFA; --green:#A5E075;
+    --accent-soft:rgba(79,227,172,.12); --accent-line:rgba(79,227,172,.30);
+    --grad-accent:linear-gradient(135deg,#5BF0BA 0%,#2FD4C4 100%);
+    --font:"Segoe UI","Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:"JetBrains Mono","Cascadia Code","SF Mono",Consolas,"Courier New",monospace;
+    --serif:"Georgia","Songti SC","STSong",serif;
+    --r-lg:20px; --r-md:14px; --r-sm:10px;
+    --shadow-1:0 2px 6px rgba(0,0,0,.35);
+    --shadow-2:0 22px 50px -20px rgba(0,0,0,.8);
+    --shadow-3:0 40px 100px -30px rgba(0,0,0,.85);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+    --ease-in:cubic-bezier(.5,0,.9,.3);
+    --ease-io:cubic-bezier(.65,0,.35,1);
+    --nav-h:64px; --maxw:1200px;
+  }
+  html[data-theme="light"]{
+    --bg:#F3F5F2; --bg-2:#EDF0EC; --bg-3:#E6EAE4;
+    --surface:#FFFFFF; --surface-2:#F7F9F6; --surface-3:#EFF3EE; --surface-4:#E4EBE2;
+    --line:#D4DBD0; --line-2:#C2CCBD; --line-3:#ADB8A6;
+    --fg:#101813; --muted:#455049; --dim:#5B675D; --faint:#8A958B;
+    --accent:#0F9D6B; --accent-2:#0C8C86; --accent-ink:#FFFFFF;
+    --warn:#B45309; --pink:#C0266A; --sky:#0369A1; --violet:#6D28D9; --green:#3F7A1E;
+    --accent-soft:rgba(15,157,107,.10); --accent-line:rgba(15,157,107,.28);
+    --grad-accent:linear-gradient(135deg,#0FB377 0%,#0C8C86 100%);
+    --shadow-1:0 1px 3px rgba(20,40,25,.10);
+    --shadow-2:0 22px 50px -24px rgba(20,50,30,.28);
+    --shadow-3:0 40px 100px -34px rgba(20,50,30,.30);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 22px)}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+    transition:background .4s var(--ease-io),color .4s var(--ease-io)}
+  ::selection{background:var(--accent-soft);color:var(--fg)}
+  a{color:inherit;text-decoration:none}
+  code,kbd,.mono{font-family:var(--mono)}
+  ::-webkit-scrollbar{width:12px;height:12px}
+  ::-webkit-scrollbar-track{background:var(--bg-2)}
+  ::-webkit-scrollbar-thumb{background:var(--surface-4);border-radius:8px;border:3px solid var(--bg-2)}
+  ::-webkit-scrollbar-thumb:hover{background:var(--line-3)}
+  .svg-defs{position:absolute;width:0;height:0;overflow:hidden}
+  .ic{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+  /* 背景：石墨底 + 单一冷光 + 细网纹 + 噪点 */
+  .bg{position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+      radial-gradient(1100px 620px at 82% -8%,var(--accent-soft),transparent 62%),
+      radial-gradient(900px 700px at -10% 108%,rgba(47,212,196,.06),transparent 60%),
+      linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 60%,var(--bg) 100%)}
+  .bg::before{content:"";position:absolute;inset:0;opacity:.5;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:72px 72px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 78%);
+    mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 78%)}
+  .grain{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  html[data-theme="light"] .grain{opacity:.05}
+
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:120;background:var(--grad-accent);box-shadow:0 0 12px var(--accent-line)}
+
+  /* ===== 顶栏 ===== */
+  .top{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;display:flex;align-items:center;gap:26px;
+    padding:0 clamp(16px,4vw,44px);border-bottom:1px solid var(--line);
+    background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(20px) saturate(1.3)}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+  .brand .lg{width:32px;height:32px;border-radius:9px;background:var(--grad-accent);display:grid;place-items:center;
+    box-shadow:0 6px 18px -6px var(--accent-line),inset 0 1px 0 rgba(255,255,255,.35)}
+  .brand .lg .ic{width:19px;height:19px;stroke:var(--accent-ink);stroke-width:1.9}
+  .brand small{display:block;font-weight:500;font-size:10.5px;color:var(--dim);letter-spacing:.04em}
+  .top .nav{display:flex;gap:1px;margin-left:6px;overflow:hidden}
+  .top .nav a{font-size:13px;color:var(--muted);padding:7px 12px;border-radius:8px;transition:color .16s,background .16s;white-space:nowrap;position:relative}
+  .top .nav a:hover{color:var(--fg);background:var(--surface-2)}
+  .top .nav a.active{color:var(--fg)}
+  .top .nav a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:1px;height:2px;border-radius:2px;background:var(--accent)}
+  .top .right{margin-left:auto;display:flex;align-items:center;gap:11px}
+  .the-btn{width:38px;height:38px;border:1px solid var(--line-2);background:var(--surface);color:var(--muted);border-radius:10px;cursor:pointer;display:grid;place-items:center;transition:.16s var(--ease-io)}
+  .the-btn:hover{color:var(--fg);border-color:var(--accent);transform:rotate(-12deg)}
+  .gh-btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:var(--accent-ink);background:var(--grad-accent);
+    padding:9px 17px;border-radius:10px;transition:.18s var(--ease-out);white-space:nowrap;box-shadow:0 8px 22px -10px var(--accent-line)}
+  .gh-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px var(--accent-line)}
+  .gh-btn .ic{width:16px;height:16px;stroke-width:2}
+
+  /* ===== 版式 ===== */
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto}
+  .scene{padding:clamp(56px,7vw,104px) clamp(18px,5vw,44px);position:relative}
+  .scene.tight{padding-top:clamp(30px,4vw,54px);padding-bottom:clamp(30px,4vw,54px)}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 11.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .eyebrow.c{justify-content:center}
+  .num-eyebrow{display:inline-flex;align-items:baseline;gap:12px;margin-bottom:20px}
+  .num-eyebrow .idx{font:800 13px var(--mono);color:var(--accent);letter-spacing:.05em}
+  .num-eyebrow .cat{font:600 11.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  h2.h2{font-size:clamp(28px,3.7vw,48px);font-weight:800;letter-spacing:-.038em;line-height:1.12;margin-bottom:18px}
+  h2.h2 .hl{color:var(--accent)}
+  h2.h2 .soft{color:var(--muted)}
+  .lead{font-size:clamp(15px,1.5vw,18px);color:var(--muted);max-width:700px;line-height:1.82}
+  .lead b{color:var(--fg);font-weight:650}
+  .center{text-align:center}
+  .center .lead{margin-left:auto;margin-right:auto}
+  .sec-head{margin-bottom:clamp(36px,4.5vw,60px)}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--line-2) 20%,var(--line-2) 80%,transparent);max-width:var(--maxw);margin:0 auto}
+
+  /* 入场动效：到达用 ease-out 长尾 */
+  .reveal{opacity:1}
+  html.motion .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
+  html.motion .reveal.in{opacity:1;transform:none}
+  html.motion .reveal.d1{transition-delay:.07s}
+  html.motion .reveal.d2{transition-delay:.14s}
+  html.motion .reveal.d3{transition-delay:.21s}
+  html.motion .reveal.d4{transition-delay:.28s}
+  html.motion .reveal.d5{transition-delay:.35s}
+  html.motion .reveal.d6{transition-delay:.42s}
+
+  /* ===== 按钮 ===== */
+  .btn{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:650;padding:13px 24px;border-radius:12px;cursor:pointer;transition:.18s var(--ease-out);border:1px solid transparent}
+  .btn.primary{background:var(--grad-accent);color:var(--accent-ink);box-shadow:0 16px 36px -14px var(--accent-line)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 22px 46px -16px var(--accent-line)}
+  .btn.ghost{background:var(--surface);color:var(--fg);border-color:var(--line-2)}
+  .btn.ghost:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .btn .ic{width:17px;height:17px;stroke-width:2}
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero{padding-top:calc(var(--nav-h) + clamp(44px,7vw,96px));padding-bottom:clamp(40px,6vw,80px);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,4vw,56px);align-items:center}
+  @media(max-width:1360px){.hero-grid{grid-template-columns:1fr}}
+  .hero .tag{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;border:1px solid var(--line-2);
+    background:var(--surface);font-size:12.5px;color:var(--muted);margin-bottom:26px}
+  .hero .tag .pill{color:var(--accent);font-weight:700;font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+  .hero .tag .sep{width:1px;height:12px;background:var(--line-2)}
+  .hero h1{font-size:clamp(30px,4.4vw,60px);font-weight:820;letter-spacing:-.05em;line-height:1.08;margin-bottom:24px}
+  .hero h1 .hl{position:relative;color:var(--accent);white-space:nowrap}
+  .hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.09em;background:var(--accent-line);border-radius:2px;z-index:-1}
+  .hero .sub{font-size:clamp(15px,1.5vw,18px);color:var(--muted);line-height:1.8;max-width:540px;margin-bottom:32px}
+  .hero .sub b{color:var(--fg);font-weight:650}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+  .trust{display:flex;gap:clamp(18px,3vw,36px);flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+  .trust .t{display:flex;flex-direction:column;gap:2px}
+  .trust .t .n{font:750 clamp(20px,2.2vw,26px) var(--font);letter-spacing:-.03em;color:var(--fg)}
+  .trust .t .n em{color:var(--accent);font-style:normal;font-size:.68em;margin-left:1px}
+  .trust .t .l{font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+
+  /* ============================================================
+     工作台窗口 mock —— 材质化（渐变 + 高光 + 投影 + 统一描边）
+     ============================================================ */
+  .wb{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line-2);
+    background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    box-shadow:var(--shadow-3),inset 0 1px 0 rgba(255,255,255,.06);text-align:left}
+  .wb::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(120% 60% at 50% -10%,rgba(255,255,255,.06),transparent 60%)}
+  .wb-skin{--wb-bg:#0C1015;--wb-panel:#121820;--wb-line:#222C36;--wb-fg:#D7E0EA;--wb-muted:#8593A0;--wb-dim:#5A6673;
+    --wb-kw:#C792EA;--wb-fn:#7DD3FC;--wb-st:#A5E075;--wb-nu:#F5B34B;--wb-cm:#5E6B7A;--wb-vr:#D7E0EA;--wb-ac:#4FE3AC}
+  .wb[data-skin="tokyo"]{--wb-bg:#10131C;--wb-panel:#161b26;--wb-line:#242a38;--wb-fg:#d4def5;--wb-muted:#8b96ab;--wb-dim:#5c6982;--wb-kw:#bb9af7;--wb-fn:#7dcfff;--wb-st:#9ece6a;--wb-nu:#e0af68;--wb-cm:#565f89;--wb-ac:#7aa2f7}
+  .wb[data-skin="dracula"]{--wb-bg:#1b1a2b;--wb-panel:#232238;--wb-line:#33324a;--wb-fg:#f4f1ff;--wb-muted:#9a97b5;--wb-dim:#6c688c;--wb-kw:#ff79c6;--wb-fn:#8be9fd;--wb-st:#f1fa8c;--wb-nu:#ffb86c;--wb-cm:#6272a4;--wb-ac:#bd93f9}
+  .wb[data-skin="solar"]{--wb-bg:#fdf6e3;--wb-panel:#f6efdc;--wb-line:#e3d9c0;--wb-fg:#3f4a5a;--wb-muted:#7c8676;--wb-dim:#a8a492;--wb-kw:#859900;--wb-fn:#268bd2;--wb-st:#2aa198;--wb-nu:#cb4b16;--wb-cm:#93a1a1;--wb-ac:#268bd2}
+  .wb-cmdbar{height:44px;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid var(--wb-line);
+    background:linear-gradient(180deg,var(--wb-panel),color-mix(in srgb,var(--wb-panel) 80%,var(--wb-bg)))}
+  .wb-logo{width:22px;height:22px;border-radius:6px;background:var(--grad-accent);display:grid;place-items:center;flex:0 0 auto}
+  .wb-logo .ic{width:13px;height:13px;stroke:var(--accent-ink);stroke-width:2.1}
+  .wb-name{font:650 11.5px var(--font);color:var(--wb-fg);white-space:nowrap}
+  .wb-name small{display:block;font-weight:500;font-size:8.5px;color:var(--wb-dim);letter-spacing:.03em}
+  .wb-cmd{flex:1;max-width:340px;display:flex;align-items:center;gap:8px;background:var(--wb-bg);border:1px solid var(--wb-line);
+    border-radius:7px;padding:5px 10px;color:var(--wb-dim);font-size:10.5px;min-width:0}
+  .wb-cmd .ic{width:12px;height:12px}
+  .wb-cmd .k{margin-left:auto;font:9px var(--mono);border:1px solid var(--wb-line);border-radius:4px;padding:0 5px;color:var(--wb-dim)}
+  .wb-stats{margin-left:auto;display:flex;gap:7px;align-items:center}
+  .wb-stats .st{font:9.5px var(--mono);color:var(--wb-dim)}
+  .wb-stats .st b{color:var(--wb-ac)}
+  .wb-icons{display:flex;gap:5px}
+  .wb-icons i{width:18px;height:18px;border-radius:5px;border:1px solid var(--wb-line);display:grid;place-items:center;color:var(--wb-dim)}
+  .wb-icons i .ic{width:10px;height:10px}
+
+  .wb-body{display:grid;grid-template-columns:176px minmax(0,1fr) 178px;min-height:340px}
+  .wb-side{background:linear-gradient(180deg,var(--wb-bg),color-mix(in srgb,var(--wb-bg) 88%,#000));border-right:1px solid var(--wb-line);padding:9px 8px;display:flex;flex-direction:column;gap:1px;min-width:0}
+  .wb-side .sh{display:flex;align-items:center;justify-content:space-between;font:600 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--wb-dim);padding:2px 6px 8px}
+  .wb-search{display:flex;align-items:center;gap:6px;background:var(--wb-panel);border:1px solid var(--wb-line);border-radius:6px;padding:5px 7px;color:var(--wb-dim);font-size:10px;margin-bottom:7px}
+  .wb-search .ic{width:11px;height:11px}
+  .wb-row{display:flex;align-items:center;gap:6px;padding:4.5px 6px;border-radius:5px;color:var(--wb-muted);font-size:10.5px;line-height:1.2;white-space:nowrap;overflow:hidden}
+  .wb-row .ic{width:11px;height:11px;flex:0 0 auto}
+  .wb-row .tag{margin-left:auto;font:8px var(--mono);color:var(--wb-dim)}
+  .wb-row.on{background:var(--accent-soft);color:var(--wb-fg)}
+  .wb-row.lv2{padding-left:18px}
+  .wb-row.lv3{padding-left:32px;font-size:10px}
+
+  .wb-main{display:flex;flex-direction:column;min-width:0;background:var(--wb-bg)}
+  .wb-tabs{display:flex;align-items:center;gap:1px;height:34px;padding:0 8px;border-bottom:1px solid var(--wb-line);background:var(--wb-panel)}
+  .wb-tab{font-size:10.5px;color:var(--wb-muted);padding:5px 9px;border-radius:5px 5px 0 0;white-space:nowrap}
+  .wb-tab.on{background:var(--wb-bg);color:var(--wb-fg);border:1px solid var(--wb-line);border-bottom-color:var(--wb-bg)}
+  .wb-tab .x{color:var(--wb-dim);margin-left:6px}
+  .wb-tabs .sp{margin-left:auto;display:flex;gap:5px}
+  .wb-tabs .sp .b{font-size:9px;color:var(--wb-dim);border:1px solid var(--wb-line);border-radius:4px;padding:0 6px}
+  .wb-code{position:relative;flex:1;padding:11px 8px 12px 0;font:11.5px/1.85 var(--mono);overflow:hidden}
+  .cl{display:flex;gap:10px;white-space:pre;padding:0 12px}
+  .cl .ln{width:22px;flex:0 0 22px;text-align:right;color:var(--wb-dim);font-size:10px;user-select:none}
+  .cl .cc{color:var(--wb-vr)}
+  .wb-kw{color:var(--wb-kw)}.wb-fn{color:var(--wb-fn)}.wb-st{color:var(--wb-st)}.wb-cm{color:var(--wb-cm);font-style:italic}.wb-nu{color:var(--wb-nu)}.wb-vr{color:var(--wb-vr)}.wb-ac{color:var(--wb-ac)}
+  .sq{text-decoration:underline wavy var(--pink);text-underline-offset:3px;text-decoration-thickness:1.4px}
+  .wb-break{position:relative}
+  .wb-break::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:var(--pink)}
+  .caret{display:inline-block;width:6px;height:12px;background:var(--wb-ac);vertical-align:-2px;animation:blink 1.05s steps(2) infinite;border-radius:1px}
+  @keyframes blink{50%{opacity:0}}
+
+  /* 浮层：补全 / 说明卡 —— 材质化 */
+  .wb-pop{position:absolute;border:1px solid var(--wb-line);border-radius:9px;background:var(--wb-panel);
+    box-shadow:0 22px 50px -16px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.05);padding:5px;z-index:6;
+    opacity:0;transform:translateY(8px) scale(.98);pointer-events:none;transition:opacity .4s var(--ease-out),transform .4s var(--ease-out)}
+  .wb-pop.show{opacity:1;transform:none}
+  .wb-pop .it{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:5px;font:10.5px var(--mono);color:var(--wb-muted)}
+  .wb-pop .it.on{background:var(--accent-soft);color:var(--wb-fg)}
+  .wb-pop .it .sig{margin-left:auto;color:var(--wb-dim);font-size:9px}
+  .wb-pop .it .ic{width:11px;height:11px;color:var(--wb-ac)}
+  .wb-card{position:absolute;width:220px;border:1px solid var(--wb-line);border-radius:9px;background:var(--wb-panel);
+    box-shadow:0 22px 50px -16px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.05);padding:11px 12px;z-index:6;
+    opacity:0;transform:translateY(8px);transition:opacity .4s var(--ease-out),transform .4s var(--ease-out)}
+  .wb-card.show{opacity:1;transform:none}
+  .wb-card .pill{display:inline-block;font:9px var(--mono);padding:2px 7px;border-radius:5px;margin-bottom:6px}
+  .wb-card .sg{font:11.5px var(--mono);color:var(--wb-fg);margin-bottom:4px}
+  .wb-card .d{font-size:10px;color:var(--wb-muted);line-height:1.55}
+
+  .wb-snip{border-left:1px solid var(--wb-line);background:linear-gradient(180deg,var(--wb-bg),color-mix(in srgb,var(--wb-bg) 88%,#000));padding:9px 8px;min-width:0;overflow:hidden}
+  .wb-snip .sh{font:600 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--wb-dim);padding:2px 4px 8px}
+  .wb-sc{background:var(--wb-panel);border:1px solid var(--wb-line);border-radius:7px;padding:7px 8px;margin-bottom:6px}
+  .wb-sc .t{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--wb-fg);font-weight:600;margin-bottom:3px}
+  .wb-sc .t .b{font:8px var(--mono);color:var(--wb-ac);background:var(--accent-soft);padding:0 4px;border-radius:3px}
+  .wb-sc .c{font:9px/1.4 var(--mono);color:var(--wb-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .wb-out{border-top:1px solid var(--wb-line);background:color-mix(in srgb,var(--wb-bg) 92%,#000);padding:6px 0;max-height:120px;overflow:hidden}
+  .wb-out .oh{display:flex;align-items:center;gap:8px;padding:2px 12px 6px;font:600 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--wb-dim)}
+  .wb-out .oh .c{margin-left:auto;color:var(--wb-ac)}
+  .wb-or{display:flex;gap:9px;padding:3px 12px;font:10px/1.6 var(--mono);opacity:0;transform:translateY(4px);transition:opacity .35s var(--ease-out),transform .35s var(--ease-out)}
+  .wb-or.show{opacity:1;transform:none}
+  .wb-or .tt{color:var(--wb-dim);flex:0 0 auto;font-size:9px}
+  .wb-or .lv{flex:0 0 42px;font-weight:700;font-size:9px}
+  .wb-or .tx{color:var(--wb-muted);font-size:10px}
+  .wb-or.info .lv{color:var(--wb-ac)}.wb-or.warn .lv,.wb-or.warn .tx{color:var(--wb-nu)}.wb-or.error .lv,.wb-or.error .tx{color:var(--pink)}.wb-or.table .lv{color:var(--wb-fn)}.wb-or.debug .lv{color:var(--wb-kw)}
+
+  /* 悬浮小标签 */
+  .float-chip{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;
+    background:color-mix(in srgb,var(--surface-2) 92%,transparent);border:1px solid var(--line-2);backdrop-filter:blur(10px);
+    font-size:12px;color:var(--fg);box-shadow:var(--shadow-2);z-index:8}
+  .float-chip .d{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .float-chip .k{font:9.5px var(--mono);color:var(--dim)}
+  .float-chip.pulse .d{animation:pulse 2s var(--ease-io) infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px var(--accent-soft)}50%{box-shadow:0 0 0 6px rgba(79,227,172,.05)}}
+
+  /* ============================================================
+     通用组件
+     ============================================================ */
+  .spec-strip{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:var(--r-md);
+    overflow:hidden;background:var(--surface);box-shadow:var(--shadow-1)}
+  .spec-strip .s{padding:22px 18px;border-right:1px solid var(--line);text-align:center;position:relative}
+  .spec-strip .s:last-child{border-right:0}
+  .spec-strip .n{font:800 clamp(24px,2.8vw,34px) var(--font);letter-spacing:-.03em;color:var(--fg);line-height:1}
+  .spec-strip .n em{color:var(--accent);font-style:normal;font-size:.62em}
+  .spec-strip .l{font-size:12px;color:var(--muted);margin-top:8px}
+
+  .card{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:var(--r-md);padding:24px;position:relative;overflow:hidden;transition:border-color .2s var(--ease-io),transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.04),transparent 55%)}
+  .card:hover{border-color:var(--line-2);transform:translateY(-3px);box-shadow:var(--shadow-2)}
+  .cico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:16px;border:1px solid var(--accent-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .cico .ic{width:22px;height:22px}
+  .card h3{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+  .card p{font-size:14px;color:var(--muted);line-height:1.75}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chip{font-size:11.5px;color:var(--muted);background:var(--surface-3);border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-family:var(--mono)}
+
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+
+  .split{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,64px);align-items:start}
+  .split.rev{grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr)}
+  .split.rev .visual{order:-1}
+  @media(max-width:900px){.split,.split.rev{grid-template-columns:1fr}.split.rev .visual{order:0}}
+
+  .flist{list-style:none;margin-top:8px}
+  .flist li{display:grid;grid-template-columns:26px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+  .flist li:first-child{border-top:0}
+  .flist .fi{width:26px;height:26px;border-radius:7px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-top:2px;font:700 11px var(--mono);border:1px solid var(--accent-line)}
+  .flist h4{font-size:14.5px;font-weight:650;margin-bottom:3px;letter-spacing:-.01em}
+  .flist p{font-size:13.5px;color:var(--muted);line-height:1.7}
+  .flist p .k{color:var(--accent-2);font-family:var(--mono);font-size:12px}
+
+  /* 对比表 */
+  .compare{display:grid;grid-template-columns:0.9fr 1fr 1.45fr;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--surface)}
+  .compare>div{padding:14px 20px;border-bottom:1px solid var(--line);font-size:13.5px}
+  .compare .hd{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+  .compare .hd.acc{color:var(--accent)}
+  .compare .feat{color:var(--fg);font-weight:600}
+  .compare .old{color:var(--muted)}
+  .compare .new{color:var(--fg)}
+  .compare .new .tick{color:var(--accent);margin-right:7px}
+  .compare .rowl{border-left:1px solid var(--line)}
+  .compare>div:nth-child(3n+1){border-right:1px solid var(--line)}
+  .compare>div:nth-last-child(-n+3){border-bottom:0}
+
+  /* 规则账本 */
+  .ledger{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);padding:8px 26px;box-shadow:var(--shadow-1)}
+  .ledger-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px)}
+  .rule{display:flex;align-items:center;gap:12px;padding:10.5px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .rule .rid{font:650 11px var(--mono);color:var(--accent);flex:0 0 42px}
+  .rule .rn{color:var(--fg);flex:1;min-width:0}
+  .sev{font:650 10px var(--mono);padding:2px 9px;border-radius:999px;border:1px solid;flex:0 0 auto}
+  .sev.h{color:var(--pink);border-color:color-mix(in srgb,var(--pink) 40%,transparent);background:color-mix(in srgb,var(--pink) 12%,transparent)}
+  .sev.m{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+  .sev.l{color:var(--sky);border-color:color-mix(in srgb,var(--sky) 40%,transparent);background:color-mix(in srgb,var(--sky) 12%,transparent)}
+
+  /* 代码块 */
+  .codeblock{background:linear-gradient(180deg,var(--bg-3),var(--bg-2));border:1px solid var(--line-2);border-radius:var(--r-md);overflow:hidden;font:12.5px/1.85 var(--mono);box-shadow:var(--shadow-2)}
+  .cb-head{display:flex;align-items:center;gap:9px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--surface-2);color:var(--dim);font-size:11.5px}
+  .cb-head .ic{width:14px;height:14px;color:var(--accent)}
+  .cb-head .dot{width:9px;height:9px;border-radius:50%;margin-left:auto;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .codeblock pre{padding:16px 18px;overflow-x:auto;color:var(--fg);white-space:pre;margin:0}
+  .c-kw{color:var(--violet)}.c-fn{color:var(--sky)}.c-st{color:var(--green)}.c-cm{color:var(--dim);font-style:italic}.c-nu{color:var(--warn)}
+
+  .callout{display:flex;gap:14px;border:1px solid var(--line-2);border-left:3px solid var(--accent);border-radius:12px;background:var(--surface);padding:15px 19px;margin-top:20px}
+  .callout .ic{width:19px;height:19px;color:var(--accent);flex:0 0 auto;margin-top:1px}
+  .callout .cx{font-size:13px;color:var(--muted);line-height:1.7}
+  .callout .cx b{color:var(--fg)}
+
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pillx{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+  .pillx .ic{width:14px;height:14px;color:var(--accent)}
+
+  /* 主题画廊 */
+  .theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .theme-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);transition:.22s var(--ease-out)}
+  .theme-card:hover{transform:translateY(-4px);border-color:var(--line-3);box-shadow:var(--shadow-2)}
+  .theme-card .pv{height:80px;padding:12px 13px;font:11px/1.75 var(--mono)}
+  .theme-card .pv .pl{display:inline-block;font-size:9px;padding:1px 6px;border-radius:4px;margin-bottom:7px}
+  .theme-card .mt{padding:10px 14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+  .theme-card .mt .nm{font-size:12.5px;font-weight:650;color:var(--fg)}
+  .theme-card .mt .id{font:9.5px var(--mono);color:var(--dim)}
+
+  /* 快捷键 */
+  .keys-card{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);overflow:hidden;box-shadow:var(--shadow-1)}
+  .keys-card .kh{padding:13px 20px;border-bottom:1px solid var(--line);background:var(--surface-2);font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .krow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 20px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+  .krow:last-child{border-bottom:0}
+  .krow:hover{background:var(--surface-2)}
+  .kbd{font:650 11.5px var(--mono);color:var(--fg);background:var(--surface-3);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:2px 8px;display:inline-block;white-space:nowrap}
+  .krow .kk{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+
+  /* 快速上手时间线 */
+  .timeline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .timeline::before{content:"";position:absolute;top:20px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,var(--accent-line),var(--line-2));z-index:0}
+  .tstep{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:26px 22px;z-index:1}
+  .tstep .dot{position:absolute;top:-16px;left:22px;width:34px;height:34px;border-radius:10px;background:var(--grad-accent);color:var(--accent-ink);display:grid;place-items:center;font:800 15px var(--font);box-shadow:0 10px 24px -10px var(--accent-line),inset 0 1px 0 rgba(255,255,255,.4)}
+  .tstep h3{font-size:15.5px;margin:14px 0 8px;font-weight:700}
+  .tstep p{font-size:12.8px;color:var(--muted);line-height:1.7}
+  .tstep p b{color:var(--fg)}
+
+  /* 结尾 */
+  .end{text-align:center}
+  .end h2{font-size:clamp(34px,5.2vw,64px);font-weight:820;letter-spacing:-.045em;line-height:1.08;margin-bottom:18px}
+  .end h2 .hl{color:var(--accent)}
+  .foot{border-top:1px solid var(--line);padding:34px clamp(18px,5vw,44px);text-align:center;color:var(--dim);font-size:12.5px}
+  .foot .fb{display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-weight:650;margin-bottom:10px}
+  .foot .fb .lg{width:26px;height:26px;border-radius:7px;background:var(--grad-accent);display:grid;place-items:center}
+  .foot .fb .lg .ic{width:15px;height:15px;stroke:var(--accent-ink);stroke-width:2}
+  .foot .meta{margin-top:8px;font:11px var(--mono);color:var(--faint);line-height:2}
+
+  @media(max-width:980px){
+    .top .nav{display:none}
+    .hero-grid{grid-template-columns:1fr}
+    .wb-body{grid-template-columns:1fr}
+    .wb-side,.wb-snip{display:none}
+    .timeline{grid-template-columns:1fr}.timeline::before{display:none}
+    .compare{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:760px){
+    .spec-strip{grid-template-columns:repeat(2,1fr)}
+    .spec-strip .s{border-bottom:1px solid var(--line)}.spec-strip .s:nth-child(2n){border-right:0}
+    .g2,.g3,.g4,.theme-grid{grid-template-columns:1fr 1fr}
+    .ledger-grid{grid-template-columns:1fr}
+    .compare{grid-template-columns:1fr 1fr}
+    .hero-cta{flex-direction:column;align-items:stretch}
+    .gh-btn.desk{display:none}
+  }
+  @media(max-width:520px){
+    .theme-grid,.g2,.g3,.g4{grid-template-columns:1fr}
+    .compare{grid-template-columns:1fr}
+    .compare>div:nth-child(3n+1){border-right:0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    html.motion .reveal{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
+
+<svg class="svg-defs" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 24 24"><rect x="2" y="9" width="5" height="5" rx="1.3"/><rect x="17" y="3" width="5" height="5" rx="1.3"/><rect x="17" y="16" width="5" height="5" rx="1.3"/><path d="M7 11.5h5c2 0 2-5.5 5-5.5M12 11.5c0 5 2 6 5 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2m0 15.6V22M4.2 4.2l1.6 1.6m12.4 12.4 1.6 1.6M2 12h2.2m15.6 0H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="12" rx="5"/><path d="M12 3v4M4 11h3m10 0h3M5 17l2.5-1.5M19 17l-2.5-1.5M5 6l2 1.5M19 6l-2 1.5"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M8.5 6h4a2 2 0 0 1 2 2v7.5"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2.5-7.5L3 11z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="9" r="1.1" fill="currentColor" stroke="none"/><path d="M12 21a3 3 0 0 1 0-4 2 2 0 0 0 2-2"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5V5a2 2 0 0 1 2-2h14v14H6.5A2.5 2.5 0 0 0 4 19.5z"/></symbol>
+  <symbol id="i-cmd" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .5-4.6 4 1.4 6-5.4-3.2L7.6 19l1.4-6-4.6-4 6-.5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#top"><span class="lg"><svg class="ic"><use href="#i-logo"/></svg></span><span>Code Workbench<small>VBE 代码工作台</small></span></a>
+  <nav class="nav" id="nav">
+    <a href="#hero">概览</a>
+    <a href="#why">价值</a>
+    <a href="#demo">实机演示</a>
+    <a href="#edit">编辑</a>
+    <a href="#quality">诊断</a>
+    <a href="#output">日志</a>
+    <a href="#compat">兼容</a>
+    <a href="#breadth">能力</a>
+    <a href="#themes">主题</a>
+    <a href="#start">上手</a>
+  </nav>
+  <div class="right">
+    <button class="the-btn" id="themeBtn" aria-label="切换主题"><svg class="ic"><use href="#i-moon"/></svg></button>
+    <a class="gh-btn desk" href="#start"><svg class="ic"><use href="#i-play"/></svg>开始使用</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="scene hero" id="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="tag reveal"><span class="pill">CODE WORKBENCH</span><span class="sep"></span>WPS / Excel · VBE 加载项</div>
+      <h1 class="reveal d1 hero-title" aria-label="把 VBE，变成你的现代工作台。"><span class="tw-ghost" aria-hidden="true"><span>把 VBE，</span><br><span>变成你的<span class="hl">现代工作台</span>。</span></span><span class="tw-live" aria-hidden="true"><span id="twA"></span><br><span id="twB"></span></span></h1>
+      <p class="sub reveal d2">搜索、编辑、诊断、运行调试、片段与版本——把散落在老编辑器里的日常操作，收进一个停靠面板。<b>纯本地运行</b>，不联网、不上传一行代码。</p>
+      <div class="hero-cta reveal d3">
+        <a class="btn primary" href="#start">快速上手<svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="#demo"><svg class="ic"><use href="#i-play"/></svg>看实机演示</a>
+      </div>
+      <div class="trust reveal d4">
+        <div class="t"><span class="n">20<em>条</em></span><span class="l">静态检查规则</span></div>
+        <div class="t"><span class="n">8<em>套</em></span><span class="l">编辑器主题</span></div>
+        <div class="t"><span class="n">∞</span><span class="l">自定义片段补全</span></div>
+        <div class="t"><span class="n">40<em>+</em></span><span class="l">命令面板指令</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal d2" style="position:relative">
+      <div class="wb wb-skin" data-skin="tokyo" aria-label="Code Workbench 界面示意">
+        <div class="wb-cmdbar">
+          <span class="wb-logo"><svg class="ic"><use href="#i-logo"/></svg></span>
+          <span class="wb-name">Code Workbench<small>VBE 代码工作台</small></span>
+          <span class="wb-cmd"><svg class="ic"><use href="#i-search"/></svg><span>搜索代码、过程或命令…</span><span class="k">Ctrl K</span></span>
+          <span class="wb-stats"><span class="st">工程 <b>1</b></span><span class="st">模块 <b>2</b></span></span>
+          <span class="wb-icons"><i><svg class="ic"><use href="#i-palette"/></svg></i><i><svg class="ic"><use href="#i-window"/></svg></i></span>
+        </div>
+        <div class="wb-body" style="min-height:430px">
+          <aside class="wb-side">
+            <div class="sh"><span>资源管理器</span><svg class="ic" style="width:10px;height:10px;color:var(--wb-dim)"><use href="#i-refresh"/></svg></div>
+            <div class="wb-search"><svg class="ic"><use href="#i-search"/></svg><span>过滤过程…</span></div>
+            <div class="wb-row"><svg class="ic" style="color:var(--wb-dim)"><use href="#i-folder"/></svg>工作簿1</div>
+            <div class="wb-row lv2 on"><svg class="ic" style="color:var(--wb-fn)"><use href="#i-code"/></svg>模块1<span class="tag">BAS</span></div>
+            <div class="wb-row lv3"><span style="color:var(--wb-ac)">ƒ</span>校验数据<span class="tag">L2</span></div>
+            <div class="wb-row lv3"><span style="color:var(--wb-ac)">ƒ</span>加载配置<span class="tag">L38</span></div>
+            <div class="wb-row lv3"><span style="color:var(--wb-ac)">ƒ</span>导出结果<span class="tag">L57</span></div>
+            <div class="wb-row lv2"><svg class="ic" style="color:var(--wb-kw)"><use href="#i-code"/></svg>类模块<span class="tag">CLS</span></div>
+            <div class="wb-row lv2"><svg class="ic" style="color:var(--wb-nu)"><use href="#i-window"/></svg>窗体1<span class="tag">FRM</span></div>
+          </aside>
+          <div class="wb-main">
+            <div class="wb-tabs"><span class="wb-tab on">校验数据.bas<span class="x">×</span></span><span class="wb-tab">配置.bas</span><span class="sp"><span class="b">Ctrl S</span></span></div>
+            <div class="wb-code">
+              <div class="cl"><span class="ln">1</span><span class="cc"><span class="wb-cm">' 校验当前表 A 列数据</span></span></div>
+              <div class="cl"><span class="ln">2</span><span class="cc"><span class="wb-kw">Sub</span> <span class="wb-fn">校验数据</span>()</span></div>
+              <div class="cl"><span class="ln">3</span><span class="cc">    <span class="wb-kw">Dim</span> <span class="wb-vr">wb</span> <span class="wb-kw">As Object</span></span></div>
+              <div class="cl"><span class="ln">4</span><span class="cc">    <span class="wb-kw">Set</span> <span class="wb-vr">wb</span> = <span class="wb-fn">CreateObject</span>(<span class="wb-st">"VbaCodeWorkbench.Log"</span>)</span></div>
+              <div class="cl"><span class="ln">5</span><span class="cc">    <span class="wb-vr">wb</span>.<span class="wb-fn">LogFrom</span> <span class="wb-st">"校验"</span>, <span class="wb-st">"开始"</span></span></div>
+              <div class="cl"><span class="ln">6</span><span class="cc">    <span class="wb-vr">wb</span>.<span class="wb-fn">LogWarn</span> <span class="wb-st">"第 7 行为空"</span><span class="caret"></span></span></div>
+              <div class="cl"><span class="ln">7</span><span class="cc"><span class="wb-kw">End Sub</span></span></div>
+              <div class="wb-pop show" style="right:14px;top:70px" aria-hidden="true">
+                <div class="it on"><svg class="ic"><use href="#i-bolt"/></svg>LogDebug<span class="sig">"$1"</span></div>
+                <div class="it"><svg class="ic"><use href="#i-bolt"/></svg>LogWarn<span class="sig">"$1"</span></div>
+                <div class="it"><svg class="ic"><use href="#i-bolt"/></svg>LogError<span class="sig">"$1"</span></div>
+                <div class="it"><svg class="ic"><use href="#i-bolt"/></svg>LogFrom<span class="sig">"$1","$2"</span></div>
+              </div>
+            </div>
+            <div class="wb-out">
+              <div class="oh"><svg class="ic" style="width:10px;height:10px"><use href="#i-terminal"/></svg>输出<span class="c">● 实时</span></div>
+              <div class="wb-or info show"><span class="tt">14:02:31</span><span class="lv">INFO</span><span class="tx">[校验] 开始校验 Sheet1 · 共 24 行</span></div>
+              <div class="wb-or warn show"><span class="tt">14:02:32</span><span class="lv">WARN</span><span class="tx">[校验] 第 7 行为空，已跳过</span></div>
+            </div>
+          </div>
+          <aside class="wb-snip">
+            <div class="sh">代码片段</div>
+            <div class="wb-sc"><div class="t"><span class="b">ERR</span>错误处理</div><div class="c">On Error GoTo EH …</div></div>
+            <div class="wb-sc"><div class="t"><span class="b">DICT</span>字典去重</div><div class="c">Set d = CreateObject(…)</div></div>
+            <div class="wb-sc"><div class="t"><span class="b">LOG</span>输出到工作台</div><div class="c">wb.Log "信息"</div></div>
+          </aside>
+        </div>
+      </div>
+      <div class="float-chip pulse" style="top:-44px;left:14px"><span class="d"></span>实时诊断 · 3 处<span class="k">M019</span></div>
+      <div class="float-chip" style="bottom:-18px;right:26px"><svg class="ic" style="width:14px;height:14px;color:var(--accent)"><use href="#i-cmd"/></svg>命令面板<span class="k">Ctrl K</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPEC STRIP ============ -->
+<section class="scene tight" id="spec" style="padding-top:0">
+  <div class="wrap">
+    <div class="spec-strip reveal">
+      <div class="s"><div class="n" data-count="20">20</div><div class="l">条静态检查规则</div></div>
+      <div class="s"><div class="n" data-count="8">8</div><div class="l">套编辑器主题</div></div>
+      <div class="s"><div class="n">∞</div><div class="l">自定义片段 · 代码仓库</div></div>
+      <div class="s"><div class="n">40<em>+</em></div><div class="l">条命令面板指令</div></div>
+      <div class="s"><div class="n">3<em>级</em></div><div class="l">工程 / 模块 / 过程树</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY / 对比 ============ -->
+<section class="scene" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num-eyebrow reveal"><span class="idx">01</span><span class="cat">为什么需要它</span></div>
+      <h2 class="h2 reveal d1">老编辑器能写代码，<br>但不该是<span class="hl">你每天忍受的样子</span>。</h2>
+      <p class="lead reveal d2">搜索靠翻、导航靠记、调试信息看不住、改动没处回退——这些都是原生 VBE 的老毛病。Code Workbench 不是把界面换个皮，而是把一整套现代工作流补齐。</p>
+    </div>
+    <div class="compare reveal d1">
+      <div class="hd">能力</div><div class="hd">原生 VBE</div><div class="hd acc">Code Workbench</div>
+      <div class="feat">全工程搜索 / 替换</div><div class="old rowl">逐模块手动翻找</div><div class="new rowl"><span class="tick">✓</span>关键字 / 正则，跨模块批量替换</div>
+      <div class="feat">代码编辑体验</div><div class="old rowl">纯文本框</div><div class="new rowl"><span class="tick">✓</span>高亮 · 补全 · 悬停文档 · 折叠 · 多光标</div>
+      <div class="feat">代码质量</div><div class="old rowl">编译时才知道错</div><div class="new rowl"><span class="tick">✓</span>20 条规则实时波浪线 + 悬浮说明</div>
+      <div class="feat">调试信息</div><div class="old rowl">Debug.Print 看不回</div><div class="new rowl"><span class="tick">✓</span>分级日志实时进面板，历史留存</div>
+      <div class="feat">版本与回退</div><div class="old rowl">覆盖即丢失</div><div class="new rowl"><span class="tick">✓</span>按工作簿快照 · 逐模块 diff · 一键恢复</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 实机演示 ============ -->
+<style>
+  .demo-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .demo-tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .demo-tab{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 15px;cursor:pointer;transition:.18s var(--ease-io)}
+  .demo-tab .ic{width:15px;height:15px;color:var(--dim)}
+  .demo-tab:hover{border-color:var(--line-3);color:var(--fg)}
+  .demo-tab.on{color:var(--accent-ink);background:var(--grad-accent);border-color:transparent;box-shadow:0 10px 24px -12px var(--accent-line)}
+  .demo-tab.on .ic{color:var(--accent-ink)}
+  .demo-play{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:var(--fg);background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:9px 16px;cursor:pointer;transition:.18s var(--ease-out)}
+  .demo-play:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .demo-play .ic{width:15px;height:15px;color:var(--accent)}
+  .demo-caption{margin-top:16px;display:flex;align-items:center;gap:14px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--surface-2),var(--surface));font-size:14px;color:var(--muted);box-shadow:var(--shadow-1)}
+  .demo-caption .step{font:750 12px var(--mono);color:var(--accent);flex:0 0 auto;padding:3px 9px;border-radius:6px;background:var(--accent-soft);border:1px solid var(--accent-line)}
+  .demo-caption .tx b{color:var(--fg);font-weight:650}
+  @media(max-width:760px){.demo-play{margin-left:0}}
+  .wb-code.anim .cl{opacity:0;transform:translateX(-5px)}
+  .wb-code.anim .cl.in{opacity:1;transform:none;transition:opacity .42s var(--ease-out),transform .42s var(--ease-out)}
+  /* Bento */
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .bento .bi{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:var(--r-md);padding:24px;position:relative;overflow:hidden;transition:border-color .2s var(--ease-io),transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+  .bento .bi::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.04),transparent 55%)}
+  .bento .bi:hover{border-color:var(--line-2);transform:translateY(-3px);box-shadow:var(--shadow-2)}
+  .bi.c2{grid-column:span 2}.bi.c3{grid-column:span 3}.bi.c4{grid-column:span 4}
+  .bi .cico{margin-bottom:14px}
+  .bi h4{font-size:15.5px;font-weight:700;margin-bottom:7px;letter-spacing:-.01em}
+  .bi p{font-size:12.8px;color:var(--muted);line-height:1.66}
+  .bi .kv{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+  @media(max-width:900px){.bento{grid-template-columns:repeat(2,1fr)}.bi.c2,.bi.c3,.bi.c4{grid-column:span 2}}
+  @media(max-width:560px){.bento{grid-template-columns:1fr}.bi.c2,.bi.c3,.bi.c4{grid-column:span 1}}
+  /* Accordion 功能全集 */
+  .acc{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);overflow:hidden;box-shadow:var(--shadow-1)}
+  .acc details{border-bottom:1px solid var(--line)}
+  .acc details:last-child{border-bottom:0}
+  .acc summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;align-items:center;gap:13px;font-weight:650;font-size:14.5px;color:var(--fg);transition:background .16s var(--ease-io)}
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary:hover{background:var(--surface-2)}
+  .acc summary .di{width:30px;height:30px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:0 0 auto;border:1px solid var(--accent-line)}
+  .acc summary .di .ic{width:16px;height:16px}
+  .acc summary .cnt{margin-left:auto;font:600 11px var(--mono);color:var(--dim)}
+  .acc summary .plus{width:24px;height:24px;border-radius:6px;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--muted);transition:transform .2s var(--ease-io),color .2s,border-color .2s;flex:0 0 auto}
+  .acc details[open] summary .plus{transform:rotate(45deg);color:var(--accent);border-color:var(--accent)}
+  .acc .body{padding:8px 20px 20px;display:flex;flex-wrap:wrap;gap:9px}
+  .acc .body .chip{font-size:12.5px;padding:6px 12px}
+  /* 收尾打磨 */
+  .hero h1,.hero .sub,h2.h2,.lead,.end h2{text-wrap:balance}
+  .hero-visual::before{content:"";position:absolute;inset:7% -6% -9% -6%;background:radial-gradient(58% 52% at 55% 45%,var(--accent-soft),transparent 72%);filter:blur(30px);z-index:-1;pointer-events:none}
+  .wb{box-shadow:0 50px 120px -34px rgba(0,0,0,.92),0 30px 60px -34px var(--accent-soft),inset 0 1px 0 rgba(255,255,255,.07)}
+  .compare>div{padding:15px 22px;font-size:14px}
+  .wb-code .cl.active{background:linear-gradient(90deg,var(--accent-soft),transparent 72%);box-shadow:inset 2px 0 0 var(--wb-ac);transition:background .18s var(--ease-io)}
+  .wb-code .cl.active .ln{color:var(--wb-ac)}
+  .wb-status{display:flex;align-items:center;gap:8px;height:26px;padding:0 12px;border-top:1px solid var(--wb-line);background:linear-gradient(180deg,var(--wb-panel),color-mix(in srgb,var(--wb-panel) 82%,#000));font:10px var(--mono);color:var(--wb-dim)}
+  .wb-status .dot{width:7px;height:7px;border-radius:50%;background:var(--wb-nu)}
+  .wb-status .r{margin-left:auto}
+  /* 标题循环打字机：幽灵占位固定布局 + 绝对定位打字层，杜绝跳动 */
+  .hero-title{position:relative}
+  .tw-ghost{visibility:hidden}
+  .tw-ghost>span:last-child,.tw-live>span:last-child{white-space:nowrap}
+  .tw-live{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+  .hero-copy,.hero-visual{min-width:0}
+  .tw-caret{display:inline-block;width:3px;height:.9em;background:var(--accent);vertical-align:-.08em;margin-left:2px;border-radius:1px;animation:blink 1s steps(1) infinite}
+  /* 可移植交付 */
+  .bi.c6{grid-column:span 6}
+  .compat-tools{display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+  .ctab{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 15px;cursor:pointer;transition:.16s var(--ease-io)}
+  .ctab:hover{color:var(--fg);border-color:var(--line-3)}
+  .ctab.on{color:var(--accent-ink);background:var(--grad-accent);border-color:transparent;box-shadow:0 8px 20px -12px var(--accent-line)}
+  .code-swap .codeblock{display:none}
+  .code-swap .codeblock.show{display:block}
+  .add{background:color-mix(in srgb,var(--accent) 15%,transparent);border-radius:4px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 26%,transparent)}
+  @media(max-width:900px){.bi.c6{grid-column:span 2}}
+  @media(max-width:560px){.bi.c6{grid-column:auto}}
+</style>
+
+<section class="scene" id="demo" style="background:linear-gradient(180deg,transparent,var(--bg-2) 10%,var(--bg-2) 90%,transparent)">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="num-eyebrow reveal"><span class="idx">02</span><span class="cat">实机演示</span></div>
+      <h2 class="h2 reveal d1">这不是一段视频，<br>是<span class="hl">真的在工作台里跑</span>。</h2>
+      <p class="lead reveal d2">点下面的场景，看它在真实的操作里怎么反应——补全、诊断、日志、主题，每个瞬间都能停住细看。</p>
+    </div>
+
+    <div class="reveal d1">
+      <div class="demo-bar">
+        <div class="demo-tabs" id="demoTabs">
+          <button class="demo-tab on" data-scene="edit"><svg class="ic"><use href="#i-zap"/></svg>智能补全</button>
+          <button class="demo-tab" data-scene="diag"><svg class="ic"><use href="#i-shield"/></svg>实时诊断</button>
+          <button class="demo-tab" data-scene="log"><svg class="ic"><use href="#i-terminal"/></svg>运行日志</button>
+          <button class="demo-tab" data-scene="nav"><svg class="ic"><use href="#i-nav"/></svg>代码导航</button>
+          <button class="demo-tab" data-scene="search"><svg class="ic"><use href="#i-search"/></svg>全工程搜索</button>
+          <button class="demo-tab" data-scene="snippet"><svg class="ic"><use href="#i-book"/></svg>代码片段</button>
+          <button class="demo-tab" data-scene="version"><svg class="ic"><use href="#i-git"/></svg>版本管理</button>
+          <button class="demo-tab" data-scene="theme"><svg class="ic"><use href="#i-palette"/></svg>切换主题</button>
+        </div>
+        <button class="demo-play" id="demoPlay"><svg class="ic"><use href="#i-refresh"/></svg><span id="demoPlayLabel">重播</span></button>
+      </div>
+
+      <div class="wb wb-skin" id="demoWb" data-skin="tokyo">
+        <div class="wb-cmdbar">
+          <span class="wb-logo"><svg class="ic"><use href="#i-logo"/></svg></span>
+          <span class="wb-name">Code Workbench<small>VBE 代码工作台</small></span>
+          <span class="wb-cmd"><svg class="ic"><use href="#i-search"/></svg><span>搜索代码、过程或命令…</span><span class="k">Ctrl K</span></span>
+          <span class="wb-stats" id="demoStats"><span class="st">工程 <b>1</b></span><span class="st">模块 <b>2</b></span></span>
+          <span class="wb-icons"><i><svg class="ic"><use href="#i-palette"/></svg></i><i><svg class="ic"><use href="#i-window"/></svg></i></span>
+        </div>
+        <div class="wb-body" style="min-height:360px">
+          <aside class="wb-side">
+            <div class="sh"><span>资源管理器</span><svg class="ic" style="width:10px;height:10px;color:var(--wb-dim)"><use href="#i-refresh"/></svg></div>
+            <div class="wb-search"><svg class="ic"><use href="#i-search"/></svg><span>过滤过程…</span></div>
+            <div class="wb-row"><svg class="ic" style="color:var(--wb-dim)"><use href="#i-folder"/></svg>工作簿1</div>
+            <div class="wb-row lv2 on"><svg class="ic" style="color:var(--wb-fn)"><use href="#i-code"/></svg>模块1<span class="tag">BAS</span></div>
+            <div class="wb-row lv3"><span style="color:var(--wb-ac)">ƒ</span>处理数据<span class="tag">L2</span></div>
+            <div class="wb-row lv3"><span style="color:var(--wb-ac)">ƒ</span>加载配置<span class="tag">L38</span></div>
+            <div class="wb-row lv3"><span style="color:var(--wb-ac)">ƒ</span>导出结果<span class="tag">L57</span></div>
+            <div class="wb-row lv2"><svg class="ic" style="color:var(--wb-kw)"><use href="#i-code"/></svg>类模块<span class="tag">CLS</span></div>
+          </aside>
+          <div class="wb-main">
+            <div class="wb-tabs"><span class="wb-tab on" id="demoTabLabel">模块1.bas<span class="x">×</span></span><span class="sp"><span class="b" id="demoSkinLabel">Tokyo Night</span></span></div>
+            <div class="wb-code anim" id="demoCode" style="min-height:296px">
+              <div class="wb-pop" id="demoPop"></div>
+              <div class="wb-card" id="demoCard"></div>
+            </div>
+            <div class="wb-out" id="demoOut">
+              <div class="oh"><svg class="ic" style="width:10px;height:10px"><use href="#i-terminal"/></svg>输出<span class="c" id="demoOutMeta">● 实时</span></div>
+              <div id="demoRows"></div>
+            </div>
+            <div class="wb-status" id="demoStatus"><span class="dot"></span><span id="demoStatusText">就绪</span><span class="r" id="demoPos">行 1, 列 1</span></div>
+          </div>
+          <aside class="wb-snip">
+            <div class="sh">代码片段</div>
+            <div class="wb-sc"><div class="t"><span class="b">ERR</span>错误处理</div><div class="c">On Error GoTo EH …</div></div>
+            <div class="wb-sc"><div class="t"><span class="b">DICT</span>字典去重</div><div class="c">Set d = CreateObject(…)</div></div>
+            <div class="wb-sc"><div class="t"><span class="b">LOG</span>输出到工作台</div><div class="c">wb.Log "信息"</div></div>
+          </aside>
+        </div>
+      </div>
+      <div class="demo-caption"><span class="step" id="demoStep">01 / 08</span><span class="tx" id="demoCap">输入 <b>ws.</b> 的瞬间，候选弹层列出方法与属性；Tab / Enter 采纳，补全范围可选当前模块或全工程。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 智能编辑 ============ -->
+<section class="scene" id="edit">
+  <div class="wrap">
+    <div class="split">
+      <div class="copy">
+        <div class="num-eyebrow reveal"><span class="idx">03</span><span class="cat">智能代码编辑</span></div>
+        <h2 class="h2 reveal d1">写代码的每一秒，<br><span class="hl">都有人搭把手。</span></h2>
+        <p class="lead reveal d2">不再是对着纯文本框敲字。高亮、补全、文档提示、折叠与多光标都成了默认配置——接近现代 IDE 的日常手感。</p>
+        <ul class="flist reveal d3">
+          <li><span class="fi">Aa</span><div><h4>语义语法高亮</h4><p>关键字、函数、字符串、注释、数字分色；当前标识符的其它出现位置同步高亮，中英文注释也认得出。</p></div></li>
+          <li><span class="fi">⚡</span><div><h4>智能自动补全</h4><p>VBA 关键字、工程内过程与变量、日志方法都会弹出候选，<span class="k">Tab / Enter</span> 采纳，范围可选当前模块或全工程。</p></div></li>
+          <li><span class="fi">?</span><div><h4>悬停即看文档</h4><p>鼠标停在函数或方法上浮出签名与说明，内置数百条 VBA 函数 / 类型 / 常量释义。</p></div></li>
+          <li><span class="fi">⌗</span><div><h4>折叠 · 多光标 · 列选择</h4><p>按 Sub / If / With / For 等块折叠；<span class="k">Alt</span> 竖选或追加多处光标，一次批量改名。</p></div></li>
+          <li><span class="fi">⇥</span><div><h4>智能缩进与格式化</h4><p>回车按结构自动缩进；<span class="k">Ctrl+Shift+F</span> 一键格式化对齐整段代码。</p></div></li>
+          <li><span class="fi">↺</span><div><h4>多级撤销 / 重做</h4><p>自带编辑历史，整段写回 VBE 之后依然能可靠撤销与重做。</p></div></li>
+        </ul>
+      </div>
+      <div class="visual">
+        <div class="wb wb-skin reveal d2" data-skin="tokyo">
+          <div class="wb-cmdbar">
+            <span class="wb-logo"><svg class="ic"><use href="#i-logo"/></svg></span>
+            <span class="wb-name">模块1.bas<small>编辑中</small></span>
+            <span class="wb-stats" style="margin-left:auto"><span class="st">AutoComplete <b>on</b></span></span>
+          </div>
+          <div class="wb-body" style="grid-template-columns:1fr;min-height:360px">
+            <div class="wb-main">
+              <div class="wb-tabs"><span class="wb-tab on">加载配置.bas</span><span class="sp"><span class="b">UTF-8</span><span class="b">VBA</span></span></div>
+              <div class="wb-code" style="min-height:300px">
+                <div class="cl"><span class="ln">1</span><span class="cc"><span class="wb-kw">Sub</span> <span class="wb-fn">加载配置</span>()</span></div>
+                <div class="cl"><span class="ln">2</span><span class="cc">    <span class="wb-kw">Dim</span> <span class="wb-vr">ws</span> <span class="wb-kw">As Worksheet</span></span></div>
+                <div class="cl"><span class="ln">3</span><span class="cc">    <span class="wb-kw">Set</span> <span class="wb-vr">ws</span> = <span class="wb-fn">ActiveSheet</span></span></div>
+                <div class="cl"><span class="ln">4</span><span class="cc">    <span class="wb-vr">ws</span>.<span class="wb-fn">Range</span>(<span class="wb-st">"A1"</span>).<span class="wb-fn">Value</span> = <span class="wb-st">"就绪"</span></span></div>
+                <div class="cl"><span class="ln">5</span><span class="cc">    <span class="wb-vr">ws</span>.<span class="wb-fn">Cells</span>(<span class="wb-nu">1</span>, <span class="wb-nu">1</span>).<span class="wb-fn">Select</span></span></div>
+                <div class="cl"><span class="ln">6</span><span class="cc">    <span class="wb-vr">ws</span>.<span class="wb-fn">Columns</span>(<span class="wb-st">"A"</span>).<span class="wb-fn">AutoFit</span></span></div>
+                <div class="cl"><span class="ln">7</span><span class="cc">    <span class="wb-vr">ws</span>.<span class="wb-fn">Offset</span>(<span class="wb-nu">1</span>, <span class="wb-nu">0</span>).<span class="wb-fn">Select</span><span class="caret"></span></span></div>
+                <div class="cl"><span class="ln">8</span><span class="cc"><span class="wb-kw">End Sub</span></span></div>
+                <div class="wb-card show" style="right:12px;top:150px" aria-hidden="true">
+                  <span class="pill" style="color:var(--wb-ac);background:var(--accent-soft)">VBA 内置 · Worksheet.Range</span>
+                  <div class="sg">Range(Cell1, [Cell2]) As Range</div>
+                  <div class="d">返回一个 Range 对象，代表单元格或区域；可配合 Value 读写内容。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pills" style="margin-top:16px;justify-content:center">
+          <span class="pillx"><svg class="ic"><use href="#i-check"/></svg>高亮随主题联动</span>
+          <span class="pillx"><svg class="ic"><use href="#i-check"/></svg>括号引号自动配对</span>
+          <span class="pillx"><svg class="ic"><use href="#i-check"/></svg>行号与当前行高亮</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ 04 诊断与质量 ============ -->
+<section class="scene" id="quality" style="background:linear-gradient(180deg,transparent,var(--bg-2) 10%,var(--bg-2) 90%,transparent)">
+  <div class="wrap">
+    <div class="split rev">
+      <div class="copy">
+        <div class="num-eyebrow reveal"><span class="idx">04</span><span class="cat">实时诊断与质量</span></div>
+        <h2 class="h2 reveal d1">写回 VBE 之前，<br><span class="hl">先帮你想一遍。</span></h2>
+        <p class="lead reveal d2">边写边检查：问题在行下画波浪线，悬停即看说明卡；保存前拦截高危项，还能一键批量修复、做安全重构。</p>
+        <ul class="flist reveal d3">
+          <li><span class="fi">◱</span><div><h4>逐条可开关的规则引擎</h4><p>20 条规则自由勾选启用，按项目习惯定制严格程度。</p></div></li>
+          <li><span class="fi">⚑</span><div><h4>保存前高危拦截</h4><p>含高危问题时，写回 VBE 前二次确认，避免把隐患带进运行。</p></div></li>
+          <li><span class="fi">∑</span><div><h4>复杂度与质量度量</h4><p>质量面板查看过程复杂度、行数等度量，一眼看清哪些该拆。</p></div></li>
+        </ul>
+        <div class="pills reveal d3" style="margin-top:16px">
+          <span class="pillx"><svg class="ic"><use href="#i-warn"/></svg>批量补 Option Explicit</span>
+          <span class="pillx"><svg class="ic"><use href="#i-warn"/></svg>批量补错误处理</span>
+          <span class="pillx"><svg class="ic"><use href="#i-code"/></svg>提取过程 / 引入常量 / 重命名</span>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="wb wb-skin reveal d2" data-skin="tokyo">
+          <div class="wb-cmdbar">
+            <span class="wb-logo"><svg class="ic"><use href="#i-logo"/></svg></span>
+            <span class="wb-name">模块1.bas<small>质量检查</small></span>
+            <span class="wb-stats" style="margin-left:auto"><span class="st" style="color:var(--pink)">● 3 个问题</span></span>
+          </div>
+          <div class="wb-body" style="grid-template-columns:1fr;min-height:280px">
+            <div class="wb-main">
+              <div class="wb-tabs"><span class="wb-tab on">处理数据.bas</span><span class="sp"><span class="b">M001–M020</span></span></div>
+              <div class="wb-code" style="min-height:230px">
+                <div class="cl"><span class="ln">1</span><span class="cc"><span class="wb-kw">Sub</span> <span class="wb-fn">处理数据</span>()</span></div>
+                <div class="cl"><span class="ln">2</span><span class="cc">    <span class="wb-kw">Dim</span> <span class="wb-vr">i</span> <span class="wb-kw">As Integer</span></span></div>
+                <div class="cl"><span class="ln">3</span><span class="cc">    <span class="wb-vr">i</span> = <span class="sq">CInt(<span class="wb-nu">40000</span>)</span></span></div>
+                <div class="cl"><span class="ln">4</span><span class="cc">    <span class="wb-vr">total</span> = <span class="wb-vr">total</span> / <span class="sq"><span class="wb-nu">0</span></span></span></div>
+                <div class="cl"><span class="ln">5</span><span class="cc"><span class="wb-kw">End Sub</span></span></div>
+                <div class="wb-card show" style="right:12px;top:86px;border-left:3px solid var(--pink)" aria-hidden="true">
+                  <span class="pill" style="color:var(--pink);background:color-mix(in srgb,var(--pink) 15%,transparent)">M019 · 高危</span>
+                  <div class="sg">数值溢出风险</div>
+                  <div class="d">CInt(40000) 超出 Integer 范围(32767)，运行将报「溢出」。建议改用 CLng。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pills" style="margin-top:16px;justify-content:center">
+          <span class="pillx"><svg class="ic" style="color:var(--pink)"><use href="#i-warn"/></svg>高危 · 红</span>
+          <span class="pillx"><svg class="ic" style="color:var(--warn)"><use href="#i-warn"/></svg>中风险 · 黄</span>
+          <span class="pillx"><svg class="ic" style="color:var(--sky)"><use href="#i-info"/></svg>提示 · 蓝</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:clamp(40px,5vw,64px)">
+      <h3 class="reveal" style="font-size:clamp(20px,2.2vw,26px);font-weight:750;letter-spacing:-.02em;margin-bottom:6px">全部 20 条静态检查规则</h3>
+      <p class="reveal d1" style="color:var(--muted);font-size:14px;margin-bottom:22px">覆盖写法规范、结构与「运行时错误风险」三类，帮你写出更稳的 VBA。</p>
+      <div class="ledger reveal d1">
+        <div class="ledger-grid">
+          <div>
+            <div class="rule"><span class="rid">M001</span><span class="rn">缺少 Option Explicit</span><span class="sev h">高</span></div>
+            <div class="rule"><span class="rid">M002</span><span class="rn">隐式 Variant 变量</span><span class="sev m">中</span></div>
+            <div class="rule"><span class="rid">M003</span><span class="rn">过程缺少错误处理</span><span class="sev m">中</span></div>
+            <div class="rule"><span class="rid">M004</span><span class="rn">避免使用 GoTo</span><span class="sev m">中</span></div>
+            <div class="rule"><span class="rid">M005</span><span class="rn">过程过长</span><span class="sev m">中</span></div>
+            <div class="rule"><span class="rid">M006</span><span class="rn">嵌套过深</span><span class="sev m">中</span></div>
+            <div class="rule"><span class="rid">M007</span><span class="rn">未使用的参数</span><span class="sev l">低</span></div>
+            <div class="rule"><span class="rid">M008</span><span class="rn">未使用的局部变量</span><span class="sev l">低</span></div>
+            <div class="rule"><span class="rid">M009</span><span class="rn">死过程（无调用点）</span><span class="sev l">低</span></div>
+            <div class="rule"><span class="rid">M010</span><span class="rn">魔法数字</span><span class="sev l">低</span></div>
+          </div>
+          <div>
+            <div class="rule"><span class="rid">M011</span><span class="rn">危险调用（Shell / Kill / API）</span><span class="sev h">高</span></div>
+            <div class="rule"><span class="rid">M012</span><span class="rn">块 / 括号未闭合</span><span class="sev h">高</span></div>
+            <div class="rule"><span class="rid">M013</span><span class="rn">类型不匹配风险</span><span class="sev m">中</span></div>
+            <div class="rule"><span class="rid">M014</span><span class="rn">对象变量未实例化</span><span class="sev m">中</span></div>
+            <div class="rule"><span class="rid">M015</span><span class="rn">数组下标越界风险</span><span class="sev m">中</span></div>
+            <div class="rule"><span class="rid">M016</span><span class="rn">除数为零</span><span class="sev h">高</span></div>
+            <div class="rule"><span class="rid">M017</span><span class="rn">文件未找到风险</span><span class="sev l">低</span></div>
+            <div class="rule"><span class="rid">M018</span><span class="rn">权限被拒绝风险</span><span class="sev l">低</span></div>
+            <div class="rule"><span class="rid">M019</span><span class="rn">数值溢出风险</span><span class="sev m">中</span></div>
+            <div class="rule"><span class="rid">M020</span><span class="rn">门面变量未初始化</span><span class="sev h">高</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 输出与日志 ============ -->
+<section class="scene" id="output">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="num-eyebrow reveal"><span class="idx">05</span><span class="cat">输出面板与运行日志</span></div>
+      <h2 class="h2 reveal d1">调试信息，<br><span class="hl">自己走到你面前。</span></h2>
+      <p class="lead reveal d2">原生 <b>Debug.Print</b> 的输出很难看住。工作台提供一个常驻底部的输出面板：宏里一行代码，日志就实时分级显示，历史还会留存。</p>
+    </div>
+
+    <div class="split" style="align-items:start">
+      <div class="copy">
+        <div class="codeblock reveal d1">
+          <div class="cb-head"><svg class="ic"><use href="#i-terminal"/></svg>在你的 VBA 宏里<span class="dot"></span></div>
+<pre><span class="c-kw">Dim</span> wb <span class="c-kw">As Object</span>
+<span class="c-kw">Set</span> wb = <span class="c-fn">CreateObject</span>(<span class="c-st">"VbaCodeWorkbench.Log"</span>)
+wb.<span class="c-fn">Log</span> <span class="c-st">"普通信息"</span>
+wb.<span class="c-fn">LogWarn</span> <span class="c-st">"警告"</span> : wb.<span class="c-fn">LogError</span> <span class="c-st">"错误"</span>
+wb.<span class="c-fn">LogFrom</span> <span class="c-st">"数据校验"</span>, <span class="c-st">"带来源的输出"</span>
+wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""错误"":1}]"</span></pre>
+        </div>
+        <div class="callout reveal d2">
+          <svg class="ic"><use href="#i-info"/></svg>
+          <div class="cx">即使插件未安装也不会让主流程崩：<b>On Error Resume Next</b> 取值后判断是否为空即可——日志只是锦上添花，不影响宏本身逻辑。</div>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="wb wb-skin reveal d2" data-skin="tokyo">
+          <div class="wb-cmdbar">
+            <span class="wb-logo"><svg class="ic"><use href="#i-terminal"/></svg></span>
+            <span class="wb-name">输出<small>实时日志</small></span>
+            <span class="wb-stats" style="margin-left:auto">
+              <span class="st">全部</span><span class="st">信息</span><span class="st">警告</span><span class="st">错误</span><span class="st">调试</span><span class="st">表格</span>
+            </span>
+          </div>
+          <div class="wb-out" style="max-height:none;padding:8px 0">
+            <div class="wb-or info show"><span class="tt">14:02:31</span><span class="lv">INFO</span><span class="tx">[校验] 开始校验 Sheet1 · 共 24 行</span></div>
+            <div class="wb-or warn show"><span class="tt">14:02:32</span><span class="lv">WARN</span><span class="tx">[校验] 第 7 行为空，已跳过</span></div>
+            <div class="wb-or error show"><span class="tt">14:02:32</span><span class="lv">ERROR</span><span class="tx">[校验] 第 12 行非数值：N/A</span></div>
+            <div class="wb-or debug show"><span class="tt">14:02:32</span><span class="lv">DEBUG</span><span class="tx">[校验] 循环到第 18 行</span></div>
+            <div class="wb-or table show"><span class="tt">14:02:33</span><span class="lv">TABLE</span><span class="tx">{ 通过: 18, 警告: 2, 错误: 1 }</span></div>
+            <div class="wb-or info show"><span class="tt">14:02:33</span><span class="lv">INFO</span><span class="tx">[校验] 完成：通过 18 · 警告 2 · 错误 1</span></div>
+          </div>
+        </div>
+        <div class="pills" style="margin-top:16px;justify-content:center">
+          <span class="pillx"><svg class="ic"><use href="#i-bolt"/></svg>LogTable 转表格</span>
+          <span class="pillx"><svg class="ic"><use href="#i-check"/></svg>6 级过滤</span>
+          <span class="pillx"><svg class="ic"><use href="#i-check"/></svg>关闭不丢</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card reveal">
+        <div class="cico"><svg class="ic"><use href="#i-palette"/></svg></div>
+        <h3>分级着色</h3>
+        <p>信息、警告、错误、调试、表格各有专属颜色，扫一眼就知道哪里出了状况。</p>
+      </div>
+      <div class="card reveal d1">
+        <div class="cico"><svg class="ic"><use href="#i-search"/></svg></div>
+        <h3>来源标签与时间戳</h3>
+        <p>用 <span class="mono" style="color:var(--accent-2)">LogFrom</span> 标注来源，按级别与来源快速定位问题发生的环节。</p>
+      </div>
+      <div class="card reveal d2">
+        <div class="cico"><svg class="ic"><use href="#i-layers"/></svg></div>
+        <h3>历史留存</h3>
+        <p>输出写入本地库，面板关掉也不怕；随时点「历史」把之前的日志重新载回来。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 可移植交付：降级 / 升级 ============ -->
+<section class="scene" id="compat" style="background:linear-gradient(180deg,transparent,var(--bg-2) 10%,var(--bg-2) 90%,transparent)">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow c reveal"><span class="dot"></span>可移植交付 · 前后兼容</div>
+      <h2 class="h2 reveal d1">发给别人的宏，<br><span class="hl">没装工作台也不崩。</span></h2>
+      <p class="lead reveal d2">用 <b>wb.Log</b> 写的宏，到了没装 Code Workbench 的机器上，一句 <b>CreateObject</b> 就会报错、把整个宏带崩。工作台给了一对方向相反的一键操作——既能享受分级面板，又能把代码安全带得走。</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="card reveal">
+        <div class="cico"><svg class="ic" style="transform:rotate(90deg)"><use href="#i-arrow"/></svg></div>
+        <h3>降级原生兼容</h3>
+        <p>让当前模块在没装工作台的机器上也照常运行：给日志对象初始化加容错、把每个 <span class="mono" style="color:var(--accent-2)">wb.Log</span> 调用改成"没装就走 Debug.Print"、把 <span class="mono" style="color:var(--accent-2)">wb.Eval</span> 等门面赋值兜底为占位。装了工作台仍走面板，没装就安静降级。</p>
+        <div class="chips"><span class="chip">容错初始化</span><span class="chip">日志 → Debug.Print</span><span class="chip">能力占位保护</span><span class="chip">幂等可重复</span></div>
+      </div>
+      <div class="card reveal d1">
+        <div class="cico"><svg class="ic" style="transform:rotate(-90deg)"><use href="#i-arrow"/></svg></div>
+        <h3>升级回工作台版</h3>
+        <p>降级的精确逆变换：删掉容错包裹、取回 Else 分支里的工作台原文，<b>100% 还原</b>到改造前；只识别降级特征行，你自己手写的 If…Else 不会被误改。</p>
+        <div class="chips"><span class="chip">100% 还原</span><span class="chip">精确逆变换</span><span class="chip">只认降级行</span><span class="chip">一键完成</span></div>
+      </div>
+    </div>
+
+    <div class="reveal d1" style="margin-top:26px">
+      <div class="compat-tools">
+        <button class="ctab on" data-code="orig" type="button">工作台版</button>
+        <button class="ctab" data-code="deg" type="button">降级兼容版</button>
+      </div>
+      <div class="code-swap">
+        <div class="codeblock show" id="codeOrig">
+          <div class="cb-head"><svg class="ic"><use href="#i-code"/></svg>模块1.bas · 工作台版<span class="dot"></span></div>
+<pre><span class="c-kw">Sub</span> <span class="c-fn">校验数据</span>()
+    <span class="c-kw">Dim</span> wb <span class="c-kw">As Object</span>
+    <span class="c-kw">Set</span> wb = <span class="c-fn">CreateObject</span>(<span class="c-st">"VbaCodeWorkbench.Log"</span>)
+    wb.<span class="c-fn">LogFrom</span> <span class="c-st">"校验"</span>, <span class="c-st">"开始"</span>
+    wb.<span class="c-fn">LogWarn</span> <span class="c-st">"第 7 行为空"</span>
+    wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18}]"</span>
+<span class="c-kw">End Sub</span></pre>
+        </div>
+        <div class="codeblock" id="codeDeg">
+          <div class="cb-head"><svg class="ic"><use href="#i-shield"/></svg>模块1.bas · 降级兼容版<span class="dot"></span></div>
+<pre><span class="c-kw">Sub</span> <span class="c-fn">校验数据</span>()
+    <span class="c-kw">Dim</span> wb <span class="c-kw">As Object</span>
+<span class="add">    On Error Resume Next</span>
+    <span class="c-kw">Set</span> wb = <span class="c-fn">CreateObject</span>(<span class="c-st">"VbaCodeWorkbench.Log"</span>)
+<span class="add">    On Error GoTo 0</span>
+<span class="add">    If wb Is Nothing Then Debug.Print "[校验] " &amp; ("开始") Else </span>wb.<span class="c-fn">LogFrom</span> <span class="c-st">"校验"</span>, <span class="c-st">"开始"</span>
+<span class="add">    If wb Is Nothing Then Debug.Print "[WARN] " &amp; ("第 7 行为空") Else </span>wb.<span class="c-fn">LogWarn</span> <span class="c-st">"第 7 行为空"</span>
+<span class="add">    If wb Is Nothing Then Debug.Print "[TABLE] " &amp; ("[{" &amp; Chr(34) &amp; "通过" &amp; Chr(34) &amp; ":18}]") Else </span>wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18}]"</span>
+<span class="c-kw">End Sub</span></pre>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:18px">
+        <svg class="ic"><use href="#i-info"/></svg>
+        <div class="cx" id="compatCap">装了工作台：照常享受分级面板与门面能力；没装：日志自动退回原生立即窗口（<b>Ctrl+G</b>）的 <b>Debug.Print</b>，宏照样跑通。</div>
+      </div>
+      <div class="pills" style="justify-content:center;margin-top:18px">
+        <span class="pillx"><svg class="ic"><use href="#i-cmd"/></svg>命令面板 Ctrl K</span>
+        <span class="pillx"><svg class="ic"><use href="#i-check"/></svg>右键菜单</span>
+        <span class="pillx"><svg class="ic"><use href="#i-window"/></svg>仅作用于当前模块</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 能力全景 Bento + 功能全集 ============ -->
+<section class="scene" id="breadth" style="background:linear-gradient(180deg,transparent,var(--bg-2) 8%,var(--bg-2) 92%,transparent)">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="num-eyebrow reveal"><span class="idx">06</span><span class="cat">能力全景</span></div>
+      <h2 class="h2 reveal d1">除了写代码，<br>它还把<span class="hl">一整条工作流</span>也接住了。</h2>
+      <p class="lead reveal d2">运行调试、导航检索、片段仓库、版本回退、工程与文件——你每天要点的那些，工作台都备好了。</p>
+    </div>
+
+    <div class="bento">
+      <div class="bi c3 reveal">
+        <div class="cico"><svg class="ic"><use href="#i-play"/></svg></div>
+        <h4>运行与调试</h4>
+        <p>不离开面板就能验证。运行光标所在过程，跑单元测试，设断点、单步走查，随手在立即窗口试算。</p>
+        <div class="kv"><span class="chip">F5 运行</span><span class="chip">Test* 单元测试</span><span class="chip">F9 断点</span><span class="chip">F8 单步</span><span class="chip">Ctrl G 立即窗口</span></div>
+      </div>
+      <div class="bi c3 reveal d1">
+        <div class="cico"><svg class="ic"><use href="#i-nav"/></svg></div>
+        <h4>导航与检索</h4>
+        <p>三级树定位，符号级跳转，全工程搜索替换；需要查外部依赖时，对象浏览器、引用管理与条件编译都在手边。</p>
+        <div class="kv"><span class="chip">三级树</span><span class="chip">F12 转到定义</span><span class="chip">Shift F12 引用</span><span class="chip">全工程搜索 / 替换</span><span class="chip">对象浏览器 · 引用 · 条件编译</span></div>
+      </div>
+      <div class="bi c2 reveal">
+        <div class="cico"><svg class="ic"><use href="#i-book"/></svg></div>
+        <h4>自定义代码片段</h4>
+        <p>把常用代码存成片段：输入触发词即自动补全插入，支持搜索、权重排序与 CSV 导入导出，随取随用。</p>
+        <div class="kv"><span class="chip">触发词补全</span><span class="chip">自定义</span><span class="chip">CSV</span></div>
+      </div>
+      <div class="bi c2 reveal d1">
+        <div class="cico"><svg class="ic"><use href="#i-package"/></svg></div>
+        <h4>代码仓库</h4>
+        <p>存放整段模块级代码，按标题 / 标签检索；一键创建为新模块写回工程，或直接运行验证。</p>
+        <div class="kv"><span class="chip">整段模块</span><span class="chip">一键成模块</span><span class="chip">直接运行</span></div>
+      </div>
+      <div class="bi c2 reveal d2">
+        <div class="cico"><svg class="ic"><use href="#i-git"/></svg></div>
+        <h4>版本管理</h4>
+        <p>按工作簿隔离的快照，逐模块差异对比，恢复到历史版本前自动备份当前状态。</p>
+        <div class="kv"><span class="chip">快照</span><span class="chip">diff</span><span class="chip">一键恢复</span></div>
+      </div>
+      <div class="bi c3 reveal">
+        <div class="cico"><svg class="ic"><use href="#i-folder"/></svg></div>
+        <h4>工程与模块管理</h4>
+        <p>新建标准模块 / 类模块 / 窗体，删除、重命名、复制；导入导出 .bas / .cls，打开窗体设计器、查看模块属性，多工程切换。</p>
+        <div class="kv"><span class="chip">增删改</span><span class="chip">导入导出</span><span class="chip">设计器</span><span class="chip">多工程</span></div>
+      </div>
+      <div class="bi c3 reveal d1">
+        <div class="cico"><svg class="ic"><use href="#i-refresh"/></svg></div>
+        <h4>备份 · 对比 · 外部同步</h4>
+        <p>把工程全部模块导出到目录做备份；当前代码与磁盘文件逐处对比；监听外部 .bas 变更自动同步回 VBE。</p>
+        <div class="kv"><span class="chip">全模块备份</span><span class="chip">磁盘差异</span><span class="chip">3 秒同步</span></div>
+      </div>
+      <div class="bi c6 reveal d2">
+        <div class="cico"><svg class="ic"><use href="#i-shield"/></svg></div>
+        <h4>可移植交付 · 一键降级 / 升级</h4>
+        <p>用 wb.Log 写的宏，发到没装工作台的机器也不报错：一键「降级原生兼容」把日志退回 Debug.Print、门面能力占位保护；再一键「升级回工作台版」100% 还原到工作台调用。</p>
+        <div class="kv"><span class="chip">降级兼容</span><span class="chip">升级还原</span><span class="chip">幂等</span><span class="chip">Ctrl K</span></div>
+      </div>
+    </div>
+
+    <!-- 功能全集 -->
+    <div style="margin-top:clamp(40px,5vw,64px)">
+      <div class="center" style="margin-bottom:24px">
+        <h3 class="reveal" style="font-size:clamp(20px,2.4vw,28px);font-weight:750;letter-spacing:-.02em">完整功能清单</h3>
+        <p class="reveal d1" style="color:var(--muted);font-size:14px;margin-top:8px">点开任意分组，查看该类别下的全部能力。</p>
+      </div>
+      <div class="acc reveal d1">
+        <details open>
+          <summary><span class="di"><svg class="ic"><use href="#i-code"/></svg></span>智能代码编辑<span class="cnt">12 项</span><span class="plus">+</span></summary>
+          <div class="body">
+            <span class="chip">语法高亮</span><span class="chip">当前标识符高亮</span><span class="chip">自动补全</span><span class="chip">悬停 API 文档</span><span class="chip">代码折叠</span><span class="chip">多光标</span><span class="chip">列选择</span><span class="chip">智能自动缩进</span><span class="chip">一键格式化</span><span class="chip">多级撤销 / 重做</span><span class="chip">括号引号配对</span><span class="chip">行号与当前行高亮</span>
+          </div>
+        </details>
+        <details>
+          <summary><span class="di"><svg class="ic"><use href="#i-shield"/></svg></span>实时诊断与代码质量<span class="cnt">15 项</span><span class="plus">+</span></summary>
+          <div class="body">
+            <span class="chip">20 条规则 M001–M020</span><span class="chip">实时波浪线</span><span class="chip">悬浮说明卡</span><span class="chip">逐条开关</span><span class="chip">保存前高危拦截</span><span class="chip">复杂度 / 质量度量</span><span class="chip">批量补 Option Explicit</span><span class="chip">批量补错误处理</span><span class="chip">批量补 Dim</span><span class="chip">门面变量初始化</span><span class="chip">提取过程</span><span class="chip">移除未用参数</span><span class="chip">引入常量</span><span class="chip">重命名符号</span><span class="chip">未使用变量扫描</span>
+          </div>
+        </details>
+        <details>
+          <summary><span class="di"><svg class="ic"><use href="#i-play"/></svg></span>运行与调试<span class="cnt">8 项</span><span class="plus">+</span></summary>
+          <div class="body">
+            <span class="chip">运行当前过程 F5</span><span class="chip">过程树右键运行</span><span class="chip">单元测试发现</span><span class="chip">运行 Test* 过程</span><span class="chip">断点 F9</span><span class="chip">逐语句 F8</span><span class="chip">逐过程 Shift+F8</span><span class="chip">立即窗口 Ctrl+G</span>
+          </div>
+        </details>
+        <details>
+          <summary><span class="di"><svg class="ic"><use href="#i-terminal"/></svg></span>输出面板与运行日志<span class="cnt">12 项</span><span class="plus">+</span></summary>
+          <div class="body">
+            <span class="chip">Log</span><span class="chip">LogInfo</span><span class="chip">LogDebug</span><span class="chip">LogWarn</span><span class="chip">LogError</span><span class="chip">LogFrom 来源标签</span><span class="chip">LogTable 表格</span><span class="chip">Clear 清空</span><span class="chip">分级着色</span><span class="chip">6 级过滤</span><span class="chip">历史回看</span><span class="chip">本地持久化</span>
+          </div>
+        </details>
+        <details>
+          <summary><span class="di"><svg class="ic"><use href="#i-nav"/></svg></span>导航与检索<span class="cnt">12 项</span><span class="plus">+</span></summary>
+          <div class="body">
+            <span class="chip">三级树</span><span class="chip">过程树 / 工程树切换</span><span class="chip">过程过滤</span><span class="chip">全工程搜索</span><span class="chip">正则 · 区分大小写</span><span class="chip">跨模块批量替换</span><span class="chip">转到定义 F12</span><span class="chip">查找引用 Shift+F12</span><span class="chip">导航历史</span><span class="chip">对象浏览器</span><span class="chip">引用管理</span><span class="chip">条件编译常量</span>
+          </div>
+        </details>
+        <details>
+          <summary><span class="di"><svg class="ic"><use href="#i-package"/></svg></span>片段 · 仓库 · 版本<span class="cnt">13 项</span><span class="plus">+</span></summary>
+          <div class="body">
+            <span class="chip">触发词自动补全</span><span class="chip">自定义片段</span><span class="chip">权重排序</span><span class="chip">片段搜索</span><span class="chip">CSV 导入导出</span><span class="chip">代码仓库</span><span class="chip">一键创建为模块</span><span class="chip">直接运行仓库代码</span><span class="chip">版本快照</span><span class="chip">按工作簿隔离</span><span class="chip">逐模块 diff</span><span class="chip">一键恢复</span><span class="chip">恢复前自动备份</span>
+          </div>
+        </details>
+        <details>
+          <summary><span class="di"><svg class="ic"><use href="#i-folder"/></svg></span>工程与文件<span class="cnt">13 项</span><span class="plus">+</span></summary>
+          <div class="body">
+            <span class="chip">新建标准 / 类 / 窗体</span><span class="chip">删除模块</span><span class="chip">重命名模块</span><span class="chip">复制模块</span><span class="chip">导入 .bas / .cls</span><span class="chip">导出 .bas / .cls</span><span class="chip">打开设计器</span><span class="chip">模块属性</span><span class="chip">清空工程</span><span class="chip">多工程切换</span><span class="chip">全模块备份</span><span class="chip">磁盘差异对比</span><span class="chip">外部编辑器同步</span>
+          </div>
+        </details>
+        <details>
+          <summary><span class="di"><svg class="ic"><use href="#i-palette"/></svg></span>界面与个性化<span class="cnt">12 项</span><span class="plus">+</span></summary>
+          <div class="body">
+            <span class="chip">命令面板 Ctrl+K</span><span class="chip">40+ 命令指令</span><span class="chip">8 套主题</span><span class="chip">主题选择窗</span><span class="chip">高亮随主题联动</span><span class="chip">界面缩放 50–250%</span><span class="chip">窗口三档尺寸</span><span class="chip">自定义右键菜单</span><span class="chip">自定义字体 / 配色 / 字号 / 行高 / 缩进</span><span class="chip">补全范围设置</span><span class="chip">实时诊断开关</span><span class="chip">设置持久化</span>
+          </div>
+        </details>
+        <details>
+          <summary><span class="di"><svg class="ic"><use href="#i-shield"/></svg></span>可移植交付 · 降级 / 升级<span class="cnt">9 项</span><span class="plus">+</span></summary>
+          <div class="body">
+            <span class="chip">一键降级原生兼容</span><span class="chip">容错初始化</span><span class="chip">日志调用点降级到 Debug.Print</span><span class="chip">门面能力占位保护</span><span class="chip">幂等可重复</span><span class="chip">一键升级回工作台版</span><span class="chip">精确逆变换</span><span class="chip">100% 还原原文</span><span class="chip">只识别降级特征行</span>
+          </div>
+        </details>
+        <details>
+          <summary><span class="di"><svg class="ic"><use href="#i-lock"/></svg></span>数据与安全<span class="cnt">5 项</span><span class="plus">+</span></summary>
+          <div class="body">
+            <span class="chip">纯本地运行</span><span class="chip">不联网</span><span class="chip">不上传代码</span><span class="chip">日志仅本地诊断</span><span class="chip">按工作簿唯一标识区分同名工程</span>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 主题与个性化 ============ -->
+<section class="scene" id="themes">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="num-eyebrow reveal"><span class="idx">07</span><span class="cat">主题与个性化</span></div>
+      <h2 class="h2 reveal d1">一个入口触达全部，<br>顺手<span class="hl">调成你喜欢的样子</span>。</h2>
+      <p class="lead reveal d2"><b>Ctrl+K</b> 唤起命令面板，输入关键字即可执行任意操作。外观从主题到字体都能自定义，并且记住你的选择。</p>
+    </div>
+
+    <div class="grid g3" style="margin-bottom:clamp(40px,5vw,60px)">
+      <div class="card reveal">
+        <div class="cico"><svg class="ic"><use href="#i-cmd"/></svg></div>
+        <h3>命令面板</h3>
+        <p>40 多条指令一处可达：搜代码、跳过程、运行检查、切主题、管模块……输入即模糊匹配，方向键选择、回车执行。</p>
+        <div style="margin-top:14px;border:1px solid var(--line);border-radius:9px;background:var(--bg-3);padding:6px;font:11px var(--mono)">
+          <div style="display:flex;align-items:center;gap:7px;padding:6px 8px;border-bottom:1px solid var(--line);color:var(--muted)"><svg class="ic" style="width:11px;height:11px;color:var(--accent)"><use href="#i-search"/></svg>检查<span class="caret" style="height:11px"></span></div>
+          <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:5px;background:var(--accent-soft);color:var(--fg)"><svg class="ic" style="width:11px;height:11px;color:var(--accent)"><use href="#i-check"/></svg>静态代码检查</div>
+          <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;color:var(--dim)"><svg class="ic" style="width:11px;height:11px"><use href="#i-play"/></svg>运行当前过程<span style="margin-left:auto;font-size:9px">F5</span></div>
+        </div>
+      </div>
+      <div class="card reveal d1">
+        <div class="cico"><svg class="ic"><use href="#i-window"/></svg></div>
+        <h3>缩放与窗口</h3>
+        <p><span class="kbd">Ctrl+=</span> 放大、<span class="kbd">Ctrl+-</span> 缩小、<span class="kbd">Ctrl+0</span> 复原（50%–250%）。窗口可在标准 / 大 / 超大之间切换，也能直接拖大填满。</p>
+        <div class="chips"><span class="chip">50%–250%</span><span class="chip">三档窗口</span><span class="chip">拖大填满</span></div>
+      </div>
+      <div class="card reveal d2">
+        <div class="cico"><svg class="ic"><use href="#i-palette"/></svg></div>
+        <h3>自定义与记忆</h3>
+        <p>代码字体、界面字体、字号、行高、缩进、背景、缩进线、光标颜色都能单调，即时预览可恢复默认；右键菜单按上下文定制，所有设置重开自动恢复。</p>
+        <div class="chips"><span class="chip">字体 · 配色</span><span class="chip">右键菜单</span><span class="chip">设置持久化</span></div>
+      </div>
+    </div>
+
+    <div class="center" style="margin-bottom:26px">
+      <h3 class="reveal" style="font-size:clamp(20px,2.4vw,28px);font-weight:750;letter-spacing:-.02em">8 套主题，<span class="hl">点一下即换</span></h3>
+      <p class="reveal d1" style="color:var(--muted);font-size:14px;margin-top:8px">明暗两族兼备，语法高亮随主题联动；顶部调色板按钮弹出主题选择窗，每张卡片都带真实配色预览。</p>
+    </div>
+    <div class="theme-grid">
+      <div class="theme-card reveal"><div class="pv" style="background:#10131c;color:#d4def5"><span class="pl" style="background:rgba(122,162,247,.22);color:#7aa2f7">Accent</span><div><span style="color:#bb9af7">Keyword</span> <span style="color:#9ece6a">"String"</span></div></div><div class="mt"><span class="nm">Tokyo Night</span><span class="id">默认</span></div></div>
+      <div class="theme-card reveal d1"><div class="pv" style="background:#1b1a2b;color:#f4f1ff"><span class="pl" style="background:rgba(189,147,249,.22);color:#bd93f9">Accent</span><div><span style="color:#ff79c6">Keyword</span> <span style="color:#f1fa8c">"String"</span></div></div><div class="mt"><span class="nm">Dracula</span><span class="id">dark</span></div></div>
+      <div class="theme-card reveal d2"><div class="pv" style="background:#2b303b;color:#e2e8f0"><span class="pl" style="background:rgba(136,192,208,.22);color:#88c0d0">Accent</span><div><span style="color:#81a1c1">Keyword</span> <span style="color:#a3be8c">"String"</span></div></div><div class="mt"><span class="nm">Nord</span><span class="id">dark</span></div></div>
+      <div class="theme-card reveal d3"><div class="pv" style="background:#0a0d12;color:#c6d1dc"><span class="pl" style="background:rgba(88,166,255,.22);color:#58a6ff">Accent</span><div><span style="color:#ff7b72">Keyword</span> <span style="color:#a5d6ff">"String"</span></div></div><div class="mt"><span class="nm">GitHub Dark</span><span class="id">dark</span></div></div>
+      <div class="theme-card reveal"><div class="pv" style="background:#fbfcfe;color:#35404f"><span class="pl" style="background:rgba(64,120,242,.14);color:#4078f2">Accent</span><div><span style="color:#a626a4">Keyword</span> <span style="color:#50a14f">"String"</span></div></div><div class="mt"><span class="nm">One Light</span><span class="id">light</span></div></div>
+      <div class="theme-card reveal d1"><div class="pv" style="background:#fdf6e3;color:#4a5a63"><span class="pl" style="background:rgba(38,139,210,.14);color:#268bd2">Accent</span><div><span style="color:#859900">Keyword</span> <span style="color:#2aa198">"String"</span></div></div><div class="mt"><span class="nm">Solarized Light</span><span class="id">light</span></div></div>
+      <div class="theme-card reveal d2"><div class="pv" style="background:#272822;color:#f8f8f2"><span class="pl" style="background:rgba(166,226,46,.22);color:#a6e22e">Accent</span><div><span style="color:#f92672">Keyword</span> <span style="color:#e6db74">"String"</span></div></div><div class="mt"><span class="nm">Monokai</span><span class="id">dark</span></div></div>
+      <div class="theme-card reveal d3"><div class="pv" style="background:#1f2430;color:#dfe2ea"><span class="pl" style="background:rgba(255,204,102,.22);color:#ffcc66">Accent</span><div><span style="color:#c792ea">Keyword</span> <span style="color:#bae67e">"String"</span></div></div><div class="mt"><span class="nm">Ayu Mirage</span><span class="id">dark</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 快捷键 ============ -->
+<section class="scene tight" id="keys" style="background:linear-gradient(180deg,transparent,var(--bg-2) 30%,var(--bg-2) 70%,transparent)">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="num-eyebrow reveal"><span class="idx">08</span><span class="cat">快捷键速查</span></div>
+      <h2 class="h2 reveal d1" style="font-size:clamp(24px,3vw,36px)">常用操作，<span class="hl">一个键就到。</span></h2>
+      <p class="lead reveal d2">记不住也不要紧——所有操作都能在命令面板（Ctrl+K）里找到。下面是最常用的。</p>
+    </div>
+    <div class="grid g2">
+      <div class="keys-card reveal">
+        <div class="kh">编辑与查找</div>
+        <div class="krow"><span>唤起命令面板</span><span class="kk"><span class="kbd">Ctrl K</span></span></div>
+        <div class="krow"><span>全工程搜索</span><span class="kk"><span class="kbd">Ctrl F</span></span></div>
+        <div class="krow"><span>查找 / 替换</span><span class="kk"><span class="kbd">Ctrl H</span></span></div>
+        <div class="krow"><span>保存当前模块到 VBE</span><span class="kk"><span class="kbd">Ctrl S</span></span></div>
+        <div class="krow"><span>格式化代码</span><span class="kk"><span class="kbd">Ctrl Shift F</span></span></div>
+        <div class="krow"><span>撤销 / 重做</span><span class="kk"><span class="kbd">Ctrl Z</span><span class="kbd">Ctrl Y</span></span></div>
+        <div class="krow"><span>重命名符号</span><span class="kk"><span class="kbd">F2</span></span></div>
+        <div class="krow"><span>列选择 / 多光标</span><span class="kk"><span class="kbd">Alt</span> + 拖拽</span></div>
+        <div class="krow"><span>静态代码检查</span><span class="kk"><span class="kbd">Ctrl Shift I</span></span></div>
+        <div class="krow"><span>代码导航</span><span class="kk"><span class="kbd">Ctrl Shift N</span></span></div>
+      </div>
+      <div class="keys-card reveal d1">
+        <div class="kh">运行 · 调试 · 界面</div>
+        <div class="krow"><span>运行当前过程</span><span class="kk"><span class="kbd">F5</span></span></div>
+        <div class="krow"><span>切换断点</span><span class="kk"><span class="kbd">F9</span></span></div>
+        <div class="krow"><span>单步（逐语句 / 逐过程）</span><span class="kk"><span class="kbd">F8</span><span class="kbd">Shift F8</span></span></div>
+        <div class="krow"><span>转到定义</span><span class="kk"><span class="kbd">F12</span></span></div>
+        <div class="krow"><span>查找引用</span><span class="kk"><span class="kbd">Shift F12</span></span></div>
+        <div class="krow"><span>打开立即窗口</span><span class="kk"><span class="kbd">Ctrl G</span></span></div>
+        <div class="krow"><span>显示 / 隐藏输出面板</span><span class="kk"><span class="kbd">Ctrl Shift O</span></span></div>
+        <div class="krow"><span>放大 / 缩小 / 复原界面</span><span class="kk"><span class="kbd">Ctrl =</span><span class="kbd">-</span><span class="kbd">0</span></span></div>
+        <div class="krow"><span>关闭当前浮层</span><span class="kk"><span class="kbd">Esc</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 快速上手 ============ -->
+<section class="scene" id="start" style="background:linear-gradient(180deg,transparent,var(--bg-2) 10%,var(--bg-2) 90%,transparent)">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="num-eyebrow reveal"><span class="idx">09</span><span class="cat">快速上手</span></div>
+      <h2 class="h2 reveal d1">三步，<br><span class="hl">跑通你的第一段工作台代码。</span></h2>
+      <p class="lead reveal d2">安装后无需额外配置即可使用。跟着三步，几分钟就能看到第一行实时日志。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tstep reveal"><div class="dot">1</div><h3>安装并打开</h3><p>关闭正在运行的 WPS 表格 / Excel，运行安装包完成安装。重新打开表格 → 按 <b>Alt+F11</b> 进入 VBE → 顶部菜单点击 <b>Code Workbench → 打开工作台</b>，面板即停靠下方。</p></div>
+      <div class="tstep reveal d1"><div class="dot">2</div><h3>认一下界面</h3><p>左侧资源管理器（工程 / 模块 / 过程），中间代码编辑器，右侧代码片段，底部输出面板。任何时候按 <b>Ctrl+K</b> 都能唤起命令面板。</p></div>
+      <div class="tstep reveal d2"><div class="dot">3</div><h3>写第一段日志</h3><p>在你自己的宏里用一行拿到日志对象，<b>wb.Log</b> 即可把信息推进输出面板；点编辑器上的「≡ 输出」看到实时结果。</p></div>
+    </div>
+
+    <div class="split" style="margin-top:clamp(40px,5vw,60px);align-items:center">
+      <div class="copy">
+        <div class="num-eyebrow reveal"><span class="idx">✎</span><span class="cat">第一次运行</span></div>
+        <h2 class="h2 reveal d1" style="font-size:clamp(22px,2.4vw,30px)">一行接入，<br><span class="hl">就能看到输出。</span></h2>
+        <p class="lead reveal d2">把下面的代码放进任意模块，按 <b>F5</b> 运行，切到「≡ 输出」面板，就能看到由浅到深分级的实时日志。</p>
+        <div class="codeblock reveal d3" style="margin-top:18px">
+          <div class="cb-head"><svg class="ic"><use href="#i-play"/></svg>模块1.bas · 按 F5 运行<span class="dot"></span></div>
+<pre><span class="c-kw">Sub</span> <span class="c-fn">第一次体验</span>()
+    <span class="c-kw">Dim</span> wb <span class="c-kw">As Object</span>
+    <span class="c-kw">Set</span> wb = <span class="c-fn">CreateObject</span>(<span class="c-st">"VbaCodeWorkbench.Log"</span>)
+    wb.<span class="c-fn">Log</span> <span class="c-st">"你好，Code Workbench"</span>
+    wb.<span class="c-fn">LogWarn</span> <span class="c-st">"这一条是警告"</span>
+    wb.<span class="c-fn">LogError</span> <span class="c-st">"这一条是错误"</span>
+    wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""状态"":""完成""}]"</span>
+<span class="c-kw">End Sub</span></pre>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="wb wb-skin reveal d2" data-skin="tokyo">
+          <div class="wb-cmdbar">
+            <span class="wb-logo"><svg class="ic"><use href="#i-terminal"/></svg></span>
+            <span class="wb-name">输出<small>实时日志</small></span>
+            <span class="wb-stats" style="margin-left:auto"><span class="st">全部</span></span>
+          </div>
+          <div class="wb-out" style="max-height:none;padding:10px 0">
+            <div class="wb-or info show"><span class="tt">09:41:02</span><span class="lv">INFO</span><span class="tx">你好，Code Workbench</span></div>
+            <div class="wb-or warn show"><span class="tt">09:41:02</span><span class="lv">WARN</span><span class="tx">这一条是警告</span></div>
+            <div class="wb-or error show"><span class="tt">09:41:02</span><span class="lv">ERROR</span><span class="tx">这一条是错误</span></div>
+            <div class="wb-or table show"><span class="tt">09:41:02</span><span class="lv">TABLE</span><span class="tx">{ 状态: 完成 }</span></div>
+          </div>
+        </div>
+        <div class="pills" style="margin-top:16px">
+          <span class="pillx"><svg class="ic"><use href="#i-check"/></svg>点「检查」做一次体检</span>
+          <span class="pillx"><svg class="ic"><use href="#i-search"/></svg>Ctrl+K 全工程搜一搜</span>
+          <span class="pillx"><svg class="ic"><use href="#i-git"/></svg>提交当前代码为版本</span>
+          <span class="pillx"><svg class="ic"><use href="#i-palette"/></svg>换一套喜欢的主题</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:clamp(40px,5vw,56px)">
+      <div class="card reveal">
+        <div class="cico"><svg class="ic"><use href="#i-window"/></svg></div>
+        <h3>运行环境</h3>
+        <p style="margin-bottom:8px">满足以下条件即可使用：</p>
+        <ul class="flist" style="margin-top:0">
+          <li style="padding:10px 0"><span class="fi">OS</span><div><h4 style="font-size:13.5px">Windows 系统</h4></div></li>
+          <li style="padding:10px 0"><span class="fi">XL</span><div><h4 style="font-size:13.5px">WPS 表格（含 VBA）或 Microsoft Excel</h4></div></li>
+          <li style="padding:10px 0"><span class="fi">✓</span><div><h4 style="font-size:13.5px">其余运行组件由安装包自动准备</h4></div></li>
+        </ul>
+      </div>
+      <div class="card reveal d1">
+        <div class="cico"><svg class="ic"><use href="#i-info"/></svg></div>
+        <h3>使用小贴士</h3>
+        <ul class="flist" style="margin-top:0">
+          <li style="padding:10px 0"><span class="fi"><svg class="ic" style="width:13px;height:13px"><use href="#i-lock"/></svg></span><div><p style="font-size:13px">全部代码只在本机读写，<b style="color:var(--fg)">不会上传、不联网</b>。</p></div></li>
+          <li style="padding:10px 0"><span class="fi"><svg class="ic" style="width:13px;height:13px"><use href="#i-refresh"/></svg></span><div><p style="font-size:13px">更新或重装前，请先关闭 WPS 表格 / Excel。</p></div></li>
+          <li style="padding:10px 0"><span class="fi"><svg class="ic" style="width:13px;height:13px"><use href="#i-clock"/></svg></span><div><p style="font-size:13px">输出面板的历史记录保存在本机，重启后仍可回看。</p></div></li>
+          <li style="padding:10px 0"><span class="fi"><svg class="ic" style="width:13px;height:13px"><use href="#i-cmd"/></svg></span><div><p style="font-size:13px">忘了快捷键？按 <b style="color:var(--fg)">Ctrl+K</b>，所有操作都在里面。</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 结尾 ============ -->
+<section class="scene end" id="bottom">
+  <div class="wrap" style="max-width:760px">
+    <div class="num-eyebrow reveal" style="justify-content:center"><span class="idx">⏻</span><span class="cat">现在就开始</span></div>
+    <h2 class="reveal d1">把 VBE，<br>变成<span class="hl">你的主场。</span></h2>
+    <p class="lead reveal d2" style="margin:18px auto 32px">从第一行 <b>wb.Log</b> 开始，逐步用上高亮、补全、诊断、重构与版本管理——你会发现，VBA 也可以写得很顺手。</p>
+    <div class="hero-cta reveal d3" style="justify-content:center;margin-bottom:0">
+      <a class="btn primary" href="#start">回到快速上手<svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn ghost" href="#demo"><svg class="ic"><use href="#i-play"/></svg>再看一次演示</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="fb"><span class="lg"><svg class="ic"><use href="#i-logo"/></svg></span>Code Workbench · VBE 代码工作台</div>
+  <div>把现代代码编辑体验，带进熟悉的 VBE 编辑器。纯本地运行，专注你的书写与调试。</div>
+  <div class="meta">产品介绍 · 面向用户 · 功能如有个别差异，以实际安装版本为准</div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function applyTheme(m){root.setAttribute('data-theme',m==='light'?'light':'dark');
+    var b=document.getElementById('themeBtn'); if(b)b.innerHTML='<svg class="ic"><use href="#'+(m==='light'?'i-sun':'i-moon')+'"/></svg>';}
+  try{var s=localStorage.getItem('cwb-intro-theme-v2');if(s)applyTheme(s);}catch(e){}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='light'?'dark':'light';applyTheme(next);
+    try{localStorage.setItem('cwb-intro-theme-v2',next);}catch(e){}
+  });
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce) root.classList.add('motion');
+  var revs=[].slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.1});
+    revs.forEach(function(el){io.observe(el);});
+    setTimeout(function(){revs.forEach(function(el){el.classList.add('in');});},2200);
+  }else{revs.forEach(function(el){el.classList.add('in');});}
+  var prog=document.getElementById('progress');
+  var links=[].slice.call(document.querySelectorAll('#nav a'));
+  var scenes=[].slice.call(document.querySelectorAll('section.scene'));
+  function onScroll(){
+    var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?y/h*100:0)+'%';
+    var cur=null;scenes.forEach(function(sc){if(sc.getBoundingClientRect().top<=150)cur=sc;});
+    links.forEach(function(a){a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+/* DEMO_SCRIPT_PLACEHOLDER */
+(function(){
+  /* ---- 数字滚动 ---- */
+  var counters=[].slice.call(document.querySelectorAll('[data-count]'));
+  function runCount(el){var target=+el.getAttribute('data-count');if(!target)return;var t0=null;var dur=900;
+    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1);var e=1-Math.pow(1-p,3);el.textContent=Math.round(target*e);if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);}
+  if('IntersectionObserver' in window){var cio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){runCount(en.target);cio.unobserve(en.target);}});},{threshold:.6});counters.forEach(function(c){cio.observe(c);});}
+  else counters.forEach(runCount);
+
+  /* ---- 实机演示引擎 ---- */
+  var wb=document.getElementById('demoWb'); if(!wb) return;
+  var code=document.getElementById('demoCode'), pop=document.getElementById('demoPop'), card=document.getElementById('demoCard');
+  var rowsBox=document.getElementById('demoRows'), outEl=document.getElementById('demoOut');
+  var tabLabel=document.getElementById('demoTabLabel'), skinLabel=document.getElementById('demoSkinLabel');
+  var stepEl=document.getElementById('demoStep'), capEl=document.getElementById('demoCap');
+  var tabs=[].slice.call(document.querySelectorAll('#demoTabs .demo-tab'));
+  var playBtn=document.getElementById('demoPlay');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SKIN={tokyo:'Tokyo Night',dracula:'Dracula',nord:'Nord',monokai:'Monokai',solar:'Solarized Light'};
+  var NAMES=['edit','diag','log','nav','search','snippet','version','theme'];
+  var THEME_SKINS=['dracula','nord','monokai','tokyo'];
+  var demoStats=document.getElementById('demoStats');
+  var token=0, timers=[], cur=0, themeCycle=0, autoMode=true;
+  var statusText=document.getElementById('demoStatusText'), statusDot=document.querySelector('#demoStatus .dot'), posEl=document.getElementById('demoPos');
+
+  var SCENES=[
+    { skin:'tokyo', label:'模块1.bas',
+      cap:'输入 <b>ws.</b> 的瞬间，候选弹层列出方法与属性；<b>Tab / Enter</b> 采纳，补全范围可选当前模块或全工程。',
+      code:[
+        '<span class="wb-kw">Sub</span> <span class="wb-fn">加载配置</span>()',
+        '    <span class="wb-kw">Dim</span> <span class="wb-vr">ws</span> <span class="wb-kw">As Worksheet</span>',
+        '    <span class="wb-kw">Set</span> <span class="wb-vr">ws</span> = <span class="wb-fn">ActiveSheet</span>',
+        '    <span class="wb-vr">ws</span>.<span class="wb-fn">Range</span>(<span class="wb-st">"A1"</span>).<span class="wb-fn">Value</span> = <span class="wb-st">"就绪"</span>',
+        '    <span class="wb-vr">ws</span>.<span class="caret"></span>',
+        '<span class="wb-kw">End Sub</span>'
+      ],
+      pop:{style:'left:90px;top:96px',html:
+        '<div class="it on"><svg class="ic"><use href="#i-bolt"/></svg>Cells<span class="sig">Range</span></div>'+
+        '<div class="it"><svg class="ic"><use href="#i-bolt"/></svg>Range<span class="sig">Range</span></div>'+
+        '<div class="it"><svg class="ic"><use href="#i-bolt"/></svg>UsedRange<span class="sig">Range</span></div>'+
+        '<div class="it"><svg class="ic"><use href="#i-bolt"/></svg>Rows<span class="sig">Range</span></div>'}
+    },
+    { skin:'tokyo', label:'处理数据.bas',
+      cap:'问题在行下画出波浪线，悬停即看规则说明与修复建议；编辑器顶部徽章实时显示问题数。',
+      code:[
+        '<span class="wb-kw">Sub</span> <span class="wb-fn">处理数据</span>()',
+        '    <span class="wb-kw">Dim</span> <span class="wb-vr">i</span> <span class="wb-kw">As Integer</span>',
+        '    <span class="wb-vr">i</span> = <span class="sq">CInt(<span class="wb-nu">40000</span>)</span>',
+        '    <span class="wb-vr">total</span> = <span class="wb-vr">total</span> / <span class="sq"><span class="wb-nu">0</span></span>',
+        '<span class="wb-kw">End Sub</span>'
+      ],
+      card:{style:'right:14px;top:78px;border-left:3px solid var(--pink)',html:
+        '<span class="pill" style="color:var(--pink);background:color-mix(in srgb,var(--pink) 15%,transparent)">M019 · 高危</span>'+
+        '<div class="sg">数值溢出风险</div>'+
+        '<div class="d">CInt(40000) 超出 Integer 范围(32767)，运行将报「溢出」。建议改用 CLng。</div>'}
+    },
+    { skin:'tokyo', label:'校验数据.bas', rows:true,
+      cap:'宏运行时，日志按级别实时流进底部输出面板；<b>LogTable</b> 还能把 JSON 直接渲染成表格。',
+      code:[
+        '<span class="wb-kw">Sub</span> <span class="wb-fn">校验数据</span>()',
+        '    <span class="wb-kw">Dim</span> <span class="wb-vr">wb</span> <span class="wb-kw">As Object</span>',
+        '    <span class="wb-kw">Set</span> <span class="wb-vr">wb</span> = <span class="wb-fn">CreateObject</span>(<span class="wb-st">"VbaCodeWorkbench.Log"</span>)',
+        '    <span class="wb-vr">wb</span>.<span class="wb-fn">LogFrom</span> <span class="wb-st">"校验"</span>, <span class="wb-st">"开始"</span>',
+        '    <span class="wb-vr">wb</span>.<span class="wb-fn">LogWarn</span> <span class="wb-st">"第 7 行为空"</span>',
+        '    <span class="wb-vr">wb</span>.<span class="wb-fn">LogTable</span> <span class="wb-st">"[{""通过"":18}]"</span>',
+        '<span class="wb-kw">End Sub</span>'
+      ],
+      orows:[
+        {cls:'info',t:'14:02:31',lv:'INFO',tx:'[校验] 开始校验 Sheet1 · 共 24 行'},
+        {cls:'warn',t:'14:02:32',lv:'WARN',tx:'[校验] 第 7 行为空，已跳过'},
+        {cls:'error',t:'14:02:32',lv:'ERROR',tx:'[校验] 第 12 行非数值：N/A'},
+        {cls:'table',t:'14:02:33',lv:'TABLE',tx:'{ 通过: 18, 警告: 2, 错误: 1 }'}
+      ]
+    },
+    { skin:'tokyo', label:'模块1.bas', stats:'<span class="st">F12</span><span class="st">Shift F12</span>',
+      cap:'<b>F12</b> 跳到符号定义，<b>Shift+F12</b> 列出全部引用；跨模块调用一目了然，<b>Ctrl+←/→</b> 在跳转间前进后退。',
+      code:[
+        '<span class="wb-kw">Sub</span> <span class="wb-fn">调用示例</span>()',
+        '    <span class="wb-kw">Dim</span> <span class="wb-vr">r</span> <span class="wb-kw">As Long</span>',
+        '    <span class="wb-vr">r</span> = <span class="wb-fn">计算合计</span>(<span class="wb-nu">10</span>)',
+        '    <span class="wb-fn">MsgBox</span> <span class="wb-vr">r</span>',
+        '<span class="wb-kw">End Sub</span>'
+      ],
+      card:{style:'right:12px;top:60px;width:256px',html:
+        '<span class="pill" style="color:var(--wb-ac);background:var(--accent-soft)">查找引用 · 计算合计 · 3 处</span>'+
+        '<div class="sg" style="font-size:10.5px;color:var(--wb-st)">ƒ 计算合计（定义）</div>'+
+        '<div class="d">模块1 · L12　定义了过程</div>'+
+        '<div class="d">模块1 · L40　r = 计算合计(…)</div>'+
+        '<div class="d">模块2 · L8　total = 计算合计(…)</div>'}
+    },
+    { skin:'tokyo', label:'模块1.bas', stats:'<span class="st">全工程搜索</span>',
+      cap:'关键字 / 正则搜索覆盖全部工程与模块，结果显示工程、模块与行号，点行号即可跳转；还支持跨模块批量替换。',
+      code:[
+        '<span class="wb-kw">Sub</span> <span class="wb-fn">搜索示例</span>()',
+        '    <span class="wb-kw">Dim</span> <span class="wb-vr">lastRow</span> <span class="wb-kw">As Long</span>',
+        '    <span class="wb-vr">lastRow</span> = <span class="wb-vr">ws</span>.<span class="wb-fn">Cells</span>(<span class="wb-vr">ws</span>.<span class="wb-fn">Rows</span>.<span class="wb-fn">Count</span>, <span class="wb-nu">1</span>).<span class="wb-fn">End</span>(<span class="wb-vr">xlUp</span>).<span class="wb-fn">Row</span>',
+        '<span class="wb-kw">End Sub</span>'
+      ],
+      card:{style:'right:12px;top:56px;width:270px',html:
+        '<span class="pill" style="color:var(--wb-ac);background:var(--accent-soft)">搜索「lastRow」· 5 处</span>'+
+        '<div class="d">模块1 · L24　lastRow = ws.Cells(…)</div>'+
+        '<div class="d">模块1 · L38　For r = 2 To lastRow</div>'+
+        '<div class="d">模块2 · L9　lastRow = Range(…)</div>'+
+        '<div class="d">模块2 · L22　If r &gt; lastRow Then</div>'}
+    },
+    { skin:'tokyo', label:'模块1.bas', stats:'<span class="st">触发词 · Tab 展开</span>',
+      cap:'把常用代码存成自定义片段：输入触发词即弹出候选，<b>Tab / Enter</b> 展开为完整代码——错误处理、字典、ADO 等随取随用。',
+      code:[
+        '<span class="wb-kw">Sub</span> <span class="wb-fn">测试</span>()',
+        '    <span class="wb-vr">eh</span><span class="caret"></span>',
+        '<span class="wb-kw">End Sub</span>'
+      ],
+      pop:{style:'left:78px;top:52px;width:268px',html:
+        '<div style="font:9px var(--mono);color:var(--wb-dim);padding:2px 6px 6px;letter-spacing:.06em">代码片段</div>'+
+        '<div class="it on"><svg class="ic"><use href="#i-book"/></svg><div><div style="color:var(--wb-fg);font-size:10.5px">错误处理模板</div><div style="font-size:9px;color:var(--wb-dim)">On Error GoTo EH …</div></div></div>'+
+        '<div class="it"><svg class="ic"><use href="#i-book"/></svg><div><div style="color:var(--wb-fg);font-size:10.5px">字典去重</div><div style="font-size:9px;color:var(--wb-dim)">Set d = CreateObject(…)</div></div></div>'+
+        '<div class="it"><svg class="ic"><use href="#i-book"/></svg><div><div style="color:var(--wb-fg);font-size:10.5px">ADO 查询</div><div style="font-size:9px;color:var(--wb-dim)">cn.Open connStr …</div></div></div>'}
+    },
+    { skin:'tokyo', label:'模块1.bas', stats:'<span class="st">版本快照</span>',
+      cap:'一键把当前全部模块提交为版本快照；查看逐模块差异，恢复到历史版本前会自动备份当前状态，改坏了也不慌。',
+      code:[
+        '<span class="wb-kw">Sub</span> <span class="wb-fn">版本演示</span>()',
+        '    <span class="wb-fn">MsgBox</span> <span class="wb-st">"已提交快照"</span>',
+        '<span class="wb-kw">End Sub</span>'
+      ],
+      card:{style:'right:12px;top:52px;width:250px',html:
+        '<span class="pill" style="color:var(--wb-ac);background:var(--accent-soft)">版本管理 · 当前工作簿</span>'+
+        '<div class="sg" style="font-size:10.5px;color:var(--wb-st)">● v3 · 今天 14:20（12 模块）</div>'+
+        '<div class="d">v2 · 昨天 09:14 · 逐模块 diff</div>'+
+        '<div class="d">v1 · 前天 18:02</div>'+
+        '<div style="margin-top:8px;text-align:center;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--wb-ac);border-radius:6px;padding:5px;font-size:10px">＋ 提交当前代码为版本</div>'}
+    },
+    { skin:'dracula', label:'模块1.bas',
+      cap:'8 套主题一键切换，语法高亮随主题联动；点顶部调色板弹出带预览的主题选择窗，设置自动保存。',
+      code:[
+        '<span class="wb-kw">Sub</span> <span class="wb-fn">数据校验</span>()',
+        '    <span class="wb-kw">Dim</span> <span class="wb-vr">ws</span> <span class="wb-kw">As Worksheet</span>',
+        '    <span class="wb-kw">Set</span> <span class="wb-vr">ws</span> = <span class="wb-fn">ActiveSheet</span>',
+        '    <span class="wb-vr">ws</span>.<span class="wb-fn">Range</span>(<span class="wb-st">"A1"</span>).<span class="wb-fn">Value</span> = <span class="wb-st">"完成"</span>',
+        '<span class="wb-kw">End Sub</span>'
+      ],
+      pop:{style:'right:14px;top:56px;width:180px',html:
+        '<div style="font:9px var(--mono);color:var(--wb-dim);padding:4px 8px 6px;letter-spacing:.08em">选择主题</div>'+
+        '<div class="it"><span style="width:9px;height:9px;border-radius:50%;background:#7aa2f7"></span>Tokyo Night</div>'+
+        '<div class="it on"><span style="width:9px;height:9px;border-radius:50%;background:#bd93f9"></span>Dracula</div>'+
+        '<div class="it"><span style="width:9px;height:9px;border-radius:50%;background:#88c0d0"></span>Nord</div>'+
+        '<div class="it"><span style="width:9px;height:9px;border-radius:50%;background:#a6e22e"></span>Monokai</div>'}
+    }
+  ];
+
+  function clearTimers(){timers.forEach(function(t){clearTimeout(t);});timers=[];}
+
+  function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function tokenizeHtml(html){
+    var d=document.createElement('div'); d.innerHTML=html; var out=[];
+    (function walk(node,cls){
+      Array.prototype.forEach.call(node.childNodes,function(ch){
+        if(ch.nodeType===3){ if(ch.textContent.length) out.push({t:ch.textContent,c:cls}); }
+        else if(ch.nodeType===1){ walk(ch, ch.getAttribute('class')||cls); }
+      });
+    })(d,'');
+    return out;
+  }
+  function renderPartial(toks,n){
+    var out='',cnt=0;
+    for(var i=0;i<toks.length;i++){
+      if(cnt>=n) break;
+      var t=toks[i].t,c=toks[i].c,take=Math.min(t.length,n-cnt);
+      var seg=escHtml(t.slice(0,take)); cnt+=take;
+      out += c ? ('<span class="'+c+'">'+seg+'</span>') : seg;
+    }
+    return out;
+  }
+  function setStatus(name,phase){
+    if(!statusText) return;
+    var map={edit:'补全中',diag:'检查中',log:'运行中',nav:'导航中',search:'搜索中',snippet:'片段补全中',version:'版本管理中',theme:'切换主题中'};
+    statusText.textContent = phase ? (map[name]||'进行中') : '就绪';
+    if(statusDot) statusDot.style.background = phase ? 'var(--wb-ac)' : 'var(--wb-nu)';
+  }
+  function streamRows(s,aft){
+    s.orows.forEach(function(r){
+      var d=document.createElement('div'); d.className='wb-or '+r.cls;
+      d.innerHTML='<span class="tt">'+r.t+'</span><span class="lv">'+r.lv+'</span><span class="tx">'+r.tx+'</span>';
+      rowsBox.appendChild(d);
+    });
+    Array.prototype.slice.call(rowsBox.children).forEach(function(d,i){ aft(220+i*260, function(){ d.classList.add('show'); }); });
+  }
+
+  function play(idx){
+    cur=idx; var s=SCENES[idx]; var tk=++token; clearTimers();
+    function aft(ms,fn){var t=setTimeout(function(){if(tk!==token)return;fn();}, reduce?0:ms);timers.push(t);}
+    var name=NAMES[idx]||'edit';
+    var popLine = (name==='edit')?4 : (name==='snippet')?1 : (name==='theme')? (s.code.length-1) : null;
+
+    tabs.forEach(function(b){b.classList.toggle('on', b.getAttribute('data-scene')===name);});
+    stepEl.textContent=('0'+(idx+1))+' / 08';
+    capEl.innerHTML=s.cap;
+    var skin=s.skin||'tokyo';
+    if(name==='theme'){ skin=THEME_SKINS[themeCycle%THEME_SKINS.length]; themeCycle++; }
+    wb.setAttribute('data-skin',skin);
+    skinLabel.textContent=SKIN[skin]||skin;
+    if(demoStats){ demoStats.innerHTML = s.stats || '<span class="st">工程 <b>1</b></span><span class="st">模块 <b>2</b></span>'; }
+    tabLabel.innerHTML=s.label+'<span class="x">×</span>';
+
+    pop.classList.remove('show'); card.classList.remove('show'); pop.innerHTML=''; card.innerHTML='';
+    Array.prototype.slice.call(code.children).forEach(function(n){ if(n!==pop && n!==card) n.remove(); });
+    rowsBox.innerHTML='';
+    outEl.style.display = (s.orows&&s.orows.length) ? '' : 'none';
+    if(posEl) posEl.textContent='行 1, 列 1';
+
+    var els=s.code.map(function(html,i){
+      var cl=document.createElement('div'); cl.className='cl in';
+      var ln=document.createElement('span'); ln.className='ln'; ln.textContent=(i+1);
+      var cc=document.createElement('span'); cc.className='cc';
+      cl.appendChild(ln); cl.appendChild(cc); code.appendChild(cl);
+      return {cl:cl,cc:cc,toks:tokenizeHtml(html)};
+    });
+
+    function markActive(i){ els.forEach(function(e,k){ e.cl.classList.toggle('active', k===i); }); }
+
+    function finish(){
+      markActive(-1);
+      setStatus(name,false);
+      if(s.pop && popLine===null){ pop.setAttribute('style', s.pop.style); pop.innerHTML=s.pop.html; aft(220,function(){pop.classList.add('show');}); }
+      if(s.card){ card.setAttribute('style', s.card.style); card.innerHTML=s.card.html; aft(280,function(){card.classList.add('show');}); }
+      if(s.orows&&s.orows.length){ streamRows(s, aft); }
+      if(autoMode){ aft(4200, function(){ play((NAMES.indexOf(name)+1)%NAMES.length); }); }
+    }
+
+    var li=0;
+    function typeLine(){
+      if(tk!==token) return;
+      if(li>=els.length){ finish(); return; }
+      var e=els[li]; markActive(li);
+      var total=e.toks.reduce(function(a,x){return a+x.t.length;},0);
+      if(reduce || total===0){ e.cc.innerHTML=renderPartial(e.toks,total); li++; aft(70,typeLine); return; }
+      var n=0;
+      function step(){
+        if(tk!==token) return;
+        n++;
+        e.cc.innerHTML=renderPartial(e.toks,n)+'<span class="caret"></span>';
+        if(posEl) posEl.textContent='行 '+(li+1)+', 列 '+n;
+        if(n>=total){
+          if(s.pop && li===popLine){
+            e.cc.innerHTML=renderPartial(e.toks,total)+'<span class="caret"></span>';
+            pop.setAttribute('style',s.pop.style); pop.innerHTML=s.pop.html; aft(120,function(){pop.classList.add('show');});
+            if(posEl) posEl.textContent='行 '+(li+1)+', 列 '+total;
+            if(autoMode){ aft(4200,function(){ play((NAMES.indexOf(name)+1)%NAMES.length); }); }
+            return;
+          }
+          e.cc.innerHTML=renderPartial(e.toks,total); li++; aft(150,typeLine);
+        }
+        else aft(14+Math.random()*24, step);
+      }
+      aft(90, step);
+    }
+    setStatus(name,true);
+    aft(name==='edit'?320:200, typeLine);
+  }
+
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ autoMode=false; play(NAMES.indexOf(b.getAttribute('data-scene'))); }); });
+  playBtn.addEventListener('click', function(){ autoMode=false; play(cur); });
+
+  var started=false;
+  function start(){ if(started) return; started=true; play(0); }
+  if('IntersectionObserver' in window){
+    var dio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)start();});},{threshold:.3});
+    dio.observe(wb);
+  } else { setTimeout(start,400); }
+  setTimeout(start,1500);
+})();
+</script>
+<script>
+(function(){
+  /* hero 标题循环打字机（整句：把 VBE，/ 变成你的现代工作台。） */
+  var hA=document.getElementById('twA'), hB=document.getElementById('twB');
+  if(hA&&hB){
+    var A='把 VBE，';
+    var tb=[{t:'变成你的',c:''},{t:'现代工作台',c:'hl'},{t:'。',c:''}];
+    var NB=0; tb.forEach(function(x){NB+=x.t.length;});
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+    function drawB(n){var out='',cnt=0;for(var i=0;i<tb.length;i++){if(cnt>=n)break;var t=tb[i].t,take=Math.min(t.length,n-cnt),seg=esc(t.slice(0,take));cnt+=take;out+=tb[i].c?('<span class="'+tb[i].c+'">'+seg+'</span>'):seg;}return out;}
+    var CARET='<span class="tw-caret"></span>';
+    if(reduce){ hA.textContent=A; hB.innerHTML=drawB(NB); }
+    else{
+      var typeAll=function(done){
+        var i=0;
+        (function sa(){ i++; hA.innerHTML=esc(A.slice(0,i))+CARET; if(i<A.length) return setTimeout(sa,85); hA.textContent=A;
+          var j=0;
+          (function sb(){ j++; hB.innerHTML=drawB(j)+CARET; if(j<NB) return setTimeout(sb,95); hB.innerHTML=drawB(NB)+CARET; setTimeout(done,1700); })();
+        })();
+      };
+      var cycle=function(){ typeAll(function(){ hA.innerHTML=''; hB.innerHTML=''; setTimeout(cycle,420); }); };
+      setTimeout(cycle,700);
+    }
+  }
+  /* 降级 / 升级 代码切换 */
+  var tabs=[].slice.call(document.querySelectorAll('.ctab'));
+  var cap=document.getElementById('compatCap');
+  var caps={
+    orig:'装了工作台：照常享受分级面板与门面能力；没装：日志自动退回原生立即窗口（<b>Ctrl+G</b>）的 <b>Debug.Print</b>，宏照样跑通。',
+    deg:'降级后（<b>绿色高亮</b>为新增包裹）：没装工作台的机器上 wb 保持 Nothing，日志走 Debug.Print、<b>不再抛错</b>；装了则仍走面板——同一份代码两种环境都稳。'
+  };
+  tabs.forEach(function(b){ b.addEventListener('click',function(){
+    tabs.forEach(function(x){x.classList.remove('on');}); b.classList.add('on');
+    var k=b.getAttribute('data-code');
+    document.getElementById('codeOrig').classList.toggle('show',k==='orig');
+    document.getElementById('codeDeg').classList.toggle('show',k==='deg');
+    if(cap) cap.innerHTML=caps[k];
+  });});
+})();
+</script>
+</body>
+</html>
