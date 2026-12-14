@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Code Workbench · VBE 代码工作台 — 产品介绍</title>
+<title>Code Workbench · VBE 代码工作台 — 使用说明与 API 文档</title>
 <style>
   /* ============================================================
      设计令牌 · 石墨 + 薄荷（呼应表格工具的绿，但不老气）
@@ -437,10 +437,20 @@
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M3 8h5V3m13 5h-5V3M3 16h5v5m13-5h-5v5"/></symbol>
 </svg>
 
 <header class="top">
   <a class="brand" href="#top"><span class="lg"><svg class="ic"><use href="#i-logo"/></svg></span><span>Code Workbench<small>VBE 代码工作台</small></span></a>
+  <div class="viewseg" role="tablist" aria-label="视图切换">
+    <button type="button" id="viewProduct" role="tab" aria-selected="true" aria-controls="top">产品概览</button>
+    <button type="button" id="viewDocs" role="tab" aria-selected="false" aria-controls="docsShell">文档中心</button>
+  </div>
   <nav class="nav" id="nav">
     <a href="#hero">概览</a>
     <a href="#why">价值</a>
@@ -641,6 +651,182 @@
   .add{background:color-mix(in srgb,var(--accent) 15%,transparent);border-radius:4px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 26%,transparent)}
   @media(max-width:900px){.bi.c6{grid-column:span 2}}
   @media(max-width:560px){.bi.c6{grid-column:auto}}
+
+  /* ============================================================
+     视图切换：产品概览 / 文档中心
+     ============================================================ */
+  .viewseg{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line-2);background:var(--surface);border-radius:11px;margin-left:10px}
+  .viewseg button{font:600 12.5px var(--font);color:var(--muted);background:transparent;border:0;border-radius:8px;padding:6px 13px;cursor:pointer;transition:.16s var(--ease-io);white-space:nowrap}
+  .viewseg button:hover{color:var(--fg)}
+  .viewseg button[aria-selected="true"]{color:var(--accent-ink);background:var(--grad-accent);box-shadow:0 6px 16px -8px var(--accent-line)}
+  body[data-view="docs"] main{display:none}
+  body:not([data-view="docs"]) .docs-shell{display:none}
+  /* 文档模式下隐藏概览页脚与锚点导航（文档有自己的侧栏） */
+  body[data-view="docs"] .foot{display:none}
+  body[data-view="docs"] .top .nav{display:none}
+
+  /* ============================================================
+     文档中心：左侧栏 + 右侧内容 + 顶部搜索
+     ============================================================ */
+  .docs-shell{padding-top:var(--nav-h);min-height:100vh}
+  .docs-hero{padding:clamp(30px,4vw,52px) clamp(18px,5vw,44px) clamp(22px,3vw,34px);border-bottom:1px solid var(--line);
+    background:radial-gradient(800px 320px at 78% -30%,var(--accent-soft),transparent 60%)}
+  .docs-hero .wrap{max-width:1440px}
+  .docs-kicker{display:inline-flex;align-items:center;gap:9px;font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  .docs-kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .docs-hero h1{font-size:clamp(26px,3.4vw,42px);font-weight:800;letter-spacing:-.035em;line-height:1.14;margin-bottom:8px}
+  .docs-hero h1 .hl{color:var(--accent)}
+  .docs-hero p{color:var(--muted);font-size:15px;max-width:640px}
+  .docsearch{margin-top:22px;display:flex;align-items:center;gap:11px;max-width:640px;padding:0 16px;height:50px;
+    background:var(--surface);border:1px solid var(--line-2);border-radius:12px;transition:.18s var(--ease-io)}
+  .docsearch:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .docsearch .ic{width:19px;height:19px;color:var(--dim)}
+  .docsearch input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--fg);font:15px var(--font)}
+  .docsearch input::placeholder{color:var(--dim)}
+  .docsearch .k{font:600 11px var(--mono);color:var(--dim);border:1px solid var(--line-2);border-radius:6px;padding:2px 7px;white-space:nowrap}
+  .docsearch .clr{display:none;background:var(--surface-3);border:1px solid var(--line-2);color:var(--muted);border-radius:7px;width:28px;height:28px;cursor:pointer;place-items:center;flex:0 0 auto}
+  .docsearch .clr.show{display:grid}
+  .docsearch .clr:hover{color:var(--fg);border-color:var(--accent)}
+
+  .docs-body{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(24px,4vw,56px);max-width:1440px;margin:0 auto;padding:clamp(26px,3.4vw,44px) clamp(18px,5vw,44px) 90px}
+  .docs-side{position:sticky;top:calc(var(--nav-h) + 22px);align-self:start;max-height:calc(100vh - var(--nav-h) - 40px);overflow-y:auto;padding-right:6px}
+  .docs-side .side-t{font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 12px 10px}
+  .docs-side .grp{margin-bottom:18px}
+  .docs-side .grp-t{font:650 12.5px var(--font);color:var(--fg);opacity:.9;margin:0 0 6px;padding:0 10px}
+  .docs-side a{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--muted);padding:7px 11px;border-radius:8px;border-left:2px solid transparent;transition:.15s var(--ease-io);cursor:pointer}
+  .docs-side a:hover{color:var(--fg);background:var(--surface-2)}
+  .docs-side a.active{color:var(--accent);background:var(--accent-soft);border-left-color:var(--accent);font-weight:600}
+  .docs-side a .ic{width:15px;height:15px;opacity:.75}
+
+  .docs-main{min-width:0}
+  .doc-sec{scroll-margin-top:calc(var(--nav-h) + 22px);margin-bottom:clamp(34px,4.5vw,60px)}
+  .doc-sec>h2{font-size:clamp(22px,2.6vw,30px);font-weight:780;letter-spacing:-.03em;margin-bottom:6px;display:flex;align-items:center;gap:12px}
+  .doc-sec>h2 .num{font:700 12px var(--mono);color:var(--accent);background:var(--accent-soft);border-radius:7px;padding:4px 9px;letter-spacing:0}
+  .doc-sec>.sub{color:var(--muted);font-size:15px;margin-bottom:22px;max-width:720px}
+  .doc-sec[hidden]{display:none}
+
+  /* 说明卡网格 */
+  .doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .doc-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 18px 16px;transition:.18s var(--ease-io)}
+  .doc-card:hover{border-color:var(--line-3);transform:translateY(-2px);box-shadow:var(--shadow-1)}
+  .doc-card .ic{width:22px;height:22px;color:var(--accent);margin-bottom:11px}
+  .doc-card h3{font-size:15.5px;font-weight:700;margin-bottom:6px}
+  .doc-card p{font-size:13.5px;color:var(--muted);line-height:1.65}
+  .doc-card code,.doc-inline{font:12.5px var(--mono);color:var(--accent-2);background:var(--accent-soft);padding:1px 6px;border-radius:5px}
+
+  /* 手风琴（原生 details，无障碍友好） */
+  .doc-acc{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);overflow:hidden;margin-bottom:11px}
+  .doc-acc summary{display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;font-weight:650;font-size:15px;list-style:none;transition:.16s var(--ease-io)}
+  .doc-acc summary::-webkit-details-marker{display:none}
+  .doc-acc summary:hover{background:var(--surface-2)}
+  .doc-acc summary .ic{width:18px;height:18px;color:var(--accent)}
+  .doc-acc summary .badge{margin-left:auto;font:600 10.5px var(--mono);color:var(--dim);border:1px solid var(--line-2);border-radius:20px;padding:3px 9px;white-space:nowrap}
+  .doc-acc summary .chev{width:16px;height:16px;color:var(--dim);transition:transform .2s var(--ease-io)}
+  .doc-acc[open] summary .chev{transform:rotate(90deg)}
+  .doc-acc .acc-body{padding:2px 20px 20px;border-top:1px solid var(--line)}
+  .doc-acc[hidden]{display:none}
+
+  /* API 表 */
+  .api-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+  table.api{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+  table.api th,table.api td{text-align:left;padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.api th{font:650 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:var(--surface-2);white-space:nowrap}
+  table.api tr:last-child td{border-bottom:0}
+  table.api tr:hover td{background:var(--surface-2)}
+  table.api td code{font:12.5px var(--mono);color:var(--accent-2)}
+  table.api td .sig{display:block;color:var(--dim);font:12px var(--mono);margin-top:3px}
+  .pill{display:inline-block;font:600 10.5px var(--mono);padding:2px 8px;border-radius:20px;border:1px solid var(--line-2);color:var(--muted)}
+  .pill.com{color:var(--violet);border-color:color-mix(in srgb,var(--violet) 40%,transparent)}
+  .pill.cmd{color:var(--sky);border-color:color-mix(in srgb,var(--sky) 40%,transparent)}
+  .pill.key{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+
+  /* 代码块（文档内） */
+  .dcode{position:relative;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:15px 17px;margin:12px 0;overflow-x:auto;font:13px/1.7 var(--mono);color:var(--fg);white-space:pre}
+  .dcode .c{color:var(--cmt,#7A8896)}.dcode .k{color:var(--violet)}.dcode .s{color:var(--green)}.dcode .f{color:var(--sky)}
+  .note{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 16px;font-size:13.5px;color:var(--muted);margin:12px 0}
+  .note b{color:var(--fg)}
+  .note.warn{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent)}
+
+  /* 搜索状态 */
+  .doc-empty{display:none;text-align:center;padding:64px 20px;color:var(--muted)}
+  .doc-empty .ic{width:44px;height:44px;color:var(--dim);margin-bottom:14px}
+  .doc-empty h3{font-size:19px;color:var(--fg);margin-bottom:7px}
+  .doc-empty.show{display:block}
+  .doc-side .grp[hidden],.doc-sec .doc-card[hidden],.doc-acc[hidden],table.api tr[hidden]{display:none}
+  mark.hit{background:color-mix(in srgb,var(--warn) 38%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+
+  /* 移动端侧栏：变成顶部横向 chips */
+  @media(max-width:900px){
+    .docs-body{grid-template-columns:1fr}
+    .docs-side{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+    .docs-side .side-t,.docs-side .grp-t{display:none}
+    .docs-side .grp{display:flex;gap:6px;margin:0}
+    .docs-side a{white-space:nowrap;border:1px solid var(--line);border-radius:20px;padding:6px 13px;flex:0 0 auto}
+    .docs-side a.active{border-color:var(--accent)}
+    .viewseg button{padding:6px 9px;font-size:12px}
+  }
+
+  /* ============================================================
+     增强：回到顶部 / 文档进入动效 / 代码复制 / 批量展开 / 命中高亮
+     ============================================================ */
+  .top-btn{position:fixed;right:clamp(16px,3vw,34px);bottom:clamp(18px,3vw,32px);z-index:90;
+    width:46px;height:46px;border-radius:14px;border:1px solid var(--accent-line);background:var(--surface);
+    color:var(--accent);display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;
+    transform:translateY(14px) scale(.9);transition:opacity .25s var(--ease-out),transform .25s var(--ease-out),visibility .25s,background .16s,border-color .16s;
+    box-shadow:var(--shadow-2)}
+  .top-btn.show{opacity:1;visibility:visible;transform:none}
+  .top-btn:hover{background:var(--accent-soft);border-color:var(--accent);transform:translateY(-3px)}
+  .top-btn .ic{width:21px;height:21px;stroke-width:2}
+  /* 滚动进度环 */
+  .top-btn svg.ring{position:absolute;inset:0;width:46px;height:46px;transform:rotate(-90deg);pointer-events:none}
+  .top-btn .ring circle{fill:none;stroke-width:2.5}
+  .top-btn .ring .track{stroke:var(--line-2)}
+  .top-btn .ring .bar{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:138;stroke-dashoffset:138;transition:stroke-dashoffset .12s linear}
+
+  /* 文档节进入视口：轻微上浮淡入（尊重 reduced-motion） */
+  html.motion .doc-sec{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+  html.motion .doc-sec.in{opacity:1;transform:none}
+
+  /* 侧栏 active 左侧指示条动画 */
+  .docs-side a{position:relative;overflow:hidden}
+  .docs-side a::before{content:"";position:absolute;left:0;top:50%;width:2px;height:0;background:var(--accent);border-radius:2px;transform:translateY(-50%);transition:height .22s var(--ease-out)}
+  .docs-side a.active::before{height:60%}
+
+  /* 代码块：复制按钮 */
+  .dcode-wrap{position:relative}
+  .copy-btn{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:5px;
+    font:600 11px var(--mono);color:var(--muted);background:var(--surface-2);border:1px solid var(--line-2);
+    border-radius:7px;padding:5px 9px;cursor:pointer;transition:.16s var(--ease-io);z-index:2}
+  .copy-btn:hover{color:var(--fg);border-color:var(--accent)}
+  .copy-btn.done{color:var(--accent-ink);background:var(--grad-accent);border-color:transparent}
+  .copy-btn .ic{width:13px;height:13px}
+  .dcode-wrap .dcode{padding-top:40px}
+
+  /* 手风琴批量工具 */
+  .acc-tools{display:flex;gap:8px;margin:2px 0 16px}
+  .acc-tool{font:600 12px var(--font);color:var(--muted);background:var(--surface);border:1px solid var(--line);
+    border-radius:8px;padding:6px 12px;cursor:pointer;transition:.16s var(--ease-io)}
+  .acc-tool:hover{color:var(--fg);border-color:var(--accent);background:var(--surface-2)}
+
+  /* 搜索命中：轻微闪烁高亮 */
+  @keyframes hitFlash{0%{background:color-mix(in srgb,var(--warn) 55%,transparent)}100%{background:color-mix(in srgb,var(--warn) 30%,transparent)}}
+  mark.hit{animation:hitFlash .5s var(--ease-out)}
+  .doc-sec.hitFocus{animation:secGlow .7s var(--ease-out)}
+  @keyframes secGlow{0%{box-shadow:-12px 0 0 -6px var(--accent)}100%{box-shadow:none}}
+
+  /* 指标数字：等宽数字 + 轻微缩放反馈 */
+  .trust .n{font-variant-numeric:tabular-nums;display:inline-block;transition:transform .3s var(--ease-out)}
+  .trust .n.bump{transform:scale(1.14);color:var(--accent)}
+
+  /* 版本/环境卡 */
+  .env-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:6px}
+  .env-item{display:flex;align-items:flex-start;gap:11px;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+  .env-item .ic{width:18px;height:18px;color:var(--accent);margin-top:2px}
+  .env-item b{display:block;font-size:13.5px;margin-bottom:2px}
+  .env-item span{font-size:12.5px;color:var(--muted)}
+
+  /* 搜索键盘选中态（↑↓ 导航） */
+  .docs-side a.kbdsel{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 
 <section class="scene" id="demo" style="background:linear-gradient(180deg,transparent,var(--bg-2) 10%,var(--bg-2) 90%,transparent)">
@@ -1310,8 +1496,215 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
 <footer class="foot">
   <div class="fb"><span class="lg"><svg class="ic"><use href="#i-logo"/></svg></span>Code Workbench · VBE 代码工作台</div>
   <div>把现代代码编辑体验，带进熟悉的 VBE 编辑器。纯本地运行，专注你的书写与调试。</div>
-  <div class="meta">产品介绍 · 面向用户 · 功能如有个别差异，以实际安装版本为准</div>
+  <div class="meta">功能如有个别差异，以实际安装版本为准</div>
 </footer>
+
+<!-- 回到顶部（含滚动进度环） -->
+<button class="top-btn" id="topBtn" type="button" aria-label="回到顶部">
+  <svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="track" cx="23" cy="23" r="22"/><circle class="bar" id="topRing" cx="23" cy="23" r="22"/></svg>
+  <svg class="ic"><use href="#i-up"/></svg>
+</button>
+
+<!-- ============ 文档中心（独立视图） ============ -->
+<div class="docs-shell" id="docsShell">
+  <div class="docs-hero">
+    <div class="wrap">
+      <span class="docs-kicker"><span class="dot"></span>DOCUMENTATION · 使用说明与 API 参考</span>
+      <h1>一份文档，<span class="hl">讲清每一处能力</span>。</h1>
+      <p>产品说明、快速上手、功能详解、API 参考与故障排查。用左侧目录直达，或搜索关键词即时筛选——无需从头滚到尾。</p>
+      <label class="docsearch" for="docSearch">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input type="search" id="docSearch" placeholder="搜索功能、API、快捷键、报错…例如 WB.Log、折叠、429、Ctrl K" autocomplete="off" aria-label="搜索文档"/>
+        <span class="k">/ 聚焦</span>
+        <button type="button" class="clr" id="docClear" aria-label="清空搜索"><svg class="ic" style="width:15px;height:15px"><use href="#i-close"/></svg></button>
+      </label>
+    </div>
+  </div>
+
+  <div class="docs-body">
+    <aside class="docs-side" id="docSide" aria-label="文档目录">
+      <p class="side-t">目录</p>
+      <div class="grp"><p class="grp-t">开始</p>
+        <a href="#doc-about" data-sec="doc-about"><svg class="ic"><use href="#i-info"/></svg>产品说明</a>
+        <a href="#doc-start" data-sec="doc-start"><svg class="ic"><use href="#i-play"/></svg>快速上手</a>
+      </div>
+      <div class="grp"><p class="grp-t">使用</p>
+        <a href="#doc-features" data-sec="doc-features"><svg class="ic"><use href="#i-bolt"/></svg>功能详解</a>
+        <a href="#doc-keys" data-sec="doc-keys"><svg class="ic"><use href="#i-code"/></svg>快捷键</a>
+      </div>
+      <div class="grp"><p class="grp-t">参考</p>
+        <a href="#doc-api" data-sec="doc-api"><svg class="ic"><use href="#i-code"/></svg>API 参考</a>
+        <a href="#doc-cmds" data-sec="doc-cmds"><svg class="ic"><use href="#i-search"/></svg>命令面板</a>
+      </div>
+      <div class="grp"><p class="grp-t">支持</p>
+        <a href="#doc-settings" data-sec="doc-settings"><svg class="ic"><use href="#i-palette"/></svg>设置与持久化</a>
+        <a href="#doc-trouble" data-sec="doc-trouble"><svg class="ic"><use href="#i-terminal"/></svg>故障排查</a>
+        <a href="#doc-env" data-sec="doc-env"><svg class="ic"><use href="#i-shield"/></svg>版本与环境</a>
+      </div>
+    </aside>
+
+    <div class="docs-main" id="docMain">
+      <!-- 产品说明 -->
+      <section class="doc-sec" id="doc-about">
+        <h2><span class="num">01</span>产品说明</h2>
+        <p class="sub">把现代代码编辑体验带进 VBE：更聪明的编辑、写回前的静态检查、看得见的运行日志，以及能发给别人的兼容宏。</p>
+        <div class="doc-grid">
+          <div class="doc-card"><svg class="ic"><use href="#i-code"/></svg><h3>编辑器</h3><p>语法高亮、智能补全、括号匹配、多光标与列选择、缩进参考线、过程树 / 工程树双视图。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-check"/></svg><h3>静态检查</h3><p>20 条规则实时提示，波浪线定位问题，高危写回拦截，配套批量安全修复。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-terminal"/></svg><h3>输出面板</h3><p>分级着色、来源标签、时间戳与历史留存；用 <code>WB.Log</code> 一行把信息推到面板。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-lock"/></svg><h3>原生兼容</h3><p>一键把日志降级为 <code>Debug.Print</code>，让没装工作台的机器也能跑通宏，再一键升级还原。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-refresh"/></svg><h3>自动同步</h3><p>工作台是唯一入口；编辑后防抖自动写回 VBE，语句未写完时暂缓，调试态受保护。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-clock"/></svg><h3>本地持久化</h3><p>片段、仓库、检查配置、主题与折叠状态都保存在本地；纯本地运行，不上传代码。</p></div>
+        </div>
+        <div class="note">工作台以停靠面板形式运行在 VBE 底部，通过顶部菜单 <b>Code Workbench → 打开工作台</b> 唤起。代码真相源始终是 VBE 模块本身，保存 / 自动同步会把工作台内容整段写回。</div>
+      </section>
+
+      <!-- 快速上手 -->
+      <section class="doc-sec" id="doc-start">
+        <h2><span class="num">02</span>快速上手</h2>
+        <p class="sub">三步跑通第一段工作台代码。</p>
+        <details class="doc-acc" open><summary><svg class="ic"><use href="#i-play"/></svg>第一步 · 安装并打开<span class="badge">环境</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>关闭正在运行的 WPS 表格 / Excel（或 Excel），运行安装包完成安装。重新打开表格 → 按 <span class="pill key">Alt F11</span> 进入 VBE → 顶部菜单点击 <b>Code Workbench → 打开工作台</b>，面板即停靠在下方。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-window"/></svg>第二步 · 认一下界面<span class="badge">布局</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>左侧资源管理器（工程 / 模块 / 过程），中间代码编辑器，右侧代码片段，底部输出面板。任何时候按 <span class="pill key">Ctrl K</span> 都能唤起命令面板，所有操作都能在那里找到。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-bolt"/></svg>第三步 · 写第一段日志<span class="badge">示例</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>在自己的宏里一行拿到日志对象，用 <code>WB.Log</code> 把信息推进输出面板；点编辑器上的「≡ 输出」或按 <span class="pill key">Ctrl Shift O</span> 看实时结果。</p>
+<div class="dcode-wrap"><button class="copy-btn" type="button" aria-label="复制代码"><svg class="ic"><use href="#i-copy"/></svg><span>复制</span></button>
+<pre class="dcode"><span class="k">Sub</span> <span class="f">Demo</span>()
+    <span class="k">Dim</span> wb <span class="k">As Object</span>
+    <span class="k">Set</span> wb = CreateObject(<span class="s">"VbaCodeWorkbench.Log"</span>)
+    wb.Log <span class="s">"你好，工作台"</span>   <span class="c">' → 输出到面板</span>
+<span class="k">End Sub</span></pre></div></div>
+        </details>
+      </section>
+
+      <!-- 功能详解 -->
+      <section class="doc-sec" id="doc-features">
+        <h2><span class="num">03</span>功能详解</h2>
+        <p class="sub">按主题展开，聚焦每个能力的用法与边界。</p>
+        <div class="acc-tools" data-acc-tools="doc-features">
+          <button class="acc-tool" type="button" data-acc="open"><svg class="ic" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-expand"/></svg> 全部展开</button>
+          <button class="acc-tool" type="button" data-acc="close"><svg class="ic" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-collapse"/></svg> 全部折叠</button>
+        </div>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-code"/></svg>智能编辑与补全<span class="badge">编辑</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>输入标识符即弹候选，<span class="pill key">Tab</span> / <span class="pill key">Enter</span> 采纳；输入 <code>ws.</code> 会按推断的对象类型列出成员。补全框在底部空间不足时自动上移到光标行上方，不遮挡正在输入的行。补全范围可选当前模块或全工程。</p>
+          <p>代码折叠：点行号 <code>▸/▾</code> 或折叠条可折叠 / 展开代码块；折叠状态会保存，保存与切换模块都不会丢失。被折叠的行禁止误编辑——点折叠条展开后才能改。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-check"/></svg>静态检查与批量修复<span class="badge">质量</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>共 20 条规则，覆盖未声明变量、未初始化对象、重复过程名、冗余代码等；按高 / 中 / 低分级，高危可在写回前拦截。悬浮卡上的「修复」按钮只挂可安全自动修的规则；也可在质量面板里批量修复。检查按过程粒度判断变量声明与初始化。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-terminal"/></svg>日志分级与来源<span class="badge">输出</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p><code>WB.Log</code> / <code>LogDebug</code> / <code>LogWarn</code> / <code>LogError</code> / <code>LogFrom</code> 对应不同级别，按级着色。每条日志带来源标签与时间戳，历史留存便于回看。<code>WB.Clear</code> 清空面板。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-lock"/></svg>降级原生兼容 / 升级还原<span class="badge">兼容</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>「降级原生兼容」把工作台日志调用改成条件包裹：装了工作台走面板，没装则退回原生立即窗口的 <code>Debug.Print</code>，宏不再因 429 报错。「升级回工作台版」可百分百还原。宏发给别人前建议先降级。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-refresh"/></svg>版本、搜索与重构<span class="badge">工程</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>按工作簿隔离的版本快照与对比（精确 diff）、全工程搜索与替换、转到定义 / 查找引用、提取过程 / 移除未用参数 / 引入常量等重构，都在命令面板或右键菜单里。</p></div>
+        </details>
+      </section>
+
+      <!-- 快捷键 -->
+      <section class="doc-sec" id="doc-keys">
+        <h2><span class="num">04</span>快捷键</h2>
+        <p class="sub">常用操作，一个键就到；完整清单也可在命令面板查看。</p>
+        <div class="api-table-wrap"><table class="api"><thead><tr><th>功能</th><th>快捷键</th><th>功能</th><th>快捷键</th></tr></thead><tbody>
+          <tr><td>命令面板</td><td><code>Ctrl K</code></td><td>全工程搜索</td><td><code>Ctrl F</code></td></tr>
+          <tr><td>查找 / 替换</td><td><code>Ctrl H</code></td><td>保存到 VBE</td><td><code>Ctrl S</code></td></tr>
+          <tr><td>格式化代码</td><td><code>Ctrl Shift F</code></td><td>静态检查</td><td><code>Ctrl Shift I</code></td></tr>
+          <tr><td>代码导航</td><td><code>Ctrl Shift N</code></td><td>输出面板</td><td><code>Ctrl Shift O</code></td></tr>
+          <tr><td>立即窗口</td><td><code>Ctrl G</code></td><td>撤销 / 重做</td><td><code>Ctrl Z</code> / <code>Ctrl Y</code></td></tr>
+          <tr><td>运行当前过程</td><td><code>F5</code></td><td>切换断点</td><td><code>F9</code></td></tr>
+          <tr><td>单步 / 逐过程</td><td><code>F8</code> / <code>Shift F8</code></td><td>转到定义 / 引用</td><td><code>F12</code> / <code>Shift F12</code></td></tr>
+        </tbody></table></div>
+      </section>
+
+      <!-- API 参考 -->
+      <section class="doc-sec" id="doc-api">
+        <h2><span class="num">05</span>API 参考</h2>
+        <p class="sub">在 VBA 里通过 COM 门面使用工作台能力。先用 <code>CreateObject</code> 拿到对象，再调用方法。</p>
+        <h3 style="font-size:18px;margin:6px 0 12px">日志门面 · <code style="font-size:15px">VbaCodeWorkbench.Log</code></h3>
+        <div class="api-table-wrap"><table class="api"><thead><tr><th>方法</th><th>说明</th><th>类型</th></tr></thead><tbody>
+          <tr><td><code>WB.Log</code><span class="sig">Log(text)</span></td><td>输出一条普通日志到面板</td><td><span class="pill com">COM</span></td></tr>
+          <tr><td><code>WB.LogDebug</code><span class="sig">LogDebug(text)</span></td><td>调试级别日志</td><td><span class="pill com">COM</span></td></tr>
+          <tr><td><code>WB.LogWarn</code><span class="sig">LogWarn(text)</span></td><td>警告级别日志</td><td><span class="pill com">COM</span></td></tr>
+          <tr><td><code>WB.LogError</code><span class="sig">LogError(text)</span></td><td>错误级别日志</td><td><span class="pill com">COM</span></td></tr>
+          <tr><td><code>WB.LogFrom</code><span class="sig">LogFrom(source, text)</span></td><td>带来源标签的日志</td><td><span class="pill com">COM</span></td></tr>
+          <tr><td><code>WB.Clear</code><span class="sig">Clear()</span></td><td>清空输出面板</td><td><span class="pill com">COM</span></td></tr>
+        </tbody></table></div>
+        <div class="note warn">没有安装 / 注册工作台的机器上 <code>CreateObject</code> 会抛 429。发给他人的宏请先用「降级原生兼容」处理，让日志自动退回 <code>Debug.Print</code>。</div>
+        <h3 style="font-size:18px;margin:22px 0 12px">工作台内置能力（命令面板 / 右键）</h3>
+        <div class="api-table-wrap"><table class="api"><thead><tr><th>能力</th><th>说明</th><th>入口</th></tr></thead><tbody>
+          <tr><td>readCode / replaceCode</td><td>读取 / 整段写回当前模块代码</td><td><span class="pill cmd">内置</span></td></tr>
+          <tr><td>symbols / findReferences</td><td>全工程符号表 / 查找引用</td><td><span class="pill cmd">内置</span></td></tr>
+          <tr><td>inspect / format</td><td>静态检查 / 格式化代码</td><td><span class="pill cmd">内置</span></td></tr>
+          <tr><td>snapshotAll / versionCommit</td><td>代码快照 / 版本提交与对比</td><td><span class="pill cmd">内置</span></td></tr>
+          <tr><td>runMacro / stepDebug</td><td>运行当前过程 / 单步调试</td><td><span class="pill cmd">内置</span></td></tr>
+          <tr><td>runTest / discoverTests</td><td>单元测试发现与运行</td><td><span class="pill cmd">内置</span></td></tr>
+        </tbody></table></div>
+      </section>
+
+      <!-- 命令面板 -->
+      <section class="doc-sec" id="doc-cmds">
+        <h2><span class="num">06</span>命令面板</h2>
+        <p class="sub">按 <span class="pill key">Ctrl K</span> 唤起，输入关键词即可执行。以下为高频命令节选。</p>
+        <div class="doc-grid">
+          <div class="doc-card"><h3>编辑与导航</h3><p>格式化当前代码、静态代码检查、代码导航、转到定义、查找引用、撤销 / 重做、重命名符号。</p></div>
+          <div class="doc-card"><h3>工程与模块</h3><p>新建标准 / 类 / 窗体模块、重命名 / 复制 / 删除模块、清空工程模块、跨工程批量替换。</p></div>
+          <div class="doc-card"><h3>重构与测试</h3><p>提取过程、移除未用参数、引入常量、单元测试、复杂度 / 质量度量、批量修复。</p></div>
+          <div class="doc-card"><h3>外观与兼容</h3><p>切换主题、放大 / 缩小界面、切换窗口尺寸、降级原生兼容 / 升级回工作台版。</p></div>
+        </div>
+      </section>
+
+      <!-- 设置与持久化 -->
+      <section class="doc-sec" id="doc-settings">
+        <h2><span class="num">07</span>设置与持久化</h2>
+        <p class="sub">外观、编辑习惯与自动同步都可以按自己的方式调，并长期记住。</p>
+        <div class="doc-grid">
+          <div class="doc-card"><svg class="ic"><use href="#i-palette"/></svg><h3>外观</h3><p>8 套主题点一下即换；字号、行高、Tab 宽度、缩放与停靠窗口尺寸可调。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-refresh"/></svg><h3>自动同步</h3><p>默认开启，防抖 3000ms 写回 VBE，延迟可自定义；语句未写完时暂缓，调试态保护。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-check"/></svg><h3>检查规则</h3><p>逐条开关静态检查规则，可切换「保存前高危拦截」。配置保存在本地。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-clock"/></svg><h3>数据留存</h3><p>代码片段、仓库、版本快照、日志历史、折叠状态都存本地 SQLite / 本地存储，不上传。</p></div>
+        </div>
+      </section>
+
+      <!-- 故障排查 -->
+      <section class="doc-sec" id="doc-trouble">
+        <h2><span class="num">08</span>故障排查</h2>
+        <p class="sub">遇到问题先看这里；多数情况几步就能定位。</p>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-terminal"/></svg>加载项在 VBE 菜单里看不到 / 加载失败<span class="badge">安装</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>先确认安装时已关闭 WPS / Excel；重新打开后按 <code>Alt+F11</code> 进入 VBE 查看菜单。若仍不显示，检查 VBE 的加载项管理器中 <code>VbaCodeWorkbench.Connect</code> 是否勾选；以管理员身份重装一次通常可解决注册问题。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-bolt"/></svg>宏报 429「ActiveX 部件不能创建对象」<span class="badge">兼容</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>说明目标机器没有注册工作台 COM 组件。给别人的宏请先执行「降级原生兼容」，让日志调用在缺少工作台时自动退回 <code>Debug.Print</code>；或在该机器安装工作台。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-refresh"/></svg>工作台代码和 VBE 里看到的不一致<span class="badge">同步</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>工作台默认自动写回。确认自动同步是否开启、是否被「语句未写完」暂缓；也可用「从 VBE 重新载入当前模块」以 VBE 内容为准刷新（会提示脏数据确认）。VBE 没有代码变更事件，外部直接改 VBE 后需手动重新载入。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-terminal"/></svg>日志面板没有内容<span class="badge">日志</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>确认用的是工作台门面 <code>WB.Log</code> 而非原生 <code>Debug.Print</code>（后者进 VBE 立即窗口，工作台抓不到）；确认对象已正确 <code>Set</code>；按 <code>Ctrl Shift O</code> 打开输出面板查看。降级后的宏在未装工作台的机器上日志走原生立即窗口 <code>Ctrl G</code>。</p></div>
+        </details>
+      </section>
+
+      <!-- 版本与兼容环境 -->
+      <section class="doc-sec" id="doc-env">
+        <h2><span class="num">09</span>版本与兼容环境</h2>
+        <p class="sub">了解运行前提与数据去向，放心使用。</p>
+        <div class="env-grid">
+          <div class="env-item"><svg class="ic"><use href="#i-window"/></svg><div><b>宿主环境</b><span>WPS 表格 / Excel 的 VBE 编辑器（VBA 7），加载项停靠面板运行。</span></div></div>
+          <div class="env-item"><svg class="ic"><use href="#i-lock"/></svg><div><b>纯本地运行</b><span>不联网、不上传一行代码；配置与数据保存在本机。</span></div></div>
+          <div class="env-item"><svg class="ic"><use href="#i-code"/></svg><div><b>VBA 兼容</b><span>面向 VBE 6.0 模块；日志门面通过本机 COM 注册提供。</span></div></div>
+          <div class="env-item"><svg class="ic"><use href="#i-refresh"/></svg><div><b>数据来源</b><span>以 VBE 模块为代码真相源，工作台编辑后写回，不另存副本。</span></div></div>
+        </div>
+        <div class="note">功能如有个别差异，以实际安装版本为准。</div>
+      </section>
+
+      <div class="doc-empty" id="docEmpty"><svg class="ic"><use href="#i-search"/></svg><h3>没有匹配的文档</h3><p>换个关键词试试，例如「日志」「折叠」「Ctrl K」。</p></div>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -1654,6 +2047,208 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
     document.getElementById('codeDeg').classList.toggle('show',k==='deg');
     if(cap) cap.innerHTML=caps[k];
   });});
+})();
+</script>
+
+<script>
+/* ============================================================
+   文档中心：视图切换 / 侧栏定位 / 搜索过滤 / 手风琴 / 无障碍
+   ============================================================ */
+(function(){
+  var body=document.body;
+  var vp=document.getElementById('viewProduct'), vd=document.getElementById('viewDocs');
+  var search=document.getElementById('docSearch'), clear=document.getElementById('docClear');
+  var empty=document.getElementById('docEmpty'), side=document.getElementById('docSide');
+  var secs=[].slice.call(document.querySelectorAll('#docMain .doc-sec'));
+  var links=[].slice.call(document.querySelectorAll('#docSide a[data-sec]'));
+
+  /* ---- 视图切换 ---- */
+  function setView(view){
+    var docs=view==='docs';
+    if(docs) body.setAttribute('data-view','docs'); else body.removeAttribute('data-view');
+    vp.setAttribute('aria-selected',String(!docs)); vd.setAttribute('aria-selected',String(docs));
+    window.scrollTo(0,0);
+    if(docs){ /* 首次进入恢复默认文档态 */ }
+  }
+  vp.addEventListener('click',function(){ setView('product'); });
+  vd.addEventListener('click',function(){ setView('docs'); });
+  /* URL 深链：#docs 直达文档中心（含运行时 hash 变化） */
+  function syncHashView(){
+    if(location.hash==='#docs') setView('docs');
+    else if((location.hash===''||location.hash==='#top')&&body.getAttribute('data-view')==='docs') setView('product');
+  }
+  if(location.hash==='#docs') setView('docs');
+  window.addEventListener('hashchange',syncHashView);
+
+  /* ---- 侧栏点击平滑滚动 + active ---- */
+  var suppressHighlight=false;
+  links.forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('data-sec'), t=document.getElementById(id);
+      if(!t) return; e.preventDefault();
+      setActive(id);                       /* 立即高亮点击目标 */
+      suppressHighlight=true;              /* 平滑滚动期间抑制 scroll 高亮，避免途经节覆盖 */
+      clearTimeout(window._docHlTimer);
+      window._docHlTimer=setTimeout(function(){ suppressHighlight=false; },700);
+      t.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  function setActive(id){ links.forEach(function(a){ a.classList.toggle('active',a.getAttribute('data-sec')===id); }); }
+  /* 滚动联动高亮（文档视图内） */
+  var ticking=false;
+  function onScroll(){
+    if(body.getAttribute('data-view')!=='docs'||ticking||suppressHighlight) return;
+    ticking=true; requestAnimationFrame(function(){
+      var line=window.scrollY+150, cur=secs[0]?secs[0].id:'';
+      secs.forEach(function(s){ if(!s.hidden && s.offsetTop<=line) cur=s.id; });
+      if(cur) setActive(cur); ticking=false;
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* ---- 搜索过滤 ---- */
+  function norm(s){ return (s||'').toLowerCase(); }
+  function filter(q){
+    q=norm(q).trim();
+    clear.classList.toggle('show',!!q);
+    var anyVisible=false;
+    secs.forEach(function(sec){
+      var secText=norm(sec.textContent).replace(/\s+/g,' ');
+      var secTitle=norm(sec.querySelector('h2')?sec.querySelector('h2').textContent:'');
+      /* 节级命中：标题或正文含词则整节显示 */
+      var secHit=!q || secText.indexOf(q)>=0;
+      sec.hidden=!secHit;
+      /* 节内细过滤：卡片 / 手风琴 / 表格行 */
+      var items=[].slice.call(sec.querySelectorAll('.doc-card,.doc-acc,table.api tbody tr'));
+      items.forEach(function(it){ it.hidden=!!q && norm(it.textContent).indexOf(q)<0; });
+      if(secHit) anyVisible=true;
+    });
+    /* 侧栏：对应节隐藏的链接也隐藏；组空则隐藏组 */
+    links.forEach(function(a){ a.hidden=false; });
+    [].slice.call(side.querySelectorAll('.grp')).forEach(function(grp){
+      var shown=0;
+      [].slice.call(grp.querySelectorAll('a')).forEach(function(a){
+        var t=document.getElementById(a.getAttribute('data-sec'));
+        var vis=!!(t&&!t.hidden); a.hidden=!vis; if(vis) shown++;
+      });
+      grp.hidden=shown===0;
+    });
+    empty.classList.toggle('show',!anyVisible);
+  }
+  if(search){
+    search.addEventListener('input',function(){ filter(search.value); });
+    clear.addEventListener('click',function(){ search.value=''; filter(''); search.focus(); });
+    /* “/” 聚焦搜索（文档视图内，且不在其他输入框） */
+    document.addEventListener('keydown',function(e){
+      if(body.getAttribute('data-view')!=='docs') return;
+      var tag=(e.target&&e.target.tagName||'').toLowerCase();
+      if(e.key==='/' && tag!=='input' && tag!=='textarea'){ e.preventDefault(); search.focus(); }
+      if(e.key==='Escape' && document.activeElement===search){ search.value=''; filter(''); search.blur(); }
+    });
+  }
+  /* ---- 代码块一键复制 ---- */
+  [].slice.call(document.querySelectorAll('.copy-btn')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var pre=btn.parentElement.querySelector('pre.dcode'); if(!pre) return;
+      var text=pre.textContent;
+      var done=function(){ btn.classList.add('done'); var sp=btn.querySelector('span'); if(sp) sp.textContent='已复制';
+        setTimeout(function(){ btn.classList.remove('done'); if(sp) sp.textContent='复制'; },1600); };
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text,done); }); }
+      else fallbackCopy(text,done);
+    });
+  });
+  function fallbackCopy(text,cb){
+    var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); cb(); }catch(e){} document.body.removeChild(ta);
+  }
+
+  /* ---- 手风琴批量展开 / 折叠 ---- */
+  [].slice.call(document.querySelectorAll('.acc-tools')).forEach(function(tools){
+    var sec=document.getElementById(tools.getAttribute('data-acc-tools')); if(!sec) return;
+    tools.addEventListener('click',function(e){
+      var b=e.target.closest('.acc-tool'); if(!b) return;
+      var open=b.getAttribute('data-acc')==='open';
+      [].slice.call(sec.querySelectorAll('details.doc-acc')).forEach(function(d){ d.open=open; });
+    });
+  });
+
+  /* ---- 搜索键盘导航：↑↓ 在可见目录项间移动，Enter 跳转 ---- */
+  var kbIdx=-1;
+  function visibleLinks(){ return links.filter(function(a){ return !a.hidden; }); }
+  function clearKb(){ links.forEach(function(a){ a.classList.remove('kbdsel'); }); }
+  search.addEventListener('keydown',function(e){
+    if(e.key!=='ArrowDown'&&e.key!=='ArrowUp'&&e.key!=='Enter') return;
+    var vs=visibleLinks(); if(!vs.length) return;
+    if(e.key==='ArrowDown'){ kbIdx=Math.min(kbIdx+1,vs.length-1); e.preventDefault(); }
+    else if(e.key==='ArrowUp'){ kbIdx=Math.max(kbIdx-1,0); e.preventDefault(); }
+    else if(e.key==='Enter'&&kbIdx>=0){ vs[kbIdx].click(); e.preventDefault(); return; }
+    clearKb(); if(kbIdx>=0){ vs[kbIdx].classList.add('kbdsel'); vs[kbIdx].scrollIntoView({block:'nearest'}); }
+  });
+  search.addEventListener('input',function(){ kbIdx=-1; clearKb(); });
+
+  /* ---- 文档节进入视口淡入 + 搜索命中后节高亮 ---- */
+  if('IntersectionObserver' in window && document.documentElement.classList.contains('motion')){
+    var secObs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); secObs.unobserve(en.target); } });
+    },{threshold:.08});
+    secs.forEach(function(s){ secObs.observe(s); });
+  } else secs.forEach(function(s){ s.classList.add('in'); });
+  /* 搜索输入后，首个可见命中节闪一下 */
+  var flashTimer;
+  search.addEventListener('input',function(){
+    clearTimeout(flashTimer);
+    flashTimer=setTimeout(function(){
+      var first=secs.filter(function(s){ return !s.hidden; })[0];
+      if(first&&search.value.trim()){ first.classList.remove('hitFocus'); void first.offsetWidth; first.classList.add('hitFocus'); }
+    },120);
+  });
+
+  /* 初始化过滤一次（空） */
+  filter('');
+})();
+</script>
+
+<script>
+/* ============================================================
+   全站增强：回到顶部 + 滚动进度环 + 指标数字滚动
+   ============================================================ */
+(function(){
+  var btn=document.getElementById('topBtn'), ring=document.getElementById('topRing');
+  var C=138.23, ticking=false;
+  function update(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    var h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+    var p=h>0?Math.min(1,y/h):0;
+    if(btn){ btn.classList.toggle('show',y>300); if(ring) ring.style.strokeDashoffset=String(C*(1-p)); }
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } },{passive:true});
+  update();
+  if(btn) btn.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+
+  /* 指标数字滚动：进入视口时从 0 递增到目标值 */
+  function animateNum(el){
+    var raw=el.getAttribute('data-target'); if(raw==null) return;
+    var target=parseInt(raw,10); if(isNaN(target)) return;
+    var em=el.querySelector('em'), suffix=em?em.outerHTML:'';
+    var start=performance.now(), dur=900;
+    function frame(now){
+      var t=Math.min(1,(now-start)/dur), val=Math.round(target*(1-Math.pow(1-t,3)));
+      el.innerHTML=val+suffix;
+      el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); },dur);
+      if(t<1) requestAnimationFrame(frame); else el.setAttribute('data-done','1');
+    }
+    requestAnimationFrame(frame);
+  }
+  [].slice.call(document.querySelectorAll('.trust .n')).forEach(function(n){
+    var m=/^\d+/.exec(n.textContent.trim()); if(m) n.setAttribute('data-target',m[0]);
+  });
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting&&en.target.getAttribute('data-done')!=='1'){ animateNum(en.target); obs.unobserve(en.target); } });
+    },{threshold:.6});
+    [].slice.call(document.querySelectorAll('.trust .n[data-target]')).forEach(function(n){ obs.observe(n); });
+  }
 })();
 </script>
 </body>
