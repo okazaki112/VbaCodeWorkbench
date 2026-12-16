@@ -541,7 +541,7 @@
           </aside>
         </div>
       </div>
-      <div class="float-chip pulse" style="top:-44px;left:14px"><span class="d"></span>实时诊断 · 3 处<span class="k">M019</span></div>
+      <div class="float-chip pulse" style="top:-44px;left:14px"><span class="d"></span>实时诊断 · 3 处<span class="k">M017</span></div>
       <div class="float-chip" style="bottom:-18px;right:26px"><svg class="ic" style="width:14px;height:14px;color:var(--accent)"><use href="#i-cmd"/></svg>命令面板<span class="k">Ctrl K</span></div>
     </div>
   </div>
@@ -551,7 +551,7 @@
 <section class="scene tight" id="spec" style="padding-top:0">
   <div class="wrap">
     <div class="spec-strip reveal">
-      <div class="s"><div class="n" data-count="20">20</div><div class="l">条静态检查规则</div></div>
+      <div class="s"><div class="n" data-count="18">18</div><div class="l">条静态检查规则</div></div>
       <div class="s"><div class="n" data-count="8">8</div><div class="l">套编辑器主题</div></div>
       <div class="s"><div class="n">∞</div><div class="l">自定义片段 · 代码仓库</div></div>
       <div class="s"><div class="n">40<em>+</em></div><div class="l">条命令面板指令</div></div>
@@ -572,7 +572,7 @@
       <div class="hd">能力</div><div class="hd">原生 VBE</div><div class="hd acc">Code Workbench</div>
       <div class="feat">全工程搜索 / 替换</div><div class="old rowl">逐模块手动翻找</div><div class="new rowl"><span class="tick">✓</span>关键字 / 正则，跨模块批量替换</div>
       <div class="feat">代码编辑体验</div><div class="old rowl">纯文本框</div><div class="new rowl"><span class="tick">✓</span>高亮 · 补全 · 悬停文档 · 折叠 · 多光标</div>
-      <div class="feat">代码质量</div><div class="old rowl">编译时才知道错</div><div class="new rowl"><span class="tick">✓</span>20 条规则实时波浪线 + 悬浮说明</div>
+      <div class="feat">代码质量</div><div class="old rowl">编译时才知道错</div><div class="new rowl"><span class="tick">✓</span>18 条规则实时波浪线 + 悬浮说明</div>
       <div class="feat">调试信息</div><div class="old rowl">Debug.Print 看不回</div><div class="new rowl"><span class="tick">✓</span>分级日志实时进面板，历史留存</div>
       <div class="feat">版本与回退</div><div class="old rowl">覆盖即丢失</div><div class="new rowl"><span class="tick">✓</span>按工作簿快照 · 逐模块 diff · 一键恢复</div>
     </div>
@@ -962,7 +962,7 @@
         <h2 class="h2 reveal d1">写回 VBE 之前，<br><span class="hl">先帮你想一遍。</span></h2>
         <p class="lead reveal d2">边写边检查：问题在行下画波浪线，悬停即看说明卡；保存前拦截高危项，还能一键批量修复、做安全重构。</p>
         <ul class="flist reveal d3">
-          <li><span class="fi">◱</span><div><h4>逐条可开关的规则引擎</h4><p>20 条规则自由勾选启用，按项目习惯定制严格程度。</p></div></li>
+          <li><span class="fi">◱</span><div><h4>逐条可开关的规则引擎</h4><p>18 条规则自由勾选启用，按项目习惯定制严格程度。</p></div></li>
           <li><span class="fi">⚑</span><div><h4>保存前高危拦截</h4><p>含高危问题时，写回 VBE 前二次确认，避免把隐患带进运行。</p></div></li>
           <li><span class="fi">∑</span><div><h4>复杂度与质量度量</h4><p>质量面板查看过程复杂度、行数等度量，一眼看清哪些该拆。</p></div></li>
         </ul>
@@ -981,7 +981,7 @@
           </div>
           <div class="wb-body" style="grid-template-columns:1fr;min-height:280px">
             <div class="wb-main">
-              <div class="wb-tabs"><span class="wb-tab on">处理数据.bas</span><span class="sp"><span class="b">M001–M020</span></span></div>
+              <div class="wb-tabs"><span class="wb-tab on">处理数据.bas</span><span class="sp"><span class="b">18 条规则</span></span></div>
               <div class="wb-code" style="min-height:230px">
                 <div class="cl"><span class="ln">1</span><span class="cc"><span class="wb-kw">Sub</span> <span class="wb-fn">处理数据</span>()</span></div>
                 <div class="cl"><span class="ln">2</span><span class="cc">    <span class="wb-kw">Dim</span> <span class="wb-vr">i</span> <span class="wb-kw">As Integer</span></span></div>
@@ -989,7 +989,7 @@
                 <div class="cl"><span class="ln">4</span><span class="cc">    <span class="wb-vr">total</span> = <span class="wb-vr">total</span> / <span class="sq"><span class="wb-nu">0</span></span></span></div>
                 <div class="cl"><span class="ln">5</span><span class="cc"><span class="wb-kw">End Sub</span></span></div>
                 <div class="wb-card show" style="right:12px;top:86px;border-left:3px solid var(--pink)" aria-hidden="true">
-                  <span class="pill" style="color:var(--pink);background:color-mix(in srgb,var(--pink) 15%,transparent)">M019 · 高危</span>
+                  <span class="pill" style="color:var(--pink);background:color-mix(in srgb,var(--pink) 15%,transparent)">M017 · 高危</span>
                   <div class="sg">数值溢出风险</div>
                   <div class="d">CInt(40000) 超出 Integer 范围(32767)，运行将报「溢出」。建议改用 CLng。</div>
                 </div>
@@ -1006,7 +1006,7 @@
     </div>
 
     <div style="margin-top:clamp(40px,5vw,64px)">
-      <h3 class="reveal" style="font-size:clamp(20px,2.2vw,26px);font-weight:750;letter-spacing:-.02em;margin-bottom:6px">全部 20 条静态检查规则</h3>
+      <h3 class="reveal" style="font-size:clamp(20px,2.2vw,26px);font-weight:750;letter-spacing:-.02em;margin-bottom:6px">全部 18 条静态检查规则</h3>
       <p class="reveal d1" style="color:var(--muted);font-size:14px;margin-bottom:22px">覆盖写法规范、结构与「运行时错误风险」三类，帮你写出更稳的 VBA。</p>
       <div class="ledger reveal d1">
         <div class="ledger-grid">
@@ -1019,20 +1019,18 @@
             <div class="rule"><span class="rid">M006</span><span class="rn">嵌套过深</span><span class="sev m">中</span></div>
             <div class="rule"><span class="rid">M007</span><span class="rn">未使用的参数</span><span class="sev l">低</span></div>
             <div class="rule"><span class="rid">M008</span><span class="rn">未使用的局部变量</span><span class="sev l">低</span></div>
-            <div class="rule"><span class="rid">M009</span><span class="rn">死过程（无调用点）</span><span class="sev l">低</span></div>
-            <div class="rule"><span class="rid">M010</span><span class="rn">魔法数字</span><span class="sev l">低</span></div>
           </div>
           <div>
-            <div class="rule"><span class="rid">M011</span><span class="rn">危险调用（Shell / Kill / API）</span><span class="sev h">高</span></div>
-            <div class="rule"><span class="rid">M012</span><span class="rn">块 / 括号未闭合</span><span class="sev h">高</span></div>
-            <div class="rule"><span class="rid">M013</span><span class="rn">类型不匹配风险</span><span class="sev m">中</span></div>
-            <div class="rule"><span class="rid">M014</span><span class="rn">对象变量未实例化</span><span class="sev m">中</span></div>
-            <div class="rule"><span class="rid">M015</span><span class="rn">数组下标越界风险</span><span class="sev m">中</span></div>
-            <div class="rule"><span class="rid">M016</span><span class="rn">除数为零</span><span class="sev h">高</span></div>
-            <div class="rule"><span class="rid">M017</span><span class="rn">文件未找到风险</span><span class="sev l">低</span></div>
-            <div class="rule"><span class="rid">M018</span><span class="rn">权限被拒绝风险</span><span class="sev l">低</span></div>
-            <div class="rule"><span class="rid">M019</span><span class="rn">数值溢出风险</span><span class="sev m">中</span></div>
-            <div class="rule"><span class="rid">M020</span><span class="rn">门面变量未初始化</span><span class="sev h">高</span></div>
+            <div class="rule"><span class="rid">M009</span><span class="rn">危险调用（Shell / Kill / API）</span><span class="sev h">高</span></div>
+            <div class="rule"><span class="rid">M010</span><span class="rn">块 / 括号未闭合</span><span class="sev h">高</span></div>
+            <div class="rule"><span class="rid">M011</span><span class="rn">类型不匹配风险</span><span class="sev m">中</span></div>
+            <div class="rule"><span class="rid">M012</span><span class="rn">对象变量未实例化</span><span class="sev m">中</span></div>
+            <div class="rule"><span class="rid">M013</span><span class="rn">数组下标越界风险</span><span class="sev m">中</span></div>
+            <div class="rule"><span class="rid">M014</span><span class="rn">除数为零</span><span class="sev h">高</span></div>
+            <div class="rule"><span class="rid">M015</span><span class="rn">文件未找到风险</span><span class="sev l">低</span></div>
+            <div class="rule"><span class="rid">M016</span><span class="rn">权限被拒绝风险</span><span class="sev l">低</span></div>
+            <div class="rule"><span class="rid">M017</span><span class="rn">数值溢出风险</span><span class="sev m">中</span></div>
+            <div class="rule"><span class="rid">M018</span><span class="rn">门面变量未初始化</span><span class="sev h">高</span></div>
           </div>
         </div>
       </div>
@@ -1190,8 +1188,8 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
       <div class="bi c3 reveal">
         <div class="cico"><svg class="ic"><use href="#i-play"/></svg></div>
         <h4>运行与调试</h4>
-        <p>不离开面板就能验证。运行光标所在过程，跑单元测试，设断点、单步走查，随手在立即窗口试算。</p>
-        <div class="kv"><span class="chip">F5 运行</span><span class="chip">Test* 单元测试</span><span class="chip">F9 断点</span><span class="chip">F8 单步</span><span class="chip">Ctrl G 立即窗口</span></div>
+        <p>不离开面板就能验证。运行光标所在过程，跑单元测试，设断点、单步走查，随手在立即窗口试算；要盯某个变量，按 F3 就替你把打印语句插好。</p>
+        <div class="kv"><span class="chip">F5 运行</span><span class="chip">F3 插日志</span><span class="chip">Test* 单元测试</span><span class="chip">F9 断点</span><span class="chip">F8 单步</span><span class="chip">Ctrl G 立即窗口</span></div>
       </div>
       <div class="bi c3 reveal d1">
         <div class="cico"><svg class="ic"><use href="#i-nav"/></svg></div>
@@ -1202,8 +1200,8 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
       <div class="bi c2 reveal">
         <div class="cico"><svg class="ic"><use href="#i-book"/></svg></div>
         <h4>自定义代码片段</h4>
-        <p>把常用代码存成片段：输入触发词即自动补全插入，支持搜索、权重排序与 CSV 导入导出，随取随用。</p>
-        <div class="kv"><span class="chip">触发词补全</span><span class="chip">自定义</span><span class="chip">CSV</span></div>
+        <p>把常用代码存成片段：输入触发词即自动补全插入，支持搜索、权重排序（用得越多排得越靠前，自定义优先于内置）与 CSV 导入导出，还提供一键下载的导入模板；同名占位符一处填写另一处同步，随取随用。</p>
+        <div class="kv"><span class="chip">触发词补全</span><span class="chip">使用次数加权</span><span class="chip">自定义优先</span><span class="chip">镜像占位符</span><span class="chip">CSV + 模板</span></div>
       </div>
       <div class="bi c2 reveal d1">
         <div class="cico"><svg class="ic"><use href="#i-package"/></svg></div>
@@ -1253,7 +1251,7 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
         <details>
           <summary><span class="di"><svg class="ic"><use href="#i-shield"/></svg></span>实时诊断与代码质量<span class="cnt">15 项</span><span class="plus">+</span></summary>
           <div class="body">
-            <span class="chip">20 条规则 M001–M020</span><span class="chip">实时波浪线</span><span class="chip">悬浮说明卡</span><span class="chip">逐条开关</span><span class="chip">保存前高危拦截</span><span class="chip">复杂度 / 质量度量</span><span class="chip">批量补 Option Explicit</span><span class="chip">批量补错误处理</span><span class="chip">批量补 Dim</span><span class="chip">门面变量初始化</span><span class="chip">提取过程</span><span class="chip">移除未用参数</span><span class="chip">引入常量</span><span class="chip">重命名符号</span><span class="chip">未使用变量扫描</span>
+            <span class="chip">18 条规则</span><span class="chip">实时波浪线</span><span class="chip">悬浮说明卡</span><span class="chip">逐条开关</span><span class="chip">保存前高危拦截</span><span class="chip">复杂度 / 质量度量</span><span class="chip">批量补 Option Explicit</span><span class="chip">批量补错误处理</span><span class="chip">批量补 Dim</span><span class="chip">门面变量初始化</span><span class="chip">提取过程</span><span class="chip">移除未用参数</span><span class="chip">引入常量</span><span class="chip">重命名符号</span><span class="chip">未使用变量扫描</span>
           </div>
         </details>
         <details>
@@ -1277,7 +1275,7 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
         <details>
           <summary><span class="di"><svg class="ic"><use href="#i-package"/></svg></span>片段 · 仓库 · 版本<span class="cnt">13 项</span><span class="plus">+</span></summary>
           <div class="body">
-            <span class="chip">触发词自动补全</span><span class="chip">自定义片段</span><span class="chip">权重排序</span><span class="chip">片段搜索</span><span class="chip">CSV 导入导出</span><span class="chip">代码仓库</span><span class="chip">一键创建为模块</span><span class="chip">直接运行仓库代码</span><span class="chip">版本快照</span><span class="chip">按工作簿隔离</span><span class="chip">逐模块 diff</span><span class="chip">一键恢复</span><span class="chip">恢复前自动备份</span>
+            <span class="chip">触发词自动补全</span><span class="chip">自定义片段</span><span class="chip">使用次数加权</span><span class="chip">自定义优先</span><span class="chip">镜像占位符</span><span class="chip">片段搜索</span><span class="chip">CSV 导入导出</span><span class="chip">导入模板</span><span class="chip">代码仓库</span><span class="chip">一键创建为模块</span><span class="chip">直接运行仓库代码</span><span class="chip">版本快照</span><span class="chip">按工作簿隔离</span><span class="chip">逐模块 diff</span><span class="chip">一键恢复</span><span class="chip">恢复前自动备份</span>
           </div>
         </details>
         <details>
@@ -1376,6 +1374,8 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
         <div class="krow"><span>查找 / 替换</span><span class="kk"><span class="kbd">Ctrl H</span></span></div>
         <div class="krow"><span>保存当前模块到 VBE</span><span class="kk"><span class="kbd">Ctrl S</span></span></div>
         <div class="krow"><span>格式化代码</span><span class="kk"><span class="kbd">Ctrl Shift F</span></span></div>
+        <div class="krow"><span>下方插入空行</span><span class="kk"><span class="kbd">Shift Enter</span></span></div>
+        <div class="krow"><span>插入 Debug.Print</span><span class="kk"><span class="kbd">F3</span></span></div>
         <div class="krow"><span>撤销 / 重做</span><span class="kk"><span class="kbd">Ctrl Z</span><span class="kbd">Ctrl Y</span></span></div>
         <div class="krow"><span>重命名符号</span><span class="kk"><span class="kbd">F2</span></span></div>
         <div class="krow"><span>列选择 / 多光标</span><span class="kk"><span class="kbd">Alt</span> + 拖拽</span></div>
@@ -1386,6 +1386,7 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
         <div class="kh">运行 · 调试 · 界面</div>
         <div class="krow"><span>运行当前过程</span><span class="kk"><span class="kbd">F5</span></span></div>
         <div class="krow"><span>切换断点</span><span class="kk"><span class="kbd">F9</span></span></div>
+        <div class="krow"><span>清除全部断点</span><span class="kk"><span class="kbd">Ctrl Shift F9</span></span></div>
         <div class="krow"><span>单步（逐语句 / 逐过程）</span><span class="kk"><span class="kbd">F8</span><span class="kbd">Shift F8</span></span></div>
         <div class="krow"><span>转到定义</span><span class="kk"><span class="kbd">F12</span></span></div>
         <div class="krow"><span>查找引用</span><span class="kk"><span class="kbd">Shift F12</span></span></div>
@@ -1540,6 +1541,7 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
         <a href="#doc-settings" data-sec="doc-settings"><svg class="ic"><use href="#i-palette"/></svg>设置与持久化</a>
         <a href="#doc-trouble" data-sec="doc-trouble"><svg class="ic"><use href="#i-terminal"/></svg>故障排查</a>
         <a href="#doc-env" data-sec="doc-env"><svg class="ic"><use href="#i-shield"/></svg>版本与环境</a>
+        <a href="#doc-changelog" data-sec="doc-changelog"><svg class="ic"><use href="#i-refresh"/></svg>近期更新</a>
       </div>
     </aside>
 
@@ -1547,16 +1549,19 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
       <!-- 产品说明 -->
       <section class="doc-sec" id="doc-about">
         <h2><span class="num">01</span>产品说明</h2>
-        <p class="sub">把现代代码编辑体验带进 VBE：更聪明的编辑、写回前的静态检查、看得见的运行日志，以及能发给别人的兼容宏。</p>
+        <p class="sub">把现代代码编辑体验带进 VBE：更聪明的编辑、写回前的静态检查、看得见的运行日志、能反复复用的代码资产，以及能发给别人的兼容宏。</p>
         <div class="doc-grid">
-          <div class="doc-card"><svg class="ic"><use href="#i-code"/></svg><h3>编辑器</h3><p>语法高亮、智能补全、括号匹配、多光标与列选择、缩进参考线、过程树 / 工程树双视图。</p></div>
-          <div class="doc-card"><svg class="ic"><use href="#i-check"/></svg><h3>静态检查</h3><p>20 条规则实时提示，波浪线定位问题，高危写回拦截，配套批量安全修复。</p></div>
-          <div class="doc-card"><svg class="ic"><use href="#i-terminal"/></svg><h3>输出面板</h3><p>分级着色、来源标签、时间戳与历史留存；用 <code>WB.Log</code> 一行把信息推到面板。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-code"/></svg><h3>编辑器</h3><p>语法高亮、括号匹配、多光标与列选择、缩进参考线、过程树 / 工程树双视图。改了什么一眼看清。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-zap"/></svg><h3>智能补全</h3><p>输入 <code>ws.</code> 自动推断类型列出可用成员；片段、关键字、工程符号一起上，边写边补，少敲一半键盘。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-check"/></svg><h3>静态检查</h3><p>18 条规则实时提示，波浪线定位问题，高危写回拦截，配套批量安全修复。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-package"/></svg><h3>代码仓库 · 亮点</h3><p>把常用的整段模块收进仓库，打标签、搜索、悬停预览。要用时一键「创建模块」写回 VBE，甚至直接「运行」——好代码存一次，到处复用。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-layers"/></svg><h3>片段库 · 亮点</h3><p>高频代码存成片段，设触发词和权重，补全时优先冒出来；用得越多排得越靠前，自己导入的片段始终优先于内置项。选中代码右键就能存，插入后光标自动停在待填位置；同名 <code>$1</code> 填一处另一处跟着变。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-terminal"/></svg><h3>输出面板</h3><p>分级着色、来源标签、时间戳；用 <code>WB.Log</code> 或写 <code>Debug.Print</code> 都能把信息送进来，一键复制整段日志。偶发没送到的输出会自动从本地记录补回；运行报错也会翻成人话告诉你怎么排查。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-nav"/></svg><h3>运行可视化</h3><p>运行到光标处、逐行执行轨迹、点行号跳转。程序到底走到哪一步，看得见，不用猜。</p></div>
           <div class="doc-card"><svg class="ic"><use href="#i-lock"/></svg><h3>原生兼容</h3><p>一键把日志降级为 <code>Debug.Print</code>，让没装工作台的机器也能跑通宏，再一键升级还原。</p></div>
           <div class="doc-card"><svg class="ic"><use href="#i-refresh"/></svg><h3>自动同步</h3><p>工作台是唯一入口；编辑后防抖自动写回 VBE，语句未写完时暂缓，调试态受保护。</p></div>
-          <div class="doc-card"><svg class="ic"><use href="#i-clock"/></svg><h3>本地持久化</h3><p>片段、仓库、检查配置、主题与折叠状态都保存在本地；纯本地运行，不上传代码。</p></div>
         </div>
-        <div class="note">工作台以停靠面板形式运行在 VBE 底部，通过顶部菜单 <b>Code Workbench → 打开工作台</b> 唤起。代码真相源始终是 VBE 模块本身，保存 / 自动同步会把工作台内容整段写回。</div>
+        <div class="note"><b>为什么不一样</b>：代码的真相源始终是 VBE 模块本身——工作台只是更好用的编辑与复用层，保存 / 自动同步会把内容整段写回，随时能回到原生 VBE。仓库与片段纯本地保存，不上传代码。工作台以停靠面板运行在 VBE 底部，顶部菜单 <b>Code Workbench → 打开工作台</b> 唤起。</div>
       </section>
 
       <!-- 快速上手 -->
@@ -1593,7 +1598,7 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
           <p>代码折叠：点行号 <code>▸/▾</code> 或折叠条可折叠 / 展开代码块；折叠状态会保存，保存与切换模块都不会丢失。被折叠的行禁止误编辑——点折叠条展开后才能改。</p></div>
         </details>
         <details class="doc-acc"><summary><svg class="ic"><use href="#i-check"/></svg>静态检查与批量修复<span class="badge">质量</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
-          <div class="acc-body"><p>共 20 条规则，覆盖未声明变量、未初始化对象、重复过程名、冗余代码等；按高 / 中 / 低分级，高危可在写回前拦截。悬浮卡上的「修复」按钮只挂可安全自动修的规则；也可在质量面板里批量修复。检查按过程粒度判断变量声明与初始化。</p></div>
+          <div class="acc-body"><p>共 18 条规则，覆盖未声明变量、未初始化对象、重复过程名、冗余代码等；按高 / 中 / 低分级，高危可在写回前拦截。悬浮卡上的「修复」按钮只挂可安全自动修的规则；也可在质量面板里批量修复。检查按过程粒度判断变量声明与初始化。</p></div>
         </details>
         <details class="doc-acc"><summary><svg class="ic"><use href="#i-terminal"/></svg>日志分级与来源<span class="badge">输出</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
           <div class="acc-body"><p><code>WB.Log</code> / <code>LogDebug</code> / <code>LogWarn</code> / <code>LogError</code> / <code>LogFrom</code> 对应不同级别，按级着色。每条日志带来源标签与时间戳，历史留存便于回看。<code>WB.Clear</code> 清空面板。</p></div>
@@ -1617,6 +1622,8 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
           <tr><td>代码导航</td><td><code>Ctrl Shift N</code></td><td>输出面板</td><td><code>Ctrl Shift O</code></td></tr>
           <tr><td>立即窗口</td><td><code>Ctrl G</code></td><td>撤销 / 重做</td><td><code>Ctrl Z</code> / <code>Ctrl Y</code></td></tr>
           <tr><td>运行当前过程</td><td><code>F5</code></td><td>切换断点</td><td><code>F9</code></td></tr>
+          <tr><td>清除全部断点</td><td><code>Ctrl Shift F9</code></td><td>下方插入空行</td><td><code>Shift Enter</code></td></tr>
+          <tr><td>插入 Debug.Print</td><td><code>F3</code></td><td>重命名符号</td><td><code>F2</code></td></tr>
           <tr><td>单步 / 逐过程</td><td><code>F8</code> / <code>Shift F8</code></td><td>转到定义 / 引用</td><td><code>F12</code> / <code>Shift F12</code></td></tr>
         </tbody></table></div>
       </section>
@@ -1699,6 +1706,54 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
           <div class="env-item"><svg class="ic"><use href="#i-refresh"/></svg><div><b>数据来源</b><span>以 VBE 模块为代码真相源，工作台编辑后写回，不另存副本。</span></div></div>
         </div>
         <div class="note">功能如有个别差异，以实际安装版本为准。</div>
+      </section>
+
+      <!-- 近期更新 -->
+      <section class="doc-sec" id="doc-changelog">
+        <h2><span class="num">10</span>近期更新</h2>
+        <p class="sub">最近几次改进，都围绕一件小事：让你少折腾、少踩坑。</p>
+        <details class="doc-acc" open><summary><svg class="ic"><use href="#i-layers"/></svg>用得多的片段，自己排到前面<span class="badge">片段</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>片段现在会记住你用了多少次：越常用的，补全时越靠前，但不会一头独大把新片段全挤掉。你自己导入的片段始终排在内置项前面。想批量导入或分享？片段库和代码仓库里都加了「模板」按钮，下载下来照着示例行填就行，省得猜每列是什么意思。同一段代码里要填两次的内容（比如同名的 <code>$1</code>），填好一处按 <span class="pill key">Tab</span>，另一处会自动跟上。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-terminal"/></svg>运行输出更稳，报错也看得懂了<span class="badge">运行</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>偶尔跑完宏输出面板却空着的问题修好了——就算实时推送没送到，工作台也会从本地记录里把这次的输出补回来，一条不漏。运行失败时也不再甩给你一串看不懂的 <code>HRESULT:0x800A03EC</code>，而是说人话：比如“应用程序或对象定义错误”会顺带告诉你可以去检查对象引用、宏是不是放在标准模块、工程有没有受保护。常见的上百种错误码都有对应说明，没见过的也会给一句排查方向。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-zap"/></svg>提示和界面，顺手了<span class="badge">体验</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>鼠标划过符号时，定义浮窗不会一扫过就弹了——停一下才显示；看的时候手稍微抖一下也不会消失，但鼠标真的移开它就立刻收起。设置窗口里点不同分类，窗口高度不再一跳一跳。工具栏下面那行重复的模块名去掉了，看上面标签栏就够了。代码检查里给变量补对象的修复，现在直接给你干净的 <code>Dim</code> 和 <code>Set</code> 两行，不再裹一层容错。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-terminal"/></svg>打日志不用再手敲了<span class="badge">调试</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>把光标放在变量上按 <span class="pill key">F3</span>，下方会自动出一行打印它的语句，变量名替你填好了。选中一整段带好几个变量的代码再按 F3，一次把几个变量全打上，重复的只算一次。碰到表格、工作表这类对象，会自动换个不会报错的写法。想改打印的内容？按 <span class="pill key">Tab</span> 一个个跳过去。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-zap"/></svg>那些恼人的小毛病清掉了<span class="badge">体验</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>粘贴一大段代码不再冒出补全框；补全框把字母删光了会自己收起来，采纳过或主动关掉之后也不会立刻又弹。标签栏和右下角那个匹配计数，右键不会再同时冒出两个菜单。多光标在代码滚动后位置也不会跑偏了。另外，顶部那条路径条去掉了，你正在写的那个过程名改在底部状态栏显示。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-check"/></svg>中文模块名也能改了<span class="badge">工程</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>以前给模块改名，中文名字会被拦下来说“无效的模块名”。现在中文模块名照常能改，数字开头、名字里带空格这类确实不行的还是会拦。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-bolt"/></svg>断点这次真的能停住了<span class="badge">调试</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>在代码行按 <span class="pill key">F9</span> 设好断点，再点运行，程序会稳稳停在你打点的那一行，不用再猜它跑到哪了。运行中想再补一个断点，按下去红点立刻出现，不用等程序跑完。想一次清掉所有断点，按 <span class="pill key">Ctrl Shift F9</span>。另外，就算开着断点，你写的 <code>Debug.Print</code> 也照样进输出面板，两件事可以同时做。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-terminal"/></svg>Debug.Print 现在能直接看到了<span class="badge">运行</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>你照常写 <code>Debug.Print</code>，照常点「运行」——这些输出现在会直接出现在工作台的输出面板里，不用改一行代码，也不用另记新写法。代码还是你写的那个样子，运行完就恢复原样，编辑区里看到的始终是你的原文。之前想看这些输出只能去 VBE 的立即窗口，现在一个面板就够了。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-code"/></svg>格式化怎么点都不会乱<span class="badge">编辑</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>以前连着点几次格式化，运算符两边的空格会越堆越多。现在不管点多少次，排版都保持一样干净——多按几下也不会把代码越弄越乱。你写好的字符串和注释不会被改动，放心用。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-bolt"/></svg>看得见代码走到哪一步<span class="badge">调试</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>「运行到光标处」能让程序在你指定的那一行停下来；如果想看得更细，还能把每一步真正走过的行都列出来，点一下就跳到对应代码。配合单步，慢慢跟着程序一步步走，哪里不对一眼就能看出来，不用再猜。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-code"/></svg>排版和保存，省心多了<span class="badge">编辑</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>格式化现在点一下就直接生效，不用再对着预览框确认。想要更省事，可以在设置里打开「保存即格式化」，保存时顺手把排版整理好；开着自动同步的话，停手写回时也会一并整理。改了还没保存的内容，保存按钮会轻轻闪动提醒你，不会不知不觉丢掉改动。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-info"/></svg>常用操作，右键就能做<span class="badge">顺手</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>在模块上点右键，就能把它收进仓库、或从 VBE 重新载入最新代码；选中一段代码点右键，可以直接存成片段，以后自动补全时随时取用。插入片段后光标会自动停在需要你填写的位置，直接输入就行。输出面板也加了「复制」按钮，排查问题时一键就能把日志贴出去。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-bolt"/></svg>检查和修复，一键就能全选<span class="badge">质量</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>检查规则可以一键全选、全不选或只看高危项；批量修复里要加错误处理或补变量声明时，也能一键勾选全部，不用一个个点。改完还能直接复查，确认没问题再保存。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-code"/></svg>补变量声明，会猜类型了<span class="badge">质量</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>给未声明的变量补 <code>Dim</code> 时，工作台会先看代码怎么用它：<code>Set</code> 赋值的认成对象，赋值数字的认成长整型、小数的认成双精度、字符串的认成文本，连 <code>Len(...)</code> 这类函数的结果也能认出来。应用前会列出来让你过目、随时改成别的类型；同一模块确认过一次就记住，不用反复填。看不准的仍按通用类型声明，不会乱猜。</p></div>
+        </details>
       </section>
 
       <div class="doc-empty" id="docEmpty"><svg class="ic"><use href="#i-search"/></svg><h3>没有匹配的文档</h3><p>换个关键词试试，例如「日志」「折叠」「Ctrl K」。</p></div>
@@ -1788,7 +1843,7 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
         '<span class="wb-kw">End Sub</span>'
       ],
       card:{style:'right:14px;top:78px;border-left:3px solid var(--pink)',html:
-        '<span class="pill" style="color:var(--pink);background:color-mix(in srgb,var(--pink) 15%,transparent)">M019 · 高危</span>'+
+        '<span class="pill" style="color:var(--pink);background:color-mix(in srgb,var(--pink) 15%,transparent)">M017 · 高危</span>'+
         '<div class="sg">数值溢出风险</div>'+
         '<div class="d">CInt(40000) 超出 Integer 范围(32767)，运行将报「溢出」。建议改用 CLng。</div>'}
     },
@@ -2253,3 +2308,4 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
 </script>
 </body>
 </html>
+
