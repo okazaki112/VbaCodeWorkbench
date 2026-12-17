@@ -1498,6 +1498,7 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
   <div class="fb"><span class="lg"><svg class="ic"><use href="#i-logo"/></svg></span>Code Workbench · VBE 代码工作台</div>
   <div>把现代代码编辑体验，带进熟悉的 VBE 编辑器。纯本地运行，专注你的书写与调试。</div>
   <div class="meta">功能如有个别差异，以实际安装版本为准</div>
+  <div class="meta"><a href="https://github.com/okazaki112/VbaCodeWorkbench" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;color:var(--accent);text-decoration:none;font:12px var(--mono)"><svg class="ic" style="width:15px;height:15px"><use href="#i-star"/></svg>github.com/okazaki112/VbaCodeWorkbench</a></div>
 </footer>
 
 <!-- 回到顶部（含滚动进度环） -->
@@ -1542,6 +1543,7 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
         <a href="#doc-trouble" data-sec="doc-trouble"><svg class="ic"><use href="#i-terminal"/></svg>故障排查</a>
         <a href="#doc-env" data-sec="doc-env"><svg class="ic"><use href="#i-shield"/></svg>版本与环境</a>
         <a href="#doc-changelog" data-sec="doc-changelog"><svg class="ic"><use href="#i-refresh"/></svg>近期更新</a>
+        <a href="https://github.com/okazaki112/VbaCodeWorkbench" target="_blank" rel="noopener" title="在 GitHub 上查看源码"><svg class="ic"><use href="#i-star"/></svg>GitHub 仓库</a>
       </div>
     </aside>
 
@@ -1712,11 +1714,20 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
       <section class="doc-sec" id="doc-changelog">
         <h2><span class="num">10</span>近期更新</h2>
         <p class="sub">最近几次改进，都围绕一件小事：让你少折腾、少踩坑。</p>
-        <details class="doc-acc" open><summary><svg class="ic"><use href="#i-layers"/></svg>用得多的片段，自己排到前面<span class="badge">片段</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+        <details class="doc-acc" open><summary><svg class="ic"><use href="#i-check"/></svg>问题提示，想看才弹<span class="badge">质量</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>鼠标划过代码下方的波浪线时，详情卡不再一扫过就弹——轻轻停一下才出现，快速扫过不会打扰你。不想看这类卡片？在设置里关掉「悬浮问题卡」，或点底部状态栏的 <span class="pill">◱</span> 一键切换；关掉后波浪线还在，问题一眼可见。想一次看全部？打开「代码质量」面板点「悬浮」，所有问题卡立刻列出来，不受开关影响。</p></div>
+        </details>
+        <details class="doc-acc" open><summary><svg class="ic"><use href="#i-layers"/></svg>启动就是工程树，每个模块多少行一眼看到<span class="badge">工程</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>资源管理器现在默认显示工程树，和 VBE 项目窗口一样按工程、按模块类型分组；每个模块右边直接标出总行数，哪个文件大一眼看清。顶部「切换模块」下拉照常列出全部模块。想按过程浏览，点工具栏的切换按钮换回过程树就行。</p></div>
+        </details>
+        <details class="doc-acc" open><summary><svg class="ic"><use href="#i-code"/></svg>滚到底更舒服，排版末尾留空行<span class="badge">编辑</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>代码滚到最底部时，最后一行不再死死贴着屏幕下沿——下面还能继续滚出一片空白，看着舒服，也方便在末尾接着写。点格式化时末尾会保留一个空行，下次想追加代码直接接着敲；反复格式化也不会多堆空行、不会弄乱空格。</p></div>
+        </details>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-layers"/></svg>用得多的片段，自己排到前面<span class="badge">片段</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
           <div class="acc-body"><p>片段现在会记住你用了多少次：越常用的，补全时越靠前，但不会一头独大把新片段全挤掉。你自己导入的片段始终排在内置项前面。想批量导入或分享？片段库和代码仓库里都加了「模板」按钮，下载下来照着示例行填就行，省得猜每列是什么意思。同一段代码里要填两次的内容（比如同名的 <code>$1</code>），填好一处按 <span class="pill key">Tab</span>，另一处会自动跟上。</p></div>
         </details>
-        <details class="doc-acc"><summary><svg class="ic"><use href="#i-terminal"/></svg>运行输出更稳，报错也看得懂了<span class="badge">运行</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
-          <div class="acc-body"><p>偶尔跑完宏输出面板却空着的问题修好了——就算实时推送没送到，工作台也会从本地记录里把这次的输出补回来，一条不漏。运行失败时也不再甩给你一串看不懂的 <code>HRESULT:0x800A03EC</code>，而是说人话：比如“应用程序或对象定义错误”会顺带告诉你可以去检查对象引用、宏是不是放在标准模块、工程有没有受保护。常见的上百种错误码都有对应说明，没见过的也会给一句排查方向。</p></div>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-terminal"/></svg>一出错，直接带你到那一行<span class="badge">运行</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>点「运行」就好了——不用记任何新快捷键。程序一旦出错，工作台会自动跳到出错的那一行、用红带标出来，还在行尾浮一条小提示告诉你错在哪（比如「运行时错误 11：除数为零」），几秒后或你一开始打字就自动收起，不挡代码。就算出错行原本不在屏幕上，也会先帮你滚过去。<code>Debug.Print</code> 照常写、进面板，改过的代码运行完自动还原，编辑区始终是你的原文。偶尔输出没送到的情况也会从本地记录补回来，一条不漏；跑宏时有输出面板还会自己弹出，不想它弹可在设置里关。报错文字也不再是看不懂的 <code>HRESULT:0x800A03EC</code>，而是说人话加排查方向。</p></div>
         </details>
         <details class="doc-acc"><summary><svg class="ic"><use href="#i-zap"/></svg>提示和界面，顺手了<span class="badge">体验</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
           <div class="acc-body"><p>鼠标划过符号时，定义浮窗不会一扫过就弹了——停一下才显示；看的时候手稍微抖一下也不会消失，但鼠标真的移开它就立刻收起。设置窗口里点不同分类，窗口高度不再一跳一跳。工具栏下面那行重复的模块名去掉了，看上面标签栏就够了。代码检查里给变量补对象的修复，现在直接给你干净的 <code>Dim</code> 和 <code>Set</code> 两行，不再裹一层容错。</p></div>
@@ -1727,8 +1738,8 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
         <details class="doc-acc"><summary><svg class="ic"><use href="#i-zap"/></svg>那些恼人的小毛病清掉了<span class="badge">体验</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
           <div class="acc-body"><p>粘贴一大段代码不再冒出补全框；补全框把字母删光了会自己收起来，采纳过或主动关掉之后也不会立刻又弹。标签栏和右下角那个匹配计数，右键不会再同时冒出两个菜单。多光标在代码滚动后位置也不会跑偏了。另外，顶部那条路径条去掉了，你正在写的那个过程名改在底部状态栏显示。</p></div>
         </details>
-        <details class="doc-acc"><summary><svg class="ic"><use href="#i-check"/></svg>中文模块名也能改了<span class="badge">工程</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
-          <div class="acc-body"><p>以前给模块改名，中文名字会被拦下来说“无效的模块名”。现在中文模块名照常能改，数字开头、名字里带空格这类确实不行的还是会拦。</p></div>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-check"/></svg>模块管理顺手多了<span class="badge">工程</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>以前给模块改名，中文名字会被拦下来说“无效的模块名”，现在照常能改（数字开头、带空格这类确实不行的还是会拦）。在 VBE 里新建、删除、重命名模块，工作台会自动同步过来，不用再手动重新载入。切换模块的下拉框也重做了：标准模块、类模块、窗体各有自己的图标，按工作簿分组，展开就能直接打字搜索、上下键选中回车切换。</p></div>
         </details>
         <details class="doc-acc"><summary><svg class="ic"><use href="#i-bolt"/></svg>断点这次真的能停住了<span class="badge">调试</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
           <div class="acc-body"><p>在代码行按 <span class="pill key">F9</span> 设好断点，再点运行，程序会稳稳停在你打点的那一行，不用再猜它跑到哪了。运行中想再补一个断点，按下去红点立刻出现，不用等程序跑完。想一次清掉所有断点，按 <span class="pill key">Ctrl Shift F9</span>。另外，就算开着断点，你写的 <code>Debug.Print</code> 也照样进输出面板，两件事可以同时做。</p></div>
@@ -1736,8 +1747,8 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
         <details class="doc-acc"><summary><svg class="ic"><use href="#i-terminal"/></svg>Debug.Print 现在能直接看到了<span class="badge">运行</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
           <div class="acc-body"><p>你照常写 <code>Debug.Print</code>，照常点「运行」——这些输出现在会直接出现在工作台的输出面板里，不用改一行代码，也不用另记新写法。代码还是你写的那个样子，运行完就恢复原样，编辑区里看到的始终是你的原文。之前想看这些输出只能去 VBE 的立即窗口，现在一个面板就够了。</p></div>
         </details>
-        <details class="doc-acc"><summary><svg class="ic"><use href="#i-code"/></svg>格式化怎么点都不会乱<span class="badge">编辑</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
-          <div class="acc-body"><p>以前连着点几次格式化，运算符两边的空格会越堆越多。现在不管点多少次，排版都保持一样干净——多按几下也不会把代码越弄越乱。你写好的字符串和注释不会被改动，放心用。</p></div>
+        <details class="doc-acc"><summary><svg class="ic"><use href="#i-code"/></svg>排版怎么点都不会乱<span class="badge">编辑</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>以前连着点几次格式化，运算符两边的空格会越堆越多。现在不管点多少次都一样干净，多按几下也不会把代码弄乱；字符串和注释原样不动。一层套一层的 <code>If / Else / Select Case</code> 也不会再被格式化弄错缩进——模块和窗体代码都算。代码左边每个代码块各画一条缩进线、上下带个小横，同层相邻的块之间留一点缝，一眼就能看清哪段是哪段。</p></div>
         </details>
         <details class="doc-acc"><summary><svg class="ic"><use href="#i-bolt"/></svg>看得见代码走到哪一步<span class="badge">调试</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
           <div class="acc-body"><p>「运行到光标处」能让程序在你指定的那一行停下来；如果想看得更细，还能把每一步真正走过的行都列出来，点一下就跳到对应代码。配合单步，慢慢跟着程序一步步走，哪里不对一眼就能看出来，不用再猜。</p></div>
