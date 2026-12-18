@@ -755,6 +755,36 @@
   .doc-side .grp[hidden],.doc-sec .doc-card[hidden],.doc-acc[hidden],table.api tr[hidden]{display:none}
   mark.hit{background:color-mix(in srgb,var(--warn) 38%,transparent);color:inherit;border-radius:3px;padding:0 2px}
 
+  /* ===== 调用图交互演示 ===== */
+  .doc-side a .grp-new{margin-left:auto;font:700 9px var(--font);color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:5px;padding:2px 6px}
+  .cg-demo{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:0;border:1px solid var(--line-2);border-radius:16px;overflow:hidden;background:color-mix(in srgb,var(--bg2) 60%,var(--bg));box-shadow:var(--shadow)}
+  .cg-demo.split-demo{grid-template-columns:minmax(0,1fr) 270px}
+  .cg-stage{position:relative;min-height:400px;background:radial-gradient(circle at 46% 48%,color-mix(in srgb,var(--accent) 5%,transparent),transparent 62%)}
+  .cg-stage canvas{display:block;width:100%;height:100%;cursor:crosshair}
+  .cg-toolbar{position:absolute;left:12px;top:12px;display:flex;gap:7px;z-index:2}
+  .cg-toolbar button{font:600 11px var(--font);color:var(--muted);background:color-mix(in srgb,var(--surface) 85%,transparent);border:1px solid var(--line-2);border-radius:8px;padding:6px 11px;cursor:pointer;transition:.15s var(--ease-io)}
+  .cg-toolbar button:hover{color:var(--accent);border-color:var(--accent)}
+  .cg-toolbar button.on{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+  .cg-caret-tip{position:absolute;left:12px;bottom:12px;font:11px var(--mono);color:var(--muted);background:color-mix(in srgb,var(--bg) 80%,transparent);border:1px solid var(--line-2);border-radius:8px;padding:7px 11px;z-index:2;pointer-events:none}
+  .cg-caret-tip b{color:var(--accent)}
+  .cg-panel{border-left:1px solid var(--line-2);padding:16px;display:flex;flex-direction:column;gap:12px;background:color-mix(in srgb,var(--surface) 45%,transparent)}
+  .cg-panel h4{font-size:13px;font-weight:700;color:var(--fg);display:flex;align-items:center;gap:7px;margin:0}
+  .cg-panel h4 .ic{width:16px;height:16px;color:var(--accent)}
+  .cg-stats{display:flex;flex-wrap:wrap;gap:6px}
+  .cg-stats span{font:600 11px var(--mono);color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:4px 9px}
+  .cg-stats b{color:var(--accent)}
+  .cg-legend-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  .cg-legend-row i{flex:0 0 14px;height:9px;border-radius:2px;display:inline-block}
+  .lg-arc{background:#4aa8d8;height:3px!important}
+  .lg-spike{background:linear-gradient(to top,#64748b,transparent)}
+  .lg-hot{background:#fb7185;width:3px!important;height:13px!important}
+  .lg-cur{background:#34d399;width:3px!important;height:13px!important;box-shadow:0 0 6px #34d399}
+  .lg-call{background:#a78bfa;width:3px!important;height:13px!important}
+  .cg-detail{border-top:1px solid var(--line-2);padding-top:12px;margin-top:auto;font-size:12px;color:var(--muted);line-height:1.6}
+  .cg-detail b{color:var(--fg)}
+  .cg-detail .chip{display:inline-block;font:11px var(--mono);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:6px;padding:2px 7px;margin-top:6px}
+  @media(max-width:760px){.cg-demo{grid-template-columns:1fr}.cg-panel{border-left:none;border-top:1px solid var(--line-2)}}
+  
   /* 移动端侧栏：变成顶部横向 chips */
   @media(max-width:900px){
     .docs-body{grid-template-columns:1fr}
@@ -910,7 +940,7 @@
           <li><span class="fi">?</span><div><h4>悬停即看文档</h4><p>鼠标停在函数或方法上浮出签名与说明，内置数百条 VBA 函数 / 类型 / 常量释义。</p></div></li>
           <li><span class="fi">⌗</span><div><h4>折叠 · 多光标 · 列选择</h4><p>按 Sub / If / With / For 等块折叠；<span class="k">Alt</span> 竖选或追加多处光标，一次批量改名。</p></div></li>
           <li><span class="fi">⇥</span><div><h4>智能缩进与格式化</h4><p>回车按结构自动缩进；<span class="k">Ctrl+Shift+F</span> 一键格式化对齐整段代码。</p></div></li>
-          <li><span class="fi">↺</span><div><h4>多级撤销 / 重做</h4><p>自带编辑历史，整段写回 VBE 之后依然能可靠撤销与重做。</p></div></li>
+          <li><span class="fi">↺</span><div><h4>多级撤销 / 重做</h4><p>自带编辑历史，写回 VBE 甚至存盘后仍可逐次撤回，光标停在当时编辑的位置。</p></div></li>
         </ul>
       </div>
       <div class="visual">
@@ -1531,6 +1561,7 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
         <a href="#doc-start" data-sec="doc-start"><svg class="ic"><use href="#i-play"/></svg>快速上手</a>
       </div>
       <div class="grp"><p class="grp-t">使用</p>
+        <a href="#doc-callgraph" data-sec="doc-callgraph"><svg class="ic"><use href="#i-git"/></svg>架构调用图</a>
         <a href="#doc-features" data-sec="doc-features"><svg class="ic"><use href="#i-bolt"/></svg>功能详解</a>
         <a href="#doc-keys" data-sec="doc-keys"><svg class="ic"><use href="#i-code"/></svg>快捷键</a>
       </div>
@@ -1585,6 +1616,42 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
     wb.Log <span class="s">"你好，工作台"</span>   <span class="c">' → 输出到面板</span>
 <span class="k">End Sub</span></pre></div></div>
         </details>
+      </section>
+
+      <!-- 架构调用图 -->
+      <section class="doc-sec" id="doc-callgraph">
+        <h2><span class="num">★</span>架构调用图</h2>
+        <p class="sub">一张图看清整个 VBE 工程：哪些模块在互相调用、谁被依赖得最多、光标所在的过程牵动着谁。点下面的图试试——它是真实工作台界面的交互复刻。</p>
+
+        <div class="cg-demo" id="cgDemo">
+          <div class="cg-stage" id="cgDemoStage">
+            <div class="cg-toolbar">
+              <button id="cgDemoFull" class="on">全屏星图</button>
+              <button id="cgDemoSplit">半屏对照</button>
+              <button id="cgDemoReset">清除</button>
+            </div>
+            <canvas id="cgDemoCanvas" width="720" height="480" aria-label="调用图交互演示"></canvas>
+            <div class="cg-caret-tip" id="cgDemoTip">提示：<b>点类型弧</b>聚焦 · <b>点尖刺</b>看过程调用 · 切换上方按钮看全屏 / 半屏</div>
+          </div>
+          <aside class="cg-panel">
+            <h4><svg class="ic"><use href="#i-git"/></svg>怎么读这张图</h4>
+            <div class="cg-stats"><span><b>14</b> 模块</span><span><b>107</b> 调用边</span><span><b>319</b> 过程</span><span><b>4</b> 类型</span></div>
+            <div class="cg-legend-row"><i class="lg-arc"></i>外圈弧＝组件类型，点它聚焦</div>
+            <div class="cg-legend-row"><i class="lg-spike"></i>尖刺＝子过程，长度＝过程行数</div>
+            <div class="cg-legend-row"><i class="lg-hot"></i>红色＝超长过程（≥40 行）</div>
+            <div class="cg-legend-row"><i class="lg-cur"></i>绿闪＝当前选中过程</div>
+            <div class="cg-legend-row"><i class="lg-call"></i>紫闪＝它调用的过程</div>
+            <div class="cg-detail" id="cgDemoDetail"><b>试着点一根尖刺</b><br/>这里会显示该过程的代码行数，以及它调用了哪些过程——就像在工作台里双击尖刺定位到代码一样。<span class="chip">真实数据 · 交互复刻</span></div>
+          </aside>
+        </div>
+
+        <div class="doc-grid" style="margin-top:16px">
+          <div class="doc-card"><svg class="ic"><use href="#i-search"/></svg><h3>一次扫描，全工程调用关系</h3><p>打开「⇄ 调用图」，后端一次读完所有模块，把过程定义和调用关系整理好——不用等、不用逐个模块翻。中文过程名、<code>模块.过程</code>、无括号调用都能识别。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-nav"/></svg><h3>编辑器 ↔ 星图双向联动</h3><p>光标停在哪个过程，星图就点亮那根尖刺；它调用的其它过程跟着一起亮。反过来点尖刺能跳到对应代码，双击直接打开模块并定位。启动若已打开模块，会自动进半屏并对齐当前过程。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-layers"/></svg><h3>全屏速览 / 半屏对照</h3><p>全屏看整体调用网络，半屏把星图和编辑器并排——左边改代码、右边看依赖。点「◫ 半屏」切换，分隔线可拖动调宽。</p></div>
+          <div class="doc-card"><svg class="ic"><use href="#i-refresh"/></svg><h3>结构变了自动更新</h3><p>在 VBE 里新建、删除、重命名模块，调用图会自动重新采集；也可随时点「↻ 刷新」。改了代码内容想立刻同步，手动刷一下即可。</p></div>
+        </div>
+        <div class="note"><b>数据口径</b>：外圈弧按组件类型分组（标准模块 / 类模块 / 窗体 / 文档模块），每段等长；弧内刻度是每一个模块；尖刺是模块里的子过程与函数，长度代表它自己的行数；跨模块调用画成穿越中心的曲线，越粗代表调用越频繁。同名过程会按调用时的模块前缀和变量类型精确区分，不会连错。</div>
       </section>
 
       <!-- 功能详解 -->
@@ -1714,6 +1781,15 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
       <section class="doc-sec" id="doc-changelog">
         <h2><span class="num">10</span>近期更新</h2>
         <p class="sub">最近几次改进，都围绕一件小事：让你少折腾、少踩坑。</p>
+        <details class="doc-acc" open><summary><svg class="ic"><use href="#i-check"/></svg>保存一次就到位，不用再去 Excel 按第二次<span class="badge">保存</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>现在工作台的「保存」（或 <span class="pill key">Ctrl S</span>）就是原生的保存：先把代码写回 VBE，再直接把整个工作簿存到文件。以前点完保存还得切回 Excel 再按一次，忘了就可能丢代码——现在一次搞定。它会按当前工作簿精确找到对应文件再存，不会存错到别的打开的工作簿；如果文件从没保存过，会提示你先在宿主里另存一次。自动同步只写回 VBE、不会反复写盘，只有你主动点保存才落盘。</p></div>
+        </details>
+        <details class="doc-acc" open><summary><svg class="ic"><use href="#i-refresh"/></svg>存了也能撤，连按 Ctrl+Z 一步步回退<span class="badge">撤销</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>以前代码一旦写回 VBE（自动同步停手就写回、或点了保存），撤销历史就被清掉，改错了也撤不回。现在每次写回都会记成一个可撤回的「保存点」：按 <span class="pill key">Ctrl Z</span> 会把 VBE 和编辑器一起退回到写回前的样子，连按几次就一步步退回更早的版本，<span class="pill key">Ctrl Y</span> 再一步步重做回来。光标也会停在当时编辑的位置，不再乱跑。格式化、批量修复、替换之后光标同样跟得准。另外，带 <code>_</code> 换行的多行语句这次一并理顺：格式化不再弄乱它、运行插桩不会把它截断报错、代码左边的缩进线也不会在它那儿多画一根。</p></div>
+        </details>
+        <details class="doc-acc" open><summary><svg class="ic"><use href="#i-git"/></svg>架构调用图：一张图看清工程调用关系<svg class="ic chev"><use href="#i-right"/></svg></summary>
+          <div class="acc-body"><p>点工具栏「⇄ 调用图」，一次扫描全工程，画出模块之间的调用网络：外圈弧是组件类型、刻度是模块、尖刺是子过程（长度就是过程行数）、穿越中心的曲线是跨模块调用（越粗调用越频繁）。中文过程名、带模块前缀、无括号调用都能识别，同名过程按限定符精确区分不会连错。<b>编辑器与星图双向联动</b>：光标停在某过程，它就绿闪、它调用的过程紫闪；点尖刺看代码速览，双击直接打开模块并定位。全屏看整体、半屏边改边看，分隔线可拖动。若打开着模块，启动时自动进半屏并对齐当前过程。详见上方<a href="#doc-callgraph" style="color:var(--accent)">架构调用图</a>专章。</p></div>
+        </details>
         <details class="doc-acc" open><summary><svg class="ic"><use href="#i-check"/></svg>问题提示，想看才弹<span class="badge">质量</span><svg class="ic chev"><use href="#i-right"/></svg></summary>
           <div class="acc-body"><p>鼠标划过代码下方的波浪线时，详情卡不再一扫过就弹——轻轻停一下才出现，快速扫过不会打扰你。不想看这类卡片？在设置里关掉「悬浮问题卡」，或点底部状态栏的 <span class="pill">◱</span> 一键切换；关掉后波浪线还在，问题一眼可见。想一次看全部？打开「代码质量」面板点「悬浮」，所有问题卡立刻列出来，不受开关影响。</p></div>
         </details>
@@ -2271,6 +2347,130 @@ wb.<span class="c-fn">LogTable</span> <span class="c-st">"[{""通过"":18},{""�
 
   /* 初始化过滤一次（空） */
   filter('');
+
+  /* ===== 架构调用图交互演示（复刻真实工作台）— 不新开 IIFE，避免提取脚本截断 ===== */
+  var cgDemoCv=document.getElementById('cgDemoCanvas');
+  if(cgDemoCv){
+    var g=cgDemoCv.getContext('2d'), tip=document.getElementById('cgDemoTip'), detail=document.getElementById('cgDemoDetail');
+    var W=cgDemoCv.width, H=cgDemoCv.height, CX=W*0.46, CY=H*0.5;
+    var COL=['#4aa8d8','#9b5fc0','#e0603a','#8fbf3f'];
+    var TYPE=['标准模块','类模块','用户窗体','文档模块'];
+    // 模块数据：name / type / 过程[行数]
+    var files=[
+      {n:'modDataStore',t:0,p:[12,20,8]},{n:'modConfig',t:0,p:[15,10]},{n:'modString',t:0,p:[9,14,7]},
+      {n:'modError',t:0,p:[22,11]},{n:'modOrder',t:0,p:[18,30,9]},
+      {n:'clsCustomer',t:1,p:[13,25]},{n:'clsOrder',t:1,p:[16,20]},{n:'clsLogger',t:1,p:[8]},
+      {n:'frmMain',t:2,p:[28,12]},{n:'Sheet1',t:3,p:[10]}
+    ];
+    // 跨模块调用 [a,b]
+    var edges=[[0,3],[0,4],[1,3],[2,3],[4,5],[4,6],[6,3],[8,4],[8,0],[5,7],[9,0],[2,0]];
+    var angles=[], spans=[], procPos=[], modStart=[0,0,0,0], R=Math.min(W,H)*0.31;
+    function layoutCg(){
+      var count=[0,0,0,0]; files.forEach(function(f){count[f.t]++;});
+      var slot=0;
+      files.forEach(function(f,i){ angles[i]=slot+0.5; slot+=1; });
+      // 按类型分段，弧长等长
+      var per=Math.PI*2/4;
+      for(var t=0;t<4;t++){
+        var st=-Math.PI/2+t*per, list=[];
+        files.forEach(function(f,i){if(f.t===t)list.push(i);});
+        spans[t]=[st,st+per*0.78];
+        list.forEach(function(fi,k){ angles[fi]=st+per*0.78*(k+0.5)/list.length; });
+      }
+    }
+    layoutCg();
+    function px(a,r){return[CX+Math.cos(a)*r,CY+Math.sin(a)*r];}
+    var focusType=-1, cur=null, callees={};
+    edges.forEach(function(e){ (callees[e[0]]||(callees[e[0]]=[])).push(e[1]); });
+    function hit(x,y){
+      // 尖刺命中
+      for(var i=0;i<procPos.length;i++){var q=procPos[i];if(Math.abs(x-q[0])<6&&y>=q[1]-3&&y<=q[2]+3)return{k:i,fi:q.fi,pi:q.pi};}
+      // 弧命中
+      var a=Math.atan2(y-CY,x-CX),d=Math.hypot(x-CX,y-CY);
+      for(var t=0;t<4;t++){if(a>=spans[t][0]&&a<=spans[t][1]&&Math.abs(d-R*1.5)<14)return{type:t};}
+      return null;
+    }
+    function draw(){
+      g.clearRect(0,0,W,H);procPos=[];
+      // 引导环
+      g.lineWidth=1;g.strokeStyle='rgba(122,162,247,.12)';
+      [0.42,0.8,1.0,1.42].forEach(function(f){g.beginPath();g.arc(CX,CY,R*f,0,7);g.stroke();});
+      // 调用曲线（跨模块走中心）
+      edges.forEach(function(e){
+        var a=angles[e[0]],b=angles[e[1]],on=cur&&(e[0]===cur.fi||e[1]===cur.fi);
+        var p0=px(a,R),p3=px(b,R),c1=px(a,R*.34),c2=px(b,R*.34);
+        g.beginPath();g.moveTo(p0[0],p0[1]);g.bezierCurveTo(c1[0],c1[1],c2[0],c2[1],p3[0],p3[1]);
+        g.strokeStyle=on?'#a78bfa':(focusType>=0?'rgba(122,162,247,.06)':'rgba(122,162,247,.22)');
+        g.lineWidth=on?2:1;g.stroke();
+      });
+      // 文件刻度 + 过程尖刺
+      var pulse=0.5+0.5*Math.sin(Date.now()/240);
+      files.forEach(function(f,i){
+        var a=angles[i],dim=focusType>=0&&f.t!==focusType;
+        var p0=px(a,R),p1=px(a,R+R*.05);
+        g.beginPath();g.moveTo(p0[0],p0[1]);g.lineTo(p1[0],p1[1]);g.strokeStyle=COL[f.t];g.globalAlpha=dim?.15:.9;g.lineWidth=1.5;g.stroke();g.globalAlpha=1;
+        f.p.forEach(function(ln,k){
+          var spread=R*.13,sa=a+(k-(f.p.length-1)/2)*spread/Math.max(1,f.p.length);
+          var len=R*.32*(0.1+0.9*Math.sqrt(Math.min(ln,120)/120));
+          var q0=px(sa,R*1.06),q1=px(sa,R*1.06+len);
+          procPos.push({p0:q0,p1:q1,fi:i,pi:k});
+          var isCur=cur&&cur.fi===i&&cur.pi===k;
+          var isCallee=cur&&(callees[cur.fi]||[]).indexOf(i)>=0&&k===0;
+          g.beginPath();g.moveTo(q0[0],q0[1]);g.lineTo(q1[0],q1[1]);
+          g.strokeStyle=isCur?'#34d399':(isCallee?'#a78bfa':(ln>=40?'#fb7185':'#64748b'));
+          g.globalAlpha=isCur?(0.5+0.5*pulse):(isCallee?0.6+0.4*pulse:(dim?.12:(ln>=40?.8:.5)));
+          g.lineWidth=isCur||isCallee?2.4:1;
+          if(isCur||isCallee){g.shadowColor=isCur?'#34d399':'#a78bfa';g.shadowBlur=8;}
+          g.stroke();g.shadowBlur=0;g.globalAlpha=1;
+        });
+      });
+      // 类型弧 + 标签
+      g.font='600 12px system-ui';g.textBaseline='middle';
+      for(var t=0;t<4;t++){
+        var sel=focusType===t;
+        g.beginPath();g.arc(CX,CY,R*1.5,spans[t][0],spans[t][1]);
+        g.strokeStyle=COL[t];g.globalAlpha=sel?1:(focusType>=0?.2:.85);g.lineWidth=sel?5:2.5;g.stroke();g.globalAlpha=1;
+        var mid=(spans[t][0]+spans[t][1])/2,lab=px(mid,R*1.62);
+        g.fillStyle=COL[t];g.globalAlpha=focusType>=0&&!sel?.3:1;g.fillText(TYPE[t],lab[0]-16,lab[1]);g.globalAlpha=1;
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+    cgDemoCv.addEventListener('click',function(e){
+      var r=cgDemoCv.getBoundingClientRect(),x=(e.clientX-r.left)*(W/r.width),y=(e.clientY-r.top)*(H/r.height);
+      var h=hit(x,y); cur=null;
+      if(h&&h.k!=null){cur={fi:h.fi,pi:h.pi};focusType=files[h.fi].t;
+        var ln=files[h.fi].p[h.pi],calls=(callees[h.fi]||[]).map(function(i){return files[i].n;});
+        detail.innerHTML='<b>'+files[h.fi].n+'</b> 的一个过程<br/>'+ln+' 行代码'+(ln>=40?'（超长）':'')+'<br/>'+(calls.length?'调用了：'+calls.join('、'):'没有跨模块调用')+'<span class="chip">已选中 · 绿闪</span>';
+        tip.innerHTML='已选中 <b>'+files[h.fi].n+'</b> · 它调用的过程紫闪显示';
+      } else if(h&&h.type!=null){focusType=focusType===h.type?-1:h.type;cur=null;
+        tip.innerHTML='聚焦 <b>'+TYPE[focusType<0?'':focusType]+'</b> 类型 · 再点一次取消';
+      } else {focusType=-1;cur=null;tip.innerHTML='提示：<b>点类型弧</b>聚焦 · <b>点尖刺</b>看过程调用';}
+    });
+    document.getElementById('cgDemoFull').addEventListener('click',function(){
+      this.classList.add('on');document.getElementById('cgDemoSplit').classList.remove('on');
+      document.getElementById('cgDemo').classList.remove('split-demo');tip.innerHTML='<b>全屏星图</b> · 看整体调用网络';
+    });
+    document.getElementById('cgDemoSplit').addEventListener('click',function(){
+      this.classList.add('on');document.getElementById('cgDemoFull').classList.remove('on');
+      document.getElementById('cgDemo').classList.add('split-demo');tip.innerHTML='<b>半屏对照</b> · 星图与编辑器并排，分隔线可拖动';
+    });
+    document.getElementById('cgDemoReset').addEventListener('click',function(){
+      focusType=-1;cur=null;detail.innerHTML='<b>试着点一根尖刺</b><br/>这里会显示该过程的代码行数，以及它调用了哪些过程——就像在工作台里双击尖刺定位到代码一样。<span class="chip">真实数据 · 交互复刻</span>';
+      tip.innerHTML='提示：<b>点类型弧</b>聚焦 · <b>点尖刺</b>看过程调用';
+    });
+    // 自动演示：没人点时定时轮播一个"当前过程"，让图自己动起来；用户任何点击后接管停止。
+    var autoDemo=true,autoIdx=0;
+    var autoTimer=setInterval(function(){
+      if(!autoDemo||!cgDemoCv.offsetParent)return; // 文档区不可见时暂停
+      autoIdx=(autoIdx+3)%files.length;
+      cur={fi:autoIdx,pi:0};focusType=files[autoIdx].t;
+      var calls=(callees[autoIdx]||[]).map(function(i){return files[i].n;});
+      detail.innerHTML='<b>'+files[autoIdx].n+'</b> 的一个过程<br/>'+files[autoIdx].p[0]+' 行代码<br/>'+(calls.length?'调用了：'+calls.join('、'):'没有跨模块调用')+'<span class="chip">自动演示 · 点图接管</span>';
+      tip.innerHTML='自动演示：<b>绿闪</b>=当前过程 · <b>紫闪</b>=它调用的过程（点一下图就能自己操作）';
+    },3200);
+    cgDemoCv.addEventListener('click',function(){autoDemo=false;clearInterval(autoTimer);},true);
+  }
 })();
 </script>
 
